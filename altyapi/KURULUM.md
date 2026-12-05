@@ -20,19 +20,20 @@ Komutlar terminalde çalıştırılır: Windows'ta PowerShell, Mac'te Terminal.
 
 1. https://www.docker.com/products/docker-desktop/ adresinden indirip kurun. Windows'ta kurulumda **"Use WSL 2"** seçili olsun.
 2. Docker'a ayrılan bellek:
-   - **Windows:** Bellek Docker Desktop ekranından değil, dosyayla ayarlanır. `C:\Users\<kullanıcı adınız>\.wslconfig` dosyasını oluşturun (uzantısız) ve şunu yazın (A tarafı en az `8GB`, B tarafı `10GB`):
+   - **Windows:** Bellek Docker Desktop ekranından değil, dosyayla ayarlanır. `C:\Users\<kullanıcı adınız>\.wslconfig` dosyasını oluşturun ve şunu yazın (A tarafı en az `8GB`, B tarafı `10GB`). Dosyanın uzantısı **olmamalı**: Not Defteri'nde Farklı Kaydet → "Kayıt türü: Tüm Dosyalar" → ad olarak `".wslconfig"` (tırnaklarla) yazın; yoksa `.wslconfig.txt` olur ve ayar sessizce çalışmaz.
      ```
      [wsl2]
-     memory=10GB
+     memory=8GB
      ```
+     (Bu A tarafı içindir. B tarafı `memory=10GB` yazar.)
      Sonra PowerShell'de `wsl --shutdown` çalıştırın ve Docker Desktop'ı yeniden açın.
    - **Mac:** Docker Desktop → Settings → Resources → Advanced → **Memory limit**: A tarafı en az 8 GB, B tarafı 10 GB → "Apply & restart". (Varsayılan, bilgisayar belleğinin yarısıdır; 16 GB'lık Mac'te 8 GB → B tarafı için yetmez.)
 3. Kontrol: `docker run --rm hello-world` → "Hello from Docker!" yazmalı. (Windows'ta Docker en az WSL 2.1.5 ister; WSL ile ilgili bir hata verirse PowerShell'de `wsl --update` çalıştırıp bilgisayarı yeniden başlatın.)
 
 ## 3. Proje klasörü
 
-- Depoyu (proje klasörünü) normal diskinize koyun. Yolda **Türkçe karakter, boşluk ve OneDrive klasörü olmasın** (örn. Windows `C:\proje\buyukveri`, Mac `~/proje/buyukveri`).
-- Ekipte elden paylaşılan iki ham zip'i (`train_transaction.csv.zip`, `train_identity.csv.zip`) açmadan `veri/ham/` klasörüne koyun ve SHA-256'larını `ANLASMALAR.md`'deki değerlerle karşılaştırın (Windows: `Get-FileHash <dosya> -Algorithm SHA256`, Mac: `shasum -a 256 <dosya>`). Temiz veri (`veri/temiz/`) A1'in defteri çalıştırılarak üretilir.
+- Depoyu (proje klasörünü) normal diskinize koyun. Yolda **Türkçe karakter, boşluk ve OneDrive klasörü olmasın** (örn. Windows `C:\proje\dolandiricilik`, Mac `~/proje/dolandiricilik`). `BASLARKEN.md`'yi izlediyseniz bu bölüm zaten yapıldı.
+- Ekipte elden paylaşılan iki ham zip'i (`train_transaction.csv.zip`, `train_identity.csv.zip`) açmadan `veri/ham/` klasörüne koyun ve SHA-256'larını `ANLASMALAR.md`'deki değerlerle karşılaştırın (Windows: `Get-FileHash <dosya> -Algorithm SHA256 | Format-List`, Mac: `shasum -a 256 <dosya>`). Temiz veri (`veri/temiz/`) A1'in defteri çalıştırılarak üretilir.
 - Konteynerin içinde proje klasörü her zaman `/proje` olarak görünür.
 
 ## 4. İmajı derleme (bir kez; ~5 dk, internet gerekir)
@@ -43,7 +44,7 @@ Proje klasöründeki `altyapi/` klasörüne geçip:
 docker compose build
 ```
 
-Kontrol (her satır `OK` olmalı):
+Kontrol (her satır `OK`, son satır `SONUÇ: BAŞARILI` olmalı):
 
 ```
 docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py
@@ -57,7 +58,7 @@ docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py
 docker compose up -d
 ```
 
-Tarayıcıda http://localhost:8888 açılır (parola yok). Defterleriniz proje klasörünüze kaydedilir.
+Tarayıcınızı açıp adres çubuğuna http://localhost:8888 yazın (kendiliğinden açılmaz; parola yok). Defterleriniz proje klasörünüze kaydedilir.
 Durdurmak için: `docker compose stop`. Tekrar başlatmak için: `docker compose up -d`.
 
 ## 6. B tarafı ve demo: bütün servisler
