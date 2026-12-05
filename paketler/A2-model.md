@@ -2,7 +2,7 @@
 
 **Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
-Bu paket A2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A2-N" yazılarak açılır.
+Bu paket A2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A2-N" yazılarak açılır. **İstisna:** A2-3 ve sonrası A1'in erken teslimini bekler; beklerken A2-0, A2-1, A2-2 yapılır (Bölüm 1 → Kimi bekler).
 
 - Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Anlaşma 3** ve **Anlaşma 4**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
 - Nasıl çalışılır: `paketler/00-CALISMA-KURALLARI.md`.

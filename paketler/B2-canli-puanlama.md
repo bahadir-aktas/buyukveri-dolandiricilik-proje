@@ -8,7 +8,7 @@ Bu paket B2 rolünün bütün işini görevlere bölerek anlatır. Görevler sı
 - Nasıl çalışılır: `paketler/00-CALISMA-KURALLARI.md`.
 - Kurulum: `altyapi/KURULUM.md` (Adım 6: B tarafı).
 
-**A tarafından farkı:** B2'ye **iskelet kod ve testler** verilir. `akis/puanlama.py` ve `akis/olcumler.py` içinde fonksiyon adları, imzaları ve ne yapacakları yazılıdır; gövdeleri `NotImplementedError` verir. B2 gövdeleri doldurur. Her görevin bir test dosyası vardır (`akis/test_b2_*.py`); görev, testi `SONUÇ: BAŞARILI` verince biter. **Testler ve imzalar değiştirilmez** (yanlış olduğunu düşünürseniz B1'e yazın; test hatası olabilir, birlikte düzeltilir).
+**A tarafından farkı:** B2'ye **iskelet kod ve testler** verilir. `akis/puanlama.py` ve `akis/olcumler.py` içinde fonksiyon adları, imzaları ve ne yapacakları yazılıdır; gövdeleri `NotImplementedError` verir. B2 gövdeleri doldurur. Her görevin bir test dosyası vardır (`akis/test_b2_*.py`); görev, testi `SONUÇ: BAŞARILI` verince biter (B2-0 hariç: orada testlerin başarısız olması beklenir). **Testler ve imzalar değiştirilmez** (yanlış olduğunu düşünürseniz B1'e yazın; test hatası olabilir, birlikte düzeltilir).
 
 ---
 

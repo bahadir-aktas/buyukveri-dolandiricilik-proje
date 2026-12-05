@@ -160,7 +160,7 @@ Neyi teslim edeceğiniz paketinizin "Teslim listesi" bölümünde yazılıdır.
 **Git kullanmıyorsanız (web'den yükleme):**
 1. GitHub'da depo sayfasında dosyanın gideceği klasöre girin (örn. `veri_hazirlama`). Klasör GitHub'da henüz yoksa (örn. `veri/temiz/`): metin dosyaları (`sema.json`, `sutun_sozlugu.md`) için depo ana sayfasında **Add file → Create new file** → ad kutusuna klasör yoluyla birlikte yazın (örn. `veri/temiz/sema.json`; `/` yazınca klasör oluşur) → dosyanın içeriğini yapıştırın → aşağıdaki 3. adımla devam edin.
 2. **Add file → Upload files** → dosyaları sürükleyin (dosya başına en fazla 25 MB).
-3. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini seçin → **Propose changes** → **Create pull request**.
+3. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini seçin → **Propose changes** → **Create pull request**. (Depoya davetli değilseniz bu seçenek görünmez; doğrudan **Propose changes** → **Create pull request**.)
 4. Görevlerin teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Depo sorumlusu kontrol edip birleştirir ve ekip grubunda duyurur; diğerleri dosyaları bu duyurudan sonra alır.
 
 **Git kullanıyorsanız:** kendi dalınızda (branch) çalışın, birleştirme isteği (pull request) açın.

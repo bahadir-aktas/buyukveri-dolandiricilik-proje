@@ -13,7 +13,7 @@ Komutlar terminalde çalıştırılır: Windows'ta PowerShell, Mac'te Terminal.
 |---|---|
 | Bellek (RAM) | En az 12 GB (16 GB önerilir) |
 | Boş disk | En az 30 GB |
-| Windows | Windows 11 sürüm 23H2 (derleme 22631) ya da sonrası; Home olur. Windows 10 ise sürüm 22H2 (derleme 19045) olmalı; Docker yalnızca Microsoft'un hâlâ desteklediği Windows sürümlerini destekler, sorun çıkarsa B1'e haber verin. Sürümü görmek için: `winver`. Görev Yöneticisi → Performans → CPU'da "Sanallaştırma: Etkin" yazmalı; yazmıyorsa BIOS'tan açılır. |
+| Windows | Windows 11 sürüm 23H2 (derleme 22631) ya da sonrası; Home olur. Windows 10 ise sürüm 22H2 (derleme 19045) olmalı; Docker yalnızca Microsoft'un hâlâ desteklediği Windows sürümlerini destekler, sorun çıkarsa ekip grubuna yazın. Sürümü görmek için: `winver`. Görev Yöneticisi → Performans → CPU'da "Sanallaştırma: Etkin" yazmalı; yazmıyorsa BIOS'tan açılır. |
 | Mac | Apple Silicon (M1 ve sonrası) ya da Intel; macOS güncel |
 
 ## 2. Docker Desktop
@@ -32,8 +32,8 @@ Komutlar terminalde çalıştırılır: Windows'ta PowerShell, Mac'te Terminal.
 
 ## 3. Proje klasörü
 
-- Depoyu (proje klasörünü) normal diskinize koyun. Yolda **Türkçe karakter, boşluk ve OneDrive klasörü olmasın** (örn. Windows `C:\proje\dolandiricilik`, Mac `~/proje/dolandiricilik`). `BASLARKEN.md`'yi izlediyseniz bu bölüm zaten yapıldı.
-- Ekipte elden paylaşılan iki ham zip'i (`train_transaction.csv.zip`, `train_identity.csv.zip`) açmadan `veri/ham/` klasörüne koyun ve SHA-256'larını `ANLASMALAR.md`'deki değerlerle karşılaştırın (Windows: `Get-FileHash <dosya> -Algorithm SHA256 | Format-List`, Mac: `shasum -a 256 <dosya>`). Temiz veri (`veri/temiz/`) A1'in defteri çalıştırılarak üretilir.
+- Depoyu (proje klasörünü) normal diskinize koyun. Yolda **Türkçe karakter, boşluk ve OneDrive/iCloud/Drive klasörü olmasın** (örn. Windows `C:\proje\dolandiricilik`, Mac `~/proje/dolandiricilik`). `BASLARKEN.md`'yi izlediyseniz bu bölüm zaten yapıldı.
+- Ekipte elden paylaşılan iki ham zip'i (`train_transaction.csv.zip`, `train_identity.csv.zip`) açmadan `veri/ham/` klasörüne koyun ve SHA-256'larını `BASLARKEN.md` adım 5'teki (aynı değerler `ANLASMALAR.md`'de) değerlerle karşılaştırın (Windows: `Get-FileHash <dosya> -Algorithm SHA256 | Format-List`, Mac: `shasum -a 256 <dosya>`). Temiz veri (`veri/temiz/`) A1'in defteri çalıştırılarak üretilir.
 - Konteynerin içinde proje klasörü her zaman `/proje` olarak görünür.
 
 ## 4. İmajı derleme (bir kez; ~5 dk, internet gerekir)
@@ -50,7 +50,7 @@ Kontrol (her satır `OK`, son satır `SONUÇ: BAŞARILI` olmalı):
 docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py
 ```
 
-`HATA` ya da `Traceback` görürseniz durun ve B1'e haber verin.
+`HATA` ya da `Traceback` görürseniz durun ve çıktının tamamını ekip grubuna yazın.
 
 ## 5. A tarafı: Spark + JupyterLab
 
