@@ -105,7 +105,29 @@ Yapay zekâ kullanımı: (ne ürettirildi, nasıl doğrulandı — tek satır)
 Rapor paragrafı: (3–5 cümle, teknik dil: yöntem + sayı + gerekçe)
 ```
 
-Kartta bir **karar** verildiyse (ör. ÖNERİMİZ maddesi değiştirildi) ya da bir **ölçüm** yapıldıysa, asistan ayrıca karar notu / ölçüm notu üretir (şablonlar `rapor_notlari/README.md`).
+Kartta bir **karar** verildiyse (ör. ÖNERİMİZ maddesi kabul/değiştirildi, model seçildi) ya da bir **ölçüm** yapıldıysa, asistan ayrıca şunları üretir:
+
+```
+## <YYYY-AA-GG> · Karar · <başlık>
+Tür: karar notu
+Bağlam: (hangi sorun, hangi kısıtlar: bellek, süre, uyum, veri)
+Seçenekler: (en az 2; her biri için artı / eksi)
+Karar: (seçilen ve tek cümlelik gerekçe)
+Sonuçlar: (olumlu ve olumsuz)
+Dayanak: (ölçüm, belge)
+Rapor paragrafı: (3–5 cümle)
+```
+
+```
+## <YYYY-AA-GG> · Ölçüm · <başlık>
+Tür: ölçüm notu
+Soru: (neyi öğrenmek istedik)
+Düzen: (veri boyutu, sürümler, ayarlar, bellek)
+Sonuç: (tablo)
+Yorum: (1–2 cümle; hangi kararı etkiledi)
+Yeniden üretme: (komut / defter hücresi)
+Rapor paragrafı: (3–5 cümle)
+```
 
 Rapor notları önerilir, zorunlu değildir; ama final rapordaki "kim ne yaptı" ve teknik bölümler bu notlardan yazılır.
 

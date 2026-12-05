@@ -274,7 +274,7 @@ Tanımlarda: `t` = işlemin `TransactionDT` değeri. **Önceki işlemler** = ayn
 | `tutar_ort_orani` | double | `TransactionAmt / kart_tutar_ort_7g` | null |
 | `son_islemden_gecen_sn` | double | `t −` (7 gün içindeki en son önceki işlemin `TransactionDT`'si) | null |
 
-7 günden eski işlemler hiçbir özelliği etkilemez; bu yüzden kart geçmişi (durum) yalnızca son 7 günü tutar.
+7 günden eski işlemler hiçbir özelliği etkilemez; bu yüzden kart geçmişi (durum) yalnızca son 7 günü tutar. "Önceki işlem yoksa" sütunu, **son 7 gün içinde** önceki işlem yoksa demektir.
 
 ### 3.3 Dosyanın arayüzü (SABİT adlar ve imzalar; içini A2 yazar)
 
@@ -478,4 +478,4 @@ Her teslimle birlikte kısa bir teslim notu: ne yapıldı, ÖNERİMİZ maddeleri
 | 2026-12-04 | Ortak, 1, 2, 3, 4, 5, 6 | Taslak 4 (bağımsız inceleme + son tarama): mutlak `/proje` yolları ve içe aktarma, JAR ve shuffle ayarı, bellek bütçesi/.wslconfig, kart_id Spark tuzakları, gerçek örnek mesaj, gönderici kütüphane/ayarlar/yeniden başlatma kuralı, tür dönüşümü, bozuk mesaj tanımı, akış ayarları, sürüm uyum kontrolü, eşik–son model kuralı, tolerans, ilk 7 gün ve görülmemiş kartlar önerisi, ES güvenlik/hata/şablon adı, B2 sonuç dosyaları, bölüm numaraları | Hepsi |
 | 2026-12-04 | Ortak, 4 | Taslak 4 son okuma: "Dosya yolları" satırı mutlak yol kuralıyla uyumlu hale getirildi; sema.json ve sutun_sozlugu.md Git istisnası; 4.1 kaydetme örneği mutlak yol; v0 için boş sütun notu | Hepsi |
 | 2026-12-05 | Ortak, 2, 5 | Taslak 5 (altyapı kurulumu ve ölçümler): Spark 3.5.10/Python 3.10 ve paket sürümleri, ES/Kibana 8.19.26 (istemci 8.19.3), Kafka 3.9.2, proje klasörü normal diskte (WSL gerekmez), ara kayıt `/proje/ara_kayit/` Docker biriminde, bellek (Spark konteyneri 6 GB; A tarafı Docker ≥ 8 GB, bilgisayar ≥ 12 GB; servisler açıkken eğitim yok; tek Spark oturumu), servisler/profiller, gönderici ve sıfırlama betiği adları | Hepsi |
-| 2026-12-05 | 1, 6 | Taslak 5.1 (açıklama; anlam değişmedi): `sema.json` tür adı eşlemesi ve `zorunlu` değeri (1.6); teslim GitHub deposuna, veri Drive'a (6); "Kod deposu" satırı | A1, B1, B2 |
+| 2026-12-05 | 1, 3, 6 | Taslak 5.1 (açıklama; anlam değişmedi): `sema.json` tür adı eşlemesi ve `zorunlu` değeri (1.6); "önceki işlem yoksa" = son 7 gün içinde (3.2); teslim GitHub deposuna, veri Drive'a (6); "Kod deposu" satırı | A1, A2, B1, B2 |

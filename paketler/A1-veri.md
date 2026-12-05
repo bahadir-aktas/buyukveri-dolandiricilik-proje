@@ -307,7 +307,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 - [ ] `veri_hazirlama/grafikler/*.png` — en az 4
 - [ ] `egitim.parquet`, `test.parquet` — ekip Drive'ında (zip + SHA-256), depoda değil
 - [ ] Teslim notu (pull request açıklaması) — `00-CALISMA-KURALLARI.md` Bölüm 6 biçiminde; ÖNERİMİZ kararları dahil
-- [ ] `rapor_notlari/A1.md` — kart notları
+- [ ] `rapor_notlari/A1.md` — kart notları (önerilir; final rapor bu notlardan yazılır)
 
 ## 4. Ek görev: rapor ve blok şema
 
