@@ -51,7 +51,8 @@ DEĞİŞMEZ KURALLAR:
 - Belgede olmayan bilgi gerekirse "BELGEDE YOK: ..." de, uydurma, onay bekle.
 - Bir görev ancak bitti şartı (çoğunlukla testin "SONUÇ: BAŞARILI" çıktısı)
   kullanıcının yapıştırdığı gerçek çıktıyla karşılanınca biter (Görev B2-0'da
-  B2 testlerinin başarısız olması beklenir). Testi geçmek için testi ya da
+  B2 testlerinin başarısız olması beklenir; B2-0'ın "veri gelince" satırları
+  görevi kapatmayı beklemez, veri gelince ayrıca yapılır). Testi geçmek için testi ya da
   kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; fonksiyonu tam ver.
 - "Görev B2-N" yazılınca: paket dosyasında "### Görev B2-N" başlığını bul
@@ -114,7 +115,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **Yapılacaklar:**
 1. Depoyu bilgisayara alın: `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git` (önerilir) ya da GitHub sayfasında "Code → Download ZIP". Yol kuralı: Türkçe karakter, boşluk, OneDrive yok (örn. `C:\proje\dolandiricilik`, Mac'te `~/proje/dolandiricilik`).
 2. `altyapi/KURULUM.md`'yi Adım 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
-3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Görev B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Adım 3); A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra defterin Spark oturumunu kapatın: JupyterLab'de **Kernel → Shut Down All Kernels** (sekmeyi kapatmak yetmez; akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
+3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Görev B2-1'e geçin):** iki ham zip'i `BASLARKEN.md` adım 5'te `veri/ham/`'a zaten koydunuz; A1'in teslimini bekleyen kısım yalnızca şu: A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra defterin Spark oturumunu kapatın: JupyterLab'de **Kernel → Shut Down All Kernels** (sekmeyi kapatmak yetmez; akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
 4. `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir): siz değiştirmeyin, commit'lemeyin.
 5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Görev B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Görev B2-3'te).
 
@@ -122,8 +123,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | Kontrol | Beklenen |
 |---|---|
 | `imaj_test.py`, `test_altyapi.py` | `SONUÇ: BAŞARILI` |
-| Veri (A1 teslim edince) | `sema.json` → `egitim_satir` 472432, `test_satir` 118108 |
-| Gönderici `--en-fazla 100` (veri gelince) | "Bitti: 18655 ısınma + 100 test mesajı teslim edildi." |
+| Veri (A1 teslim edince; **görevi kapatmayı beklemez**) | `sema.json` → `egitim_satir` 472432, `test_satir` 118108 |
+| Gönderici `--en-fazla 100` (veri gelince; **görevi kapatmayı beklemez**) | "Bitti: 18655 ısınma + 100 test mesajı teslim edildi." |
 | B2 testleri | Hepsi başarısız, adım 5'teki mesajlarla |
 
 **Tuzaklar:** Docker'a 10 GB'tan az bellek (Elasticsearch ya da Spark kapanır); `veri/temiz/`'i Docker'ın oluşturması (içine yazılamaz; KURULUM "Sorun çıkarsa"); `docker compose down -v` (bütün verileri siler; yasak).

@@ -49,7 +49,7 @@ Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun; en üstteki **"Bu 
 ## 5. Ham veriyi yerine koyun
 
 1. Proje klasörünüzde `veri` klasörü, onun içinde `ham` klasörü oluşturun (yoksa).
-2. İki zip'i **açmadan ve adlarını değiştirmeden** `veri/ham/` içine koyun. (Açma işini ileride kod yapar; elle açmayın.)
+2. İki zip'i **açmadan ve adlarını değiştirmeden** `veri/ham/` içine koyun. (Açma işini ileride kod yapar; elle açmayın.) **Mac:** Safari indirdiği zip'i kendiliğinden açabilir; klasörde `.zip` yerine `.csv` görürseniz dosyayı yeniden alın (Safari → Ayarlar → Genel → "İndirdikten sonra güvenli dosyaları aç" seçimini kaldırın).
 3. Doğru dosyayı aldığınızı kontrol edin. Proje klasöründe çalıştırın:
    - Windows: `Get-FileHash veri\ham\*.zip -Algorithm SHA256 | Format-List` (kod tam görünsün diye)
    - Mac: `shasum -a 256 veri/ham/*.zip`
@@ -69,7 +69,7 @@ Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun; en üstteki **"Bu 
 
 Bu sırada: Docker Desktop kurulur, belleği ayarlanır, proje imajı derlenir (bir kez, ~5 dk, internet gerekir) ve test edilir. Testin son satırı `SONUÇ: BAŞARILI` olmalı; değilse durun ve ekip grubuna yazın.
 
-Sonunda `altyapi/` klasöründe A tarafı `docker compose up -d` (KURULUM Adım 5), B tarafı `docker compose --profile canli up -d --wait` (KURULUM Adım 6; JupyterLab'i de açar) çalıştırır. Sonra tarayıcınızı açıp adres çubuğuna **http://localhost:8888** yazın: **JupyterLab** açılır (kendiliğinden açılmaz). Kodları burada çalıştıracaksınız; bu sayfayı açık tutun.
+Sonunda `altyapi/` klasöründe A tarafı `docker compose up -d` (KURULUM Adım 5), B tarafı `docker compose --profile canli up -d --wait` (KURULUM Adım 6; JupyterLab'i de açar) çalıştırır. Sonra tarayıcınızı açıp adres çubuğuna **http://localhost:8888** yazın: **JupyterLab** açılır (kendiliğinden açılmaz). Kodları burada çalıştıracaksınız; bu sayfayı açık tutun. (**B2:** kodunuzu defter yerine `akis/` içindeki `.py` dosyalarına yazarsınız: JupyterLab'de dosyaya çift tıklayınca düzenleyici açılır. Testleri terminalden çalıştırırsınız; paketiniz gösterir.)
 
 ## 7. ChatGPT Projesini kurun
 

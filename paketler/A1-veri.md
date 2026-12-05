@@ -93,14 +93,14 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 1. Depoyu bilgisayara alın: GitHub sayfasında "Code → Download ZIP" ya da `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`.
    - Klasörün yolunda **Türkçe karakter, boşluk ve OneDrive/Drive eşitleme klasörü olmamalı** (örn. `C:\proje\dolandiricilik`).
 2. Docker Desktop'ı kurun, belleği ≥ 8 GB yapın (`KURULUM.md` Adım 2).
-3. Ekipte elden paylaşılan iki zip'i proje klasöründe `veri/ham/` içine koyun (zip'ler açılmaz, adları değişmez).
+3. Proje klasöründe `veri/ham/` klasörünü oluşturun (yoksa) ve ekipte elden paylaşılan iki zip'i içine koyun (zip'ler açılmaz, adları değişmez).
 4. SHA-256 kontrolü (proje klasöründe):
    - Windows PowerShell: `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256 | Format-List` (ve `train_identity.csv.zip`)
    - Mac Terminal: `shasum -a 256 veri/ham/*.zip`
    - Windows büyük harfle yazar; büyük/küçük harf farkı önemli değildir.
 5. İmajı derleyin ve test edin (`altyapi/` klasöründe): `docker compose build`, sonra `docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py`
 6. JupyterLab'i açın: `docker compose up -d` → http://localhost:8888
-7. Eksik klasörleri oluşturun (depodan boş gelmeyebilirler): proje klasöründe `veri/ham/`, `veri/temiz/`, `veri_hazirlama/grafikler/`. Windows Gezgini, Mac Finder ya da JupyterLab'in "New Folder" düğmesiyle oluşturulabilir.
+7. Eksik klasörleri oluşturun (depodan boş gelmeyebilirler): proje klasöründe `veri/temiz/`, `veri_hazirlama/grafikler/`. Windows Gezgini, Mac Finder ya da JupyterLab'in "New Folder" düğmesiyle oluşturulabilir.
 8. JupyterLab'de `veri_hazirlama/a1_veri_hazirlama.ipynb` defterini oluşturun. Bütün A1 kodu bu tek deftere yazılır; her görev deftere bir başlık (Markdown hücresi: "Görev A1-N — …") ile başlar.
 
 **Kontrol / bitti şartı:**

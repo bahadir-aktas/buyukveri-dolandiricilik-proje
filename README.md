@@ -8,7 +8,7 @@ Ders projesi (Bilgi Mühendisliği ve Büyük Veriye Giriş). Veri: IEEE-CIS Fra
 
 **İlk kez mi geldiniz? → [`BASLARKEN.md`](BASLARKEN.md)** sayfasını açın ve sırayla izleyin: indirme, kurulum, ChatGPT Projesi, görevler ve teslim adım adım anlatılır.
 
-**Sizin okumanız gerekenler yalnızca şunlar:** `BASLARKEN.md` ve kendi rol paketinizin (`paketler/`) **1. bölümü**. Görevlerin ayrıntısını ChatGPT size adım adım anlatır.
+**Sizin okumanız gerekenler yalnızca şunlar:** `BASLARKEN.md` ve kendi rol paketinizin (`paketler/`) **0. bölümü** (ChatGPT kurulumu) ile **1. bölümü**. Görevlerin ayrıntısını ChatGPT size adım adım anlatır.
 
 Depodaki diğer belgeler çoğunlukla ChatGPT içindir (siz onları ChatGPT Projenize yüklersiniz, okumanız gerekmez):
 - **`ANLASMALAR.md`** — parçalar arasındaki bütün adlar ve biçimler (tek doğru kaynak; çelişkide bu geçerlidir).
@@ -28,7 +28,7 @@ Depodaki diğer belgeler çoğunlukla ChatGPT içindir (siz onları ChatGPT Proj
 | `gonderici/` | B1 | İşlemleri Kafka'ya gönderen program |
 | `akis/` | B2 | Canlı puanlama programı |
 | `rapor_notlari/` | Herkes | Teknik rapor notları (iş, karar, ölçüm) |
-| `veri/` | — | Veri dosyaları depoya konmaz: ham zip'ler ekipte elden paylaşılır, temiz veri A1'in defteri çalıştırılarak üretilir; depoda yalnızca `veri/temiz/sema.json` ve `veri/temiz/sutun_sozlugu.md` |
+| `veri/` | — | Veri dosyaları depoya konmaz: ham zip'ler ekipte elden paylaşılır, temiz veri A1'in defteri çalıştırılarak üretilir; depoda yalnızca `veri/temiz/sema.json` ve `veri/temiz/sutun_sozlugu.md` olur (A1'in erken teslimiyle eklenir; o zamana kadar `veri/` klasörü depoda yoktur) |
 
 ## Çalışma kuralları
 
