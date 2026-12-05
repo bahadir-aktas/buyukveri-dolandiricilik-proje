@@ -201,7 +201,7 @@ Bu örnek sınırları sınar: aynı saniyedeki iki işlem (10 ve 11), tam 1 saa
 | Skor aralığı | her satırda 0 ≤ skor ≤ 1 |
 | `girdi_sutunlari` ∩ {`isFraud`, `TransactionID`, `TransactionDT`, `olay_zamani`, `kart_id`} | boş |
 | `model_bilgisi.json` | 4.3'teki bütün alanlar var; geçerli JSON |
-| `kontrol_ornekleri.csv` | tek dosya; 1.000 satır; sütunlar `TransactionID`, 5 özellik, `skor`; ilk satır `TransactionID` 3459432, son satır `TransactionID` 3460431 (bu iki kimlik yalnız A1'in gerçek verisinde tutar; deneme verisinde atlanır) |
+| `kontrol_ornekleri.csv` | tek dosya; 1.000 satır; sütunlar `TransactionID`, 5 özellik, `skor`; ilk satır `TransactionID` 3459432, son satır `TransactionID` 3460431 |
 | Teslim | `modeller/v0/` depoda (model klasörü küçüktür; 25 MB'ı aşarsa teslim notunda belirtin) |
 
 ---

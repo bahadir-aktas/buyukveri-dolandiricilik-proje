@@ -1,4 +1,4 @@
-# Veri Git'e konmaz (büyük; ekip Drive'ından alınır). İki istisna: B1 ve B2 bunlarla çalışır.
+# Veri Git'e konmaz (büyük; ham zip'ler ekipte elden paylaşılır, temiz veri A1'in defteriyle üretilir). İki istisna: herkes bunlara göre okur.
 veri/*
 !veri/temiz/
 veri/temiz/*
