@@ -163,7 +163,7 @@ Neyi teslim edeceğiniz paketinizin "Teslim listesi" bölümünde yazılıdır.
 3. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini seçin → **Propose changes** → **Create pull request**. (Depoya davetli değilseniz bu seçenek görünmez; doğrudan **Propose changes** → **Create pull request**.)
 4. Görevlerin teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Depo sorumlusu kontrol edip birleştirir ve ekip grubunda duyurur; diğerleri dosyaları bu duyurudan sonra alır.
 
-**Git kullanıyorsanız:** kendi dalınızda (branch) çalışın, birleştirme isteği (pull request) açın.
+**Git kullanıyorsanız:** kendi dalınızda (branch) çalışın, birleştirme isteği (pull request) açın. Depoya davetli değilseniz dalınızı doğrudan bu depoya gönderemezsiniz (`git push` yetki hatası verir): önce depo sayfasında sağ üstteki **Fork** düğmesiyle kendi hesabınızda bir kopya açın, dalınızı o kopyaya gönderin; GitHub kopyanızın sayfasında **Compare & pull request** düğmesini gösterir, pull request'i oradan bu depoya açın. Davetinizi kabul ettiyseniz fork gerekmez, dalınızı doğrudan bu depoya gönderirsiniz.
 
 Veri dosyaları (`veri/` altındakiler; `sema.json` ve `sutun_sozlugu.md` hariç) GitHub'a **yüklenmez**.
 
