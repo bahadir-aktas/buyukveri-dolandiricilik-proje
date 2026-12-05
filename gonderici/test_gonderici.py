@@ -116,6 +116,17 @@ r = calistir(GONDERICI, "--hiz-carpani", "100000", "--en-fazla", "5", ortam=orta
 m3 = mesajlar()
 kontrol("--en-fazla 5 → ısınma + 5 test", r.returncode == 0 and len(m3) == isinma_beklenen + 5, f"{len(m3)}")
 
+# --- 4. --bekle: ısınmadan sonra test satırlarından önce bekler (B2'nin ısınma partisini işlemesi için) ---
+calistir(SIFIRLA, "--evet")
+r = calistir(GONDERICI, "--hiz-carpani", "100000", "--en-fazla", "3", "--bekle", "4", ortam=ortam)
+m4 = mesajlar()
+zaman = lambda v: datetime.strptime(v["gonderim_zamani"], "%Y-%m-%dT%H:%M:%S.%fZ")
+son_isinma = max(zaman(v) for *_, v in m4 if v["isinma"]) if m4 else None
+ilk_test = min((zaman(v) for *_, v in m4 if not v["isinma"]), default=None)
+kontrol("--bekle 4 → ısınma ile ilk test mesajı arasında ≥ 4 sn", r.returncode == 0 and son_isinma and ilk_test and (ilk_test - son_isinma).total_seconds() >= 4,
+        f"{(ilk_test - son_isinma).total_seconds():.1f} sn" if son_isinma and ilk_test else (r.stdout + r.stderr)[-200:])
+kontrol("--bekle eksi değer → hata", calistir(GONDERICI, "--bekle", "-1", ortam=ortam).returncode != 0)
+
 calistir(SIFIRLA, "--evet")
 print("SONUÇ:", "BAŞARILI" if not hatalar else f"{len(hatalar)} HATA")
 sys.exit(1 if hatalar else 0)

@@ -1,0 +1,168 @@
+# B2: Canlı puanlama — Kafka'dan işlemleri okur, kart davranış özelliklerini (ortak/ozellikler.py) durumlu
+# olarak hesaplar, modelle puanlar ve Elasticsearch'e yazar (ANLASMALAR.md Anlaşma 2, 3.4, 4, 5).
+#
+# İSKELET: Adlar, imzalar ve açıklamalar SABİT; içleri B2 doldurur (paketler/B2-canli-puanlama.md kartları).
+# Her fonksiyonun testi: akis/test_b2_*.py. Bir kart, o kartın testi "SONUÇ: BAŞARILI" verince biter.
+#
+# Çalıştırma (servisler açık, sifirla.py yapılmış; altyapi/ klasöründe):
+#   docker compose --profile canli run --rm spark python3 /proje/akis/puanlama.py
+import os
+from datetime import datetime
+from typing import Callable, Iterator
+
+import pandas as pd
+from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql.streaming import StreamingQuery
+from pyspark.sql.types import StructType
+
+# --- Sabitler (ANLASMALAR.md; ortam değişkeniyle yalnız testler değiştirir) ---
+KAFKA_ADRESI = os.environ.get("KAFKA_ADRESI", "kafka:29092")
+KONU = "islemler"
+ES_ADRESI = os.environ.get("ES_ADRESI", "http://elasticsearch:9200")
+DIZIN = "islem-skorlari"
+VERI_KLASORU = os.environ.get("VERI_KLASORU", "/proje/veri/temiz")
+MODEL_KLASORU = os.environ.get("MODEL_KLASORU", "/proje/modeller/v0")
+ARA_KAYIT = os.environ.get("ARA_KAYIT", "/proje/ara_kayit/puanlama")
+TETIK = "2 seconds"
+ZAMAN_BICIMI = "yyyy-MM-dd'T'HH:mm:ss.SSSXXX"  # Anlaşma 2.5
+
+# Elasticsearch belgesinin alanları (Anlaşma 5.2, bu sırayla). P_emaildomain yalnız sema.json'da varsa yazılır.
+ES_ALANLARI = [
+    "TransactionID", "kart_id", "olay_zamani", "gonderim_zamani", "islenme_zamani", "gecikme_ms",
+    "TransactionAmt", "ProductCD", "card4", "card6", "P_emaildomain",
+    "kart_islem_sayisi_1s", "kart_islem_sayisi_24s", "kart_tutar_ort_7g", "tutar_ort_orani", "son_islemden_gecen_sn",
+    "skor", "esik", "alarm", "model_surumu", "gercek_etiket",
+]
+
+
+# ============ Kart B2-1: Kafka mesajını çözme (Anlaşma 2.2, 2.5) ============
+
+def sema_oku(klasor: str = VERI_KLASORU) -> dict:
+    """<klasor>/sema.json'ı okur ve sözlük olarak döndürür."""
+    raise NotImplementedError("B2: Kart B2-1")
+
+
+def json_semasi(sema: dict) -> StructType:
+    """sema.json → from_json için StructType.
+
+    Alanlar: sema["sutunlar"] sırasıyla (tur eşlemesi: long→LongType, int→IntegerType, double→DoubleType,
+    string→StringType, timestamp→TimestampType), sonra gonderim_zamani (TimestampType) ve isinma (BooleanType).
+    Bilinmeyen bir tur → ValueError.
+    """
+    raise NotImplementedError("B2: Kart B2-1")
+
+
+def mesajlari_coz(kafka_df: DataFrame, sema: dict) -> DataFrame:
+    """Kafka satırlarını (en az bir 'value' sütunu; binary ya da string) işlem satırlarına çevirir.
+
+    - from_json, json_semasi(sema) ve timestampFormat=ZAMAN_BICIMI ile.
+    - Çıktı sütunları: json_semasi(sema)'daki bütün alanlar (aynı sırayla) + 'bozuk' (boolean).
+    - bozuk = TransactionID boş (Anlaşma 2.5: bozuk JSON Spark'ta hata vermez, alanları boş satır üretir).
+    - Satır silinmez; bozuk satırlar sonraki aşamalarda işlenmez ve sayılır.
+    """
+    raise NotImplementedError("B2: Kart B2-1")
+
+
+# ============ Kart B2-2: Canlı davranış özellikleri (Anlaşma 3.4) ============
+
+def durum_fonksiyonu(anahtar: tuple, parcalar: Iterator[pd.DataFrame], durum) -> Iterator[pd.DataFrame]:
+    """applyInPandasWithState fonksiyonu (anahtar = (kart_id,)).
+
+    - Bir kartın bu mikro-partideki parçaları BİRLEŞTİRİLİR, tek ozellik_hesapla çağrısı yapılır (Anlaşma 3.4).
+    - Eski durum: durum.exists ise json_durum(durum.get[0]), değilse bos_durum(). Yeni durum: durum.update((durum_json(yeni),)).
+    - bozuk satırlar (bozuk = true; grup içinde bu sütunla ayrılır, kart_id'leri dolu da olabilir) durumu değiştirmez;
+      özellikleri boş olarak, olduğu gibi döndürülür.
+    - isinma satırları da işlenir (durumu doldururlar); puanlanmamaları sonraki aşamanın işidir.
+    - Çıktı: girdi sütunları (aynı sırayla) + OZELLIK_SUTUNLARI.
+    """
+    raise NotImplementedError("B2: Kart B2-2")
+
+
+def ozellik_ekle(df: DataFrame) -> DataFrame:
+    """mesajlari_coz çıktısına (akış DataFrame'i) 5 özelliği ekler.
+
+    groupBy("kart_id").applyInPandasWithState(durum_fonksiyonu, outputStructType=<girdi şeması + 5 özellik
+    (sayımlar IntegerType, diğerleri DoubleType)>, stateStructType="durum_json STRING",
+    outputMode="append", timeoutConf=GroupStateTimeout.NoTimeout).
+    """
+    raise NotImplementedError("B2: Kart B2-2")
+
+
+# ============ Kart B2-3: Model ve puan (Anlaşma 4) ============
+
+def model_yukle(klasor: str = MODEL_KLASORU):
+    """(PipelineModel.load(<klasor>/model), <klasor>/model_bilgisi.json sözlüğü) döndürür."""
+    raise NotImplementedError("B2: Kart B2-3")
+
+
+def surum_kontrol(model_bilgisi: dict, sema: dict, ozellik_surumu: str) -> None:
+    """model_bilgisi['sema_surumu'] == sema['surum'] ve model_bilgisi['ozellik_surumu'] == ozellik_surumu olmalı.
+    Değilse ValueError (mesajda iki değer de yazılır). Akış başlamadan çağrılır (Anlaşma 3.4)."""
+    raise NotImplementedError("B2: Kart B2-3")
+
+
+def puanla(parti_df: DataFrame, model, model_bilgisi: dict) -> DataFrame:
+    """Normal (akış olmayan) parti DataFrame'ini puanlar.
+
+    - Yalnız isinma = false ve bozuk = false satırlar (diğerleri çıktıda yok).
+    - isFraud model girdisi değildir; transform'dan önce 'gercek_etiket' adıyla ayrı tutulur.
+    - skor = vector_to_array("olasilik")[1] (double); esik = model_bilgisi["esik"];
+      alarm = skor >= esik; model_surumu = model_bilgisi["surum"].
+    - Çıktıda ES_ALANLARI için gereken bütün sütunlar bulunur (islenme_zamani ve gecikme_ms hariç).
+    """
+    raise NotImplementedError("B2: Kart B2-3")
+
+
+# ============ Kart B2-4: Elasticsearch'e yazma (Anlaşma 5) ============
+
+def es_belgeleri(pdf: pd.DataFrame, islenme_zamani: datetime) -> list:
+    """puanla çıktısının pandas hali → bulk için belge listesi.
+
+    Her belge: {"_index": DIZIN, "_id": str(TransactionID), "_source": {...}}.
+    _source: ES_ALANLARI (P_emaildomain pdf'te yoksa hariç), başka alan yok.
+    - islenme_zamani: verilen an (UTC). gecikme_ms = int((islenme_zamani − gonderim_zamani) milisaniye).
+    - Tarihler ISO-8601 UTC, milisaniyeli: "2018-04-20T02:55:00.000Z".
+    - Değerler Python türü (int/float/bool/str/None); NaN/NaT → None; sayımlar int; alarm bool; gercek_etiket int.
+    """
+    raise NotImplementedError("B2: Kart B2-4")
+
+
+def es_yaz(es, belgeler: list) -> int:
+    """elasticsearch.helpers.bulk ile yazar; yazılan belge sayısını döndürür.
+    Bir belge bile hata verirse istisna yükselir (hatalar sessizce geçilmez; Anlaşma 5.1)."""
+    raise NotImplementedError("B2: Kart B2-4")
+
+
+# ============ Kart B2-5: Akış (Anlaşma 2.3.1, 2.5, 3.4, 5.1) ============
+
+def parti_isleyici(model, model_bilgisi: dict, es) -> Callable[[DataFrame, int], None]:
+    """foreachBatch için fonksiyon döndürür: (parti_df, parti_no) → None.
+
+    Parti başına: persist; bozuk satırları say ve yaz (print); puanla; toPandas (parti küçüktür);
+    es_belgeleri(islenme_zamani = şimdi, UTC); es_yaz; unpersist; kısa özet yaz (parti_no, işlem, alarm, bozuk).
+    """
+    raise NotImplementedError("B2: Kart B2-5")
+
+
+def akisi_baslat(spark: SparkSession) -> StreamingQuery:
+    """Akışı kurar ve başlatır:
+    Kafka (KAFKA_ADRESI, KONU, startingOffsets="earliest") → mesajlari_coz → ozellik_ekle →
+    writeStream.foreachBatch(parti_isleyici(...)).option("checkpointLocation", ARA_KAYIT).trigger(processingTime=TETIK).
+    Başlamadan önce: sema_oku, model_yukle, surum_kontrol (uyuşmazsa başlamaz).
+    """
+    raise NotImplementedError("B2: Kart B2-5")
+
+
+def main() -> None:
+    spark = SparkSession.builder.appName("b2_canli_puanlama").getOrCreate()
+    sorgu = akisi_baslat(spark)
+    print(f"Akış başladı: {KONU} → {DIZIN} (ara kayıt: {ARA_KAYIT}). Durdurmak: Ctrl+C", flush=True)
+    try:
+        sorgu.awaitTermination()
+    except KeyboardInterrupt:          # Ctrl+C: ara kayıt tutarlı kalır; kapanışta Spark'ın bastığı py4j uyarıları zararsızdır
+        print("Durduruluyor…", flush=True)
+        sorgu.stop()
+
+
+if __name__ == "__main__":
+    main()

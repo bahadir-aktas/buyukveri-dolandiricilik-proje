@@ -1,7 +1,7 @@
 # B1: Gönderici — test dönemindeki işlemleri Kafka'ya canlı akış gibi gönderir (ANLASMALAR.md Anlaşma 2).
 # Önce ısınma (eğitimin son 7 günü, en yüksek hızda, isinma=true), sonra test satırları (ayarlı hızda, isinma=false).
 # Kullanım (servisler açık, sıfırlama yapılmış, B2 başlatılmış olmalı; altyapi/ klasöründe):
-#   docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py
+#   docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py [--hiz-carpani 1440] [--en-fazla N] [--bekle SN]
 #   Seçenekler: --hiz-carpani 1440 (varsayılan; verinin 1 günü = 1 dakika), --en-fazla N (yalnız ilk N test satırı)
 # Konu boş değilse çalışmaz: yarıda kalan gönderim kaldığı yerden devam ettirilmez, önce sifirla.py çalıştırılır.
 import argparse, json, math, os, sys, time
@@ -58,9 +58,13 @@ def main():
     ap = argparse.ArgumentParser(description="İşlemleri Kafka'ya canlı akış gibi gönderir (Anlaşma 2).")
     ap.add_argument("--hiz-carpani", type=float, default=1440, help="1440 → verinin 1 günü gerçekte 1 dakika (varsayılan)")
     ap.add_argument("--en-fazla", type=int, default=None, help="yalnız ilk N test satırı (deneme için)")
+    ap.add_argument("--bekle", type=float, default=0, help="ısınmadan sonra, test satırlarından önce beklenecek saniye "
+                    "(B2 ısınma partisini bitirsin; gecikme ölçümü ve demo için; varsayılan 0)")
     a = ap.parse_args()
     if a.hiz_carpani <= 0:
         sys.exit("HATA: --hiz-carpani pozitif olmalı.")
+    if a.bekle < 0:
+        sys.exit("HATA: --bekle eksi olamaz.")
 
     with open(os.path.join(VERI, "sema.json"), encoding="utf-8") as f:
         sema = json.load(f)
@@ -119,6 +123,9 @@ def main():
         gonder(isinma, True, hizli=True)
         if p.flush(60) != 0:
             sys.exit("HATA: ısınma mesajları 60 sn içinde teslim edilemedi.")
+        if a.bekle:
+            print(f"Isınma gönderildi; test satırlarından önce {a.bekle:g} sn bekleniyor...", flush=True)
+            time.sleep(a.bekle)
         sure = (pc.max(test["TransactionDT"]).as_py() - pc.min(test["TransactionDT"]).as_py()) / a.hiz_carpani if test.num_rows else 0
         print(f"Test: {test.num_rows} satır, hız çarpanı {a.hiz_carpani:g} (tahmini {sure / 60:.1f} dk)...", flush=True)
         gonder(test, False, hizli=False)

@@ -187,7 +187,7 @@ Bu örnek sınırları sınar: aynı saniyedeki iki işlem (10 ve 11), tam 1 saa
 
 **Yapılacaklar:**
 1. Eğitim döneminin son ~50 bin satırını alın. Anlaşma 4.1: v0'ın girdi/çıktı sütunları v1 ile aynı olmalı; bu yüzden **sütun çıkarılmaz**. Parçada tamamen boş kalan bir sayısal sütun `Imputer`'ı bozarsa parçayı büyütün (örn. 100 bin satır).
-2. Bu parçaya `ozellik_hesapla`'yı `groupBy("kart_id").applyInPandas(...)` ile uygulayın (Anlaşma 3.4).
+2. Bu parçaya `ozellik_hesapla`'yı `groupBy("kart_id").applyInPandas(...)` ile uygulayın (Anlaşma 3.4). Eğitmeden önce sonucu `veri/ara/`'ya Parquet olarak yazıp oradan okuyun ya da `persist()` edin; aksi halde eğitim her turda özellikleri baştan hesaplar (Kart A2-4 adım 2).
 3. Pipeline'ı kurun (4.2): sayısal sütunlar için boş değer işleme (örn. `Imputer`), metin sütunları için `StringIndexer(handleInvalid="keep")` (+ isterseniz `OneHotEncoder`), `VectorAssembler`, basit bir sınıflandırıcı (örn. `LogisticRegression`). `probabilityCol="olasilik"`, `predictionCol="tahmin"`. Etiket: `isFraud` double'a çevrilir; Pipeline içinde etiket için aşama yok.
 4. Kaydedin: `pipeline_modeli.write().overwrite().save("/proje/modeller/v0/model")`.
 5. `model_bilgisi.json` (4.3'teki bütün alanlar; `surum` `"v0"`, `ozellik_surumu` = `OZELLIK_SURUMU`, `sema_surumu` = `sema.json` → `surum`, `girdi_sutunlari` = gerçekten kullanılanlar; `esik` `0.5`; metrikler v0 için hesaplanabilir ya da 0; `notlar`'a "sahte model, başarı ölçütü değil" ve hangi veriyle (A1 / deneme) eğitildiği).
@@ -213,7 +213,7 @@ Bu örnek sınırları sınar: aynı saniyedeki iki işlem (10 ve 11), tam 1 saa
 
 **Yapılacaklar:**
 1. `egitim.parquet`'i okuyun; `groupBy("kart_id").applyInPandas(...)` ile özellikleri **bütün eğitim dönemine tek seferde** ekleyin. İlk 7 günü çıkarmak ve %90/%10 ayırmak özellikler hesaplandıktan **sonra** yapılır (önce süzerseniz sonraki günlerin ve doğrulama diliminin kart geçmişi eksik kalır). `applyInPandas` için çıktı şeması açıkça verilir (girdi sütunları + 5 özellik; sayımlar `int`, diğerleri `double`).
-2. Sonucu ara dosya olarak kaydetmek isterseniz **`/proje/veri/ara/`** altına Parquet olarak yazın (`veri/` Git'e girmez). Kaydetmek zorunlu değil; yeniden hesaplamak ~1 dk sürer.
+2. Sonucu **`/proje/veri/ara/egitim_ozellikli.parquet`** olarak yazın ve sonraki kartlarda **bu dosyadan okuyun** (`veri/` Git'e girmez). Bu adım zorunludur: Spark tabloları tembel hesaplar; model eğitimi veriyi tur tur defalarca okur ve kaydedilmemiş özellik tablosu **her turda baştan hesaplanır** (denendi: küçük bir lojistik regresyon bile 10 dakikada bitmedi). Yazıp yeniden okumak bunu önler; `persist()` de işe yarar ama oturum kapanınca kaybolur.
 3. Aşağıdaki kontrol değerlerini hesaplayın (eğitim dönemi, yalnız eğitim geçmişiyle).
 
 **Kontrol / bitti şartı** (eğitim dönemi, 472.432 satır):
@@ -349,6 +349,7 @@ Sunumda model bölümü (1–2 slayt): sınıf dengesizliği ve neden PR-AUC; za
 
 | Belirti | Ne yapılır |
 |---|---|
+| `fit` saatlerce sürüyor, tek çekirdek çalışıyor | Özellik tablosu kaydedilmeden eğitiliyor; her turda `applyInPandas` baştan çalışıyor. Kart A2-4 adım 2: `veri/ara/egitim_ozellikli.parquet`'e yazıp oradan okuyun. |
 | "Java heap space" / konteyner kapandı | Başka defter, Kafka, Elasticsearch kapalı mı; `toPandas()` yapan büyük hücre var mı; ağaç sayısı/derinliği azaltın. `KURULUM.md` → "Sorun çıkarsa". |
 | `Imputer` "surrogate" / boş sütun hatası | O sütun seçilen parçada tamamen boş; parçayı büyütün ya da sütunu çıkarıp `notlar`a yazın. |
 | `StringIndexer` canlıda/testte yeni değerde hata | `handleInvalid="keep"` verilmemiş. |

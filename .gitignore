@@ -19,3 +19,4 @@ __pycache__/
 spark-warehouse/
 metastore_db/
 derby.log
+akis/deneme_modeli/
