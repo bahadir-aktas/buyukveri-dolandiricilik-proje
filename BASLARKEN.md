@@ -7,7 +7,7 @@ Bu sayfa projeye ilk kez katılan herkes içindir. Sırayla izleyin; her adımı
 - **İki zip dosyası:** `train_transaction.csv.zip` ve `train_identity.csv.zip` (veri; depoda yoktur).
 - **Ekip grubu:** ekibin ortak mesajlaşma grubu. Sorular, duyurular ve teslimler orada.
 
-**İlk gün yapın:** GitHub hesabınız yoksa açın, kullanıcı adınızı ekip grubuna yazın. GitHub'dan gelen davet e-postasını **kabul edin**. Teslim için bu gerekir (adım 11); ilk teslim beklediğinizden erken gelebilir.
+**İlk gün yapın:** GitHub hesabınız yoksa açın (ücretsiz), kullanıcı adınızı ekip grubuna yazın. Teslim için hesap gerekir (adım 11); ilk teslim beklediğinizden erken gelebilir. Depoya davet gelirse e-postadaki daveti kabul edin; davet gelmese de teslim yapabilirsiniz (adım 11).
 
 ---
 
@@ -153,7 +153,7 @@ A1 temiz veriyi zip'leyip elden de paylaşabilir (zorunlu değil). Öyle alırsa
 
 Neyi teslim edeceğiniz paketinizin "Teslim listesi" bölümünde yazılıdır.
 
-**GitHub'a yazma izni:** sayfanın başındaki "İlk gün yapın" adımı. Davet kabul edilmeden yükleme yapılamaz.
+**GitHub'a yükleme izni:** GitHub hesabınızla giriş yapmış olmanız yeterli. Depoya davetli değilseniz de aşağıdaki web yolu çalışır: GitHub "bu projede yazma izniniz yok" diye bir not gösterir, dosyalarınızı kendi hesabınızda deponun bir kopyasına (**fork**) koyar ve oradan bizim depoya pull request açar. Bu normaldir; aşağıdaki adımları aynen izleyin, son düğmenin adı **Propose changes** olur.
 
 **GitHub kullanmanızı öneriyoruz:** teslim ve güncellemeler tek yerden olur, kim neyi ne zaman gönderdi görünür.
 
@@ -196,6 +196,7 @@ Depoda bir dosya değişince (özellikle `ANLASMALAR.md`, paketler) **ekip grubu
 | **`sema.json`** | Temiz verinin sütun adlarını ve türlerini listeleyen dosya; herkes buna göre okur. |
 | **Model v0 / v1** | v0: B2 akışı kurabilsin diye hızlıca eğitilen deneme modeli. v1: asıl model. |
 | **Dal (branch), pull request** | Git'te ana kopyayı bozmadan ayrı çalışma kolu; pull request, o koldaki değişikliğin ana kopyaya eklenmesi isteği. |
+| **Fork** | Deponun sizin GitHub hesabınızdaki kopyası. Depoya davetli değilken yükleme yaparsanız GitHub kendiliğinden açar; teslimin bize ulaşması için pull request oradan gelir. |
 | **Commit** | Git'te yaptığınız değişiklikleri bir açıklamayla kaydetmek ("şu dosyaları şöyle değiştirdim"). Web'den yüklemede GitHub bunu sizin yerinize yapar. |
 | **Isınma (B tarafı)** | Canlı akış başlamadan önce gönderilen geçmiş işlemler: kartların son 7 günlük geçmişi dolsun diye gönderilir, puanlanmaz ve panoya yazılmaz. |
 | **Ara kayıt (B tarafı)** | Canlı akışın nerede kaldığını ve kartların geçmişini sakladığı klasör (`/proje/ara_kayit`). Akış durup yeniden başlayınca buradan devam eder; sıfırlamada silinir. |
