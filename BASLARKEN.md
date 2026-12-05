@@ -17,7 +17,7 @@ https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje
 
 ## 2. Depoyu indirin ve proje klasörünüzü oluşturun
 
-1. Sayfadaki yeşil **Code** düğmesi → **Download ZIP**. (Git biliyorsanız: `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`)
+1. Sayfadaki yeşil **Code** düğmesi → **Download ZIP**. (Git biliyorsanız ya da öğrenmek isterseniz: `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`. Zorunlu değil ama önerilir: güncellemeler tek komutla gelir, adım 12.)
 2. Zip'i açın. İçinden `buyukveri-dolandiricilik-proje-main` adlı bir klasör çıkar. **İçinde `README.md` olan klasör** sizin **proje klasörünüzdür** (bazen bir klasörün içinde aynı adlı ikinci bir klasör olur; içteki doğrudur).
 3. Bu klasörü şu yere taşıyıp adını değiştirin:
    - Windows: `C:\proje\dolandiricilik`

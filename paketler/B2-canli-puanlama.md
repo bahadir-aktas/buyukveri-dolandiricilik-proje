@@ -75,7 +75,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 **Bilgisayar şartı:** ≥ 12 GB RAM (16 GB önerilir); Docker'a **10 GB** bellek (bütün servisler birlikte; `ANLASMALAR.md` → "Bellek"). Akış çalışırken başka defter ya da Spark oturumu açık olmaz.
 
-**Git ile çalışma:** B tarafı GitHub'da dallarla çalışır: kendi dalınız (örn. `b2-kart-2`), iş bitince pull request. Birleştirmeden önce ilgili testler çalıştırılır ve sonuç PR açıklamasına yapıştırılır. `veri/`, `ara_kayit/` ve geçici `ortak/ozellikler.py` commit'lenmez.
+**Git ile çalışma (önerilir, zorunlu değil):** Git kullanıyorsanız kendi dalınızda (örn. `b2-kart-2`) çalışın, iş bitince pull request açın; güncellemeler tek komutla (`git pull`) gelir. Kullanmıyorsanız teslim ve güncelleme `BASLARKEN.md` adım 11–12'deki web yoluyla yapılır. Her iki yolda da teslimden önce ilgili testler çalıştırılır ve sonuç teslim notuna yapıştırılır. `veri/`, `ara_kayit/` ve geçici `ortak/ozellikler.py` commit'lenmez.
 
 **Testlerin çalıştırılması:** Hepsi `altyapi/` klasöründe, servisler açıkken ya da kapalıyken (tabloda):
 
@@ -101,9 +101,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **İlgili:** `altyapi/KURULUM.md` (Bölüm 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
 
 **Yapılacaklar:**
-1. Depoyu klonlayın (`git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje`). Yol kuralı: Türkçe karakter, boşluk, OneDrive yok (örn. `C:\proje\dolandiricilik`, Mac'te `~/proje/dolandiricilik`).
+1. Depoyu bilgisayara alın: `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git` (önerilir) ya da GitHub sayfasında "Code → Download ZIP". Yol kuralı: Türkçe karakter, boşluk, OneDrive yok (örn. `C:\proje\dolandiricilik`, Mac'te `~/proje/dolandiricilik`).
 2. `altyapi/KURULUM.md`'yi Bölüm 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
-3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Kart B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Bölüm 3); `git pull` ile A1'in defterini alın ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra JupyterLab'i kapatın (akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
+3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Kart B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Bölüm 3); A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra JupyterLab'i kapatın (akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
 4. `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir): siz değiştirmeyin, commit'lemeyin.
 5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Kart B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Kart B2-3'te).
 
@@ -254,7 +254,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **Yapılacaklar:**
 1. `karsilastir`: docstring'deki kurallar (sayımlar birebir; ondalıklar ve skor `TOLERANS`; iki taraf boşsa uyuşur).
 2. `main` (`tutarlilik`): `MODEL_KLASORU/kontrol_ornekleri.csv` ile ES'deki aynı `TransactionID`'li kayıtları karşılaştırıp `akis/sonuclar/tutarlilik.csv`'ye yazar; uyuşmayan satır sayısını basar.
-3. Ölçüm: geçici `ozellikler.py`'yi silin, A2'ninkini alın (`git pull`); `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın; A1'in defterinin son halini çalıştırıp `veri/temiz/`'i yeniden üretin; `sifirla.py --evet` → akış (A2'nin modeliyle) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince `olcumler.py tutarlilik`.
+3. Ölçüm: geçici `ozellikler.py`'yi silin, A2'ninkini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12); `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın; A1'in defterinin son halini çalıştırıp `veri/temiz/`'i yeniden üretin; `sifirla.py --evet` → akış (A2'nin modeliyle) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince `olcumler.py tutarlilik`.
 
 **Kontrol / bitti şartı:** `test_b2_6_7_olcumler.py` (karşılaştırma kısmı) başarılı; `tutarlilik.csv`'de **0 uyuşmayan satır** (1.000 işlem × 6 sütun karşılaştırıldı). Uyuşmazlık varsa: hangi sütun, hangi işlem → A2 ile birlikte kök neden (çoğunlukla sıralama, 7 gün sınırı ya da tür).
 
