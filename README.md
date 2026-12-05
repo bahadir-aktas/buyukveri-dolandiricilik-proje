@@ -6,6 +6,8 @@ Ders projesi (Bilgi Mühendisliği ve Büyük Veriye Giriş). Veri: IEEE-CIS Fra
 
 ## Nereden başlanır
 
+**İlk kez mi geldiniz? → [`BASLARKEN.md`](BASLARKEN.md)**: indirme, kurulum, ChatGPT Projesi ve teslim adım adım.
+
 1. **`ANLASMALAR.md`** — parçalar arasındaki bütün adlar ve biçimler (tek doğru kaynak). Önce bunu okuyun.
 2. **`paketler/`** — her rolün ayrıntılı iş paketi; önce `paketler/00-CALISMA-KURALLARI.md`.
 3. **`altyapi/KURULUM.md`** — Docker kurulumu ve servislerin başlatılması.
