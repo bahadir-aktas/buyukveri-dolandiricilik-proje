@@ -34,8 +34,13 @@ def oku(ad, sutunlar, filtre=None):
 def konu_bos_mu():
     c = Consumer({"bootstrap.servers": KAFKA, "group.id": "gonderici-denetim", "enable.auto.commit": False})
     try:
-        bilgi = c.list_topics(KONU, timeout=10).topics.get(KONU)
-        if bilgi is None or bilgi.error is not None:
+        # Sıfırlamadan hemen sonra yeni konunun bilgisi bir an gecikebilir: birkaç kez sor.
+        for _ in range(10):
+            bilgi = c.list_topics(KONU, timeout=10).topics.get(KONU)
+            if bilgi is not None and bilgi.error is None and bilgi.partitions:
+                break
+            time.sleep(1)
+        else:
             sys.exit(f"HATA: '{KONU}' konusu yok. Önce: python3 /proje/altyapi/hazirla.py")
         return all(c.get_watermark_offsets(TopicPartition(KONU, b), timeout=10)[1] == 0 for b in bilgi.partitions)
     finally:
