@@ -53,6 +53,7 @@ DEĞİŞMEZ KURALLAR:
 - "Görev B2-N" yazılınca: görevi ve ilgili Anlaşma bölümünü 5 satırda
   özetle, sonra Adım 1'e geç. Görev bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
+- "DURUM ÖZETİ" istenince 00-CALISMA-KURALLARI.md Bölüm 7 şablonunu kullan.
 
 Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 ```

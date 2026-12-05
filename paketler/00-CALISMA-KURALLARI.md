@@ -131,10 +131,24 @@ Rapor paragrafı: (3–5 cümle)
 
 Rapor notları önerilir, zorunlu değildir; ama final rapordaki "kim ne yaptı" ve teknik bölümler bu notlardan yazılır.
 
-## 7. Uzun sohbetler
+## 7. Uzun sohbetler ve DURUM ÖZETİ
 
 - Aynı sohbette görevlere sırayla devam edilebilir; her görev için yeni sohbet gerekmez.
-- Sohbet uzayınca (asistan eski kodu ya da adları karıştırmaya başlarsa) kullanıcı "DURUM ÖZETİ" ister: görev, tamamlanan adımlar, açık sorun, kodun son hali. Bu özet yeni sohbete yapıştırılıp devam edilir.
+- Asistan sohbetin ne kadar dolduğunu bilemez; eski mesajlar dolunca sessizce unutulur. Belirtiler: daha önce verilmiş bir bilgiyi yeniden sormak, ad ya da yol karıştırmak, önceki kodla çelişen kod yazmak. Kullanıcı bunları görünce "DURUM ÖZETİ" yazar; asistan aşağıdaki şablonu doldurur, kullanıcı onu Projede açtığı yeni sohbete yapıştırıp "buradan devam" der.
+- Özet en fazla ~25 satırdır; içine kod konmaz (kod defterde/dosyada durur; yalnız dosya yolları ve defterdeki başlıklar yazılır). Bilinmeyen alan "bilinmiyor" diye yazılır, uydurulmaz.
+- İki görev arasında yeni sohbete geçilecekse DURUM ÖZETİ yerine son görevin teslim notu yapıştırılır (aynı bilgiyi taşır).
+- Yeni sohbette özet yapıştırılınca asistan önce özeti 3 satırda doğrular (görev, adım, sıradaki iş), sonra Bölüm 3 şablonuyla sıradaki adımdan devam eder.
+
+```
+DURUM ÖZETİ — <ROL> / Görev <kod> / Adım k
+Tamamlanan görevler: (kod listesi)
+Bu görevde biten adımlar: …
+Kararlar (ÖNERİMİZ dahil) + tek cümle gerekçe: …
+Tutan kontroller: (beklenen | çıkan)
+Dosyalar: (tam yollar; defterdeki başlıklar — kod yok)
+Açık sorun: (hata metninin ilk satırı; yoksa "yok")
+Sıradaki adım: …
+```
 
 ## 8. Asistanın yanıt öncesi iç kontrolü
 

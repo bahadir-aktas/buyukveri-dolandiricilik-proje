@@ -104,7 +104,14 @@ Not: Her rolün ilk görevi (`…-0`, kurulum) bu sayfanın 2, 5 ve 6. adımlar�
 7. Görev bitince ChatGPT iki kısa metin yazar:
    - **Teslim notu:** bu görevde ne yaptığınızın özeti. Proje klasörünüzde `teslim_notlari.txt` adlı bir dosyaya ekleyin (bu dosya depoya yüklenmez); teslim ederken (adım 11) gerekir.
    - **Rapor notu:** hocaya verilecek final rapora girecek teknik paragraf. Proje klasörünüzde `rapor_notlari/` klasöründeki **kendi rolünüzün dosyasının** (örn. `rapor_notlari/A1.md`) sonuna yapıştırın. Dosya yoksa JupyterLab'de oluşturun: sol paneldeki `rapor_notlari` klasörüne girin → **File → New → Text File** → adını `A1.md` yapın. (Not Defteri kullanırsanız "Kayıt türü: Tüm Dosyalar" seçin; yoksa `A1.md.txt` olur.)
-8. Sonraki görev için aynı sohbette `Görev A1-1` yazmanız yeterli. Sohbet çok uzayıp ChatGPT eski kodu ya da adları karıştırmaya başlarsa `DURUM ÖZETİ` yazın; çıkan özeti Projede açacağınız yeni bir sohbete yapıştırıp kaldığınız yerden devam edin.
+8. Sonraki görev için aynı sohbette `Görev A1-1` yazmanız yeterli.
+
+**Sohbet uzarsa: DURUM ÖZETİ.** ChatGPT bir sohbette ancak belli miktarda yazıyı aklında tutar; sohbet uzadıkça en eski mesajları sessizce unutur ve bunu size söylemez. Şunlardan birini görürseniz zamanı gelmiştir: daha önce verdiğiniz bir bilgiyi yeniden soruyor, dosya ya da sütun adlarını karıştırıyor, az önceki koduyla çelişen kod yazıyor, yanıtlar belirgin yavaşladı.
+1. Sohbete `DURUM ÖZETİ` yazın. ChatGPT nerede kaldığınızı (görev, adım, verilen kararlar, tutan kontroller, dosyalar, sıradaki iş) kısa bir metinde toplar.
+2. Projenizde **yeni bir sohbet** açın, bu metni yapıştırın ve `buradan devam` yazın. Kod kaybolmaz: kodunuz defterde, belgeler Projede durur.
+3. Bir görev yeni bitmişse özet yerine o görevin teslim notunu yapıştırmanız yeterli.
+
+İpucu: kod yazılan işlerde ChatGPT'nin **Thinking** (düşünen) modelini seçerseniz sohbet çok daha uzun süre unutmadan devam eder; daha yavaş yanıt verir.
 
 ## 9. Kim kimi bekler
 
