@@ -23,7 +23,7 @@ Ders projesi (Bilgi Mühendisliği ve Büyük Veriye Giriş). Veri: IEEE-CIS Fra
 | `gonderici/` | B1 | İşlemleri Kafka'ya gönderen program |
 | `akis/` | B2 | Canlı puanlama programı |
 | `rapor_notlari/` | Herkes | Teknik rapor notları (iş, karar, ölçüm) |
-| `veri/` | — | Veri dosyaları depoya konmaz (ekip Drive'ı); yalnızca `veri/temiz/sema.json` ve `veri/temiz/sutun_sozlugu.md` |
+| `veri/` | — | Veri dosyaları depoya konmaz: ham zip'ler ekipte elden paylaşılır, temiz veri A1'in defteri çalıştırılarak üretilir; depoda yalnızca `veri/temiz/sema.json` ve `veri/temiz/sutun_sozlugu.md` |
 
 ## Çalışma kuralları
 

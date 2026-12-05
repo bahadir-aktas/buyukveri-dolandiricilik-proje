@@ -32,7 +32,7 @@ Komutlar terminalde çalıştırılır: Windows'ta PowerShell, Mac'te Terminal.
 ## 3. Proje klasörü
 
 - Depoyu (proje klasörünü) normal diskinize koyun. Yolda **Türkçe karakter, boşluk ve OneDrive klasörü olmasın** (örn. Windows `C:\proje\buyukveri`, Mac `~/proje/buyukveri`).
-- Ham veri dosyalarını ekip Drive'ından `veri/ham/` klasörüne koyun.
+- Ekipte elden paylaşılan iki ham zip'i (`train_transaction.csv.zip`, `train_identity.csv.zip`) açmadan `veri/ham/` klasörüne koyun ve SHA-256'larını `ANLASMALAR.md`'deki değerlerle karşılaştırın (Windows: `Get-FileHash <dosya> -Algorithm SHA256`, Mac: `shasum -a 256 <dosya>`). Temiz veri (`veri/temiz/`) A1'in defteri çalıştırılarak üretilir.
 - Konteynerin içinde proje klasörü her zaman `/proje` olarak görünür.
 
 ## 4. İmajı derleme (bir kez; ~5 dk, internet gerekir)

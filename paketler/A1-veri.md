@@ -57,10 +57,10 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 |---|---|
 | **Yapar** | Ham zip'leri açar, Spark ile okur; türleri düzeltir; `olay_zamani` ve `kart_id` üretir; zamana göre eğitim/test diye böler; ek sütunları seçer ve gerekçelendirir; Parquet + `sema.json` + `sutun_sozlugu.md` yazar; veri tanıtım grafiklerini çizer. |
 | **Yapmaz** | Boş değer doldurma, ölçekleme, kategori kodlama, davranış özellikleri (bunlar A2'nin), satır silme, Kaggle sütun adlarını değiştirme, kimlik tablosunu (`train_identity`) birleştirme (ilk sürümde kullanılmıyor; Anlaşma 1.7). |
-| **Girdi** | `veri/ham/train_transaction.csv.zip`, `veri/ham/train_identity.csv.zip` (ekip Drive'ından) |
+| **Girdi** | `veri/ham/train_transaction.csv.zip`, `veri/ham/train_identity.csv.zip` (ekipte elden paylaşılır; depoda yok) |
 | **Çıktı** | `veri/temiz/egitim.parquet/`, `veri/temiz/test.parquet/`, `veri/temiz/sema.json`, `veri/temiz/sutun_sozlugu.md`, `veri_hazirlama/a1_veri_hazirlama.ipynb`, `veri_hazirlama/grafikler/*.png` |
 | **Kimi bekler** | Kimseyi. İlk gün başlar. |
-| **Kim onu bekler** | A2 (eğitim verisi; o zamana kadar ham veriyle çalışır), B1/B2 (`sema.json` ve `test.parquet`; o zamana kadar B1'in ürettiği deneme verisiyle çalışırlar). |
+| **Kim onu bekler** | A2 (eğitim verisi; o zamana kadar ham veriyle çalışır), B1/B2 (`sema.json` ve `test.parquet`; gerçek veriyle akış denemesi bunu bekler). **Zincirin başı sizsiniz:** diğer roller veri gerektiren işlerini sizin defterinizle yapar. |
 | **Öncelik** | `sema.json`'ın erken teslimi (Kart A1-5 biter bitmez) herkesin işini hızlandırır. |
 | **A1'in klasörleri** | Yalnız bunlara yazar: `veri/ham/` (açılmış CSV'ler), `veri/temiz/`, `veri_hazirlama/`, `rapor_notlari/A1.md`. Başka klasöre dokunmaz. |
 
@@ -83,7 +83,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 1. Depoyu bilgisayara alın: GitHub sayfasında "Code → Download ZIP" ya da `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`.
    - Klasörün yolunda **Türkçe karakter, boşluk ve OneDrive/Drive eşitleme klasörü olmamalı** (örn. `C:\proje\dolandiricilik`).
 2. Docker Desktop'ı kurun, belleği ≥ 8 GB yapın (`KURULUM.md` Adım 2).
-3. Ekip Drive'ındaki iki zip'i proje klasöründe `veri/ham/` içine koyun (zip'ler açılmaz, adları değişmez).
+3. Ekipte elden paylaşılan iki zip'i proje klasöründe `veri/ham/` içine koyun (zip'ler açılmaz, adları değişmez).
 4. SHA-256 kontrolü (proje klasöründe):
    - Windows PowerShell: `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256` (ve `train_identity.csv.zip`)
    - Mac Terminal: `shasum -a 256 veri/ham/*.zip`
@@ -245,7 +245,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
    - `zorunlu`: Anlaşma 1.2'deki 14 sütunda `true`, ek sütunlarda `false`.
    - UTF-8, 2 boşluk girintili.
 4. `sutun_sozlugu.md`: her sütun için şu sütunlu bir tablo: `ad | tur | zorunlu | bosluk_orani_egitim | anlam | gerekce`. Boşluk oranı **eğitim verisinden** hesaplanır. Anlam: Kaggle açıklaması; anonim sütunlarda "anonim — veri sahibi açıklamamış". Tablonun altında ek bölümler: `kart_id` tanımı ve sınırları (`addr1` boş gruplar), `olay_zamani`'nın yapay olduğu, bölme kuralı ve sınır değerleri.
-5. **Erken teslim:** Bu kart biter bitmez `sema.json` ve `sutun_sozlugu.md`'yi depoya gönderin (Kart A1-7'deki yolla); Parquet'leri ekip Drive'ına koyun. Diğer roller bunlarla gerçek veriye geçer.
+5. **Erken teslim:** Bu kart biter bitmez defterin o ana kadarki halini, `sema.json`'ı ve `sutun_sozlugu.md`'yi depoya gönderin (Kart A1-7'deki yolla). Parquet gönderilmez: diğer roller defterinizi kendi bilgisayarlarında çalıştırıp `veri/temiz/`'i üretir. Bu yüzden defter yalnız `veri/ham/`'daki iki zip'le, başka hiçbir dosyaya dayanmadan baştan sona çalışmalıdır.
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
@@ -292,7 +292,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 3. Teslim (depoya):
    - Git kullanan: `a1-veri` adlı bir dal açın, aşağıdaki dosyaları ekleyin, pull request açın; açıklamaya teslim notunu yapıştırın.
    - Git kullanmayan: GitHub sayfasında ilgili klasöre "Add file → Upload files" ile yükleyin (dosya başına 25 MB sınırı); açıklamaya teslim notunu yazın.
-4. Parquet klasörleri depoya **konmaz**: `egitim.parquet/` ve `test.parquet/` klasörlerini zip'leyip ekip Drive'ına koyun; zip'lerin SHA-256'sını teslim notuna yazın.
+4. Parquet klasörleri depoya **konmaz** ve kimseye gönderilmez: diğer roller defteri çalıştırıp aynı dosyaları üretir. Teslim notuna kendi çıktınızın satır sayılarını ve sınır satırını yazın (başkaları kendi çalıştırmalarını bununla karşılaştırır).
 5. `rapor_notlari/A1.md` dosyasına kart notlarınızı ekleyin (her kart sonunda ChatGPT'nin ürettiği RAPOR NOTU).
 
 **Kontrol / bitti şartı:** "Restart and Run All" hatasız; teslim listesi (Bölüm 3) tam.
@@ -305,7 +305,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 - [ ] `veri/temiz/sema.json` — Parquet'le birebir (erken teslim: Kart A1-5 sonunda)
 - [ ] `veri/temiz/sutun_sozlugu.md` — her sütun + `kart_id`, `olay_zamani`, bölme bölümleri
 - [ ] `veri_hazirlama/grafikler/*.png` — en az 4
-- [ ] `egitim.parquet`, `test.parquet` — ekip Drive'ında (zip + SHA-256), depoda değil
+- [ ] `egitim.parquet`, `test.parquet` — depoda değil; defter temiz bir klasörde Run All ile bunları yeniden üretiyor
 - [ ] Teslim notu (pull request açıklaması) — `00-CALISMA-KURALLARI.md` Bölüm 6 biçiminde; ÖNERİMİZ kararları dahil
 - [ ] `rapor_notlari/A1.md` — kart notları (önerilir; final rapor bu notlardan yazılır)
 

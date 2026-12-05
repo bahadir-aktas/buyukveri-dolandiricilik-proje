@@ -67,9 +67,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 |---|---|
 | **Yapar** | `akis/puanlama.py` (mesaj çözme, durumlu özellikler, puanlama, ES'e yazma, akış); `akis/olcumler.py` (tutarlılık ve gecikme ölçümü); `akis/sonuclar/tutarlilik.csv`, `akis/sonuclar/gecikme.csv`; A2'ninki gelene kadar **geçici** `ortak/ozellikler.py` (yalnız kendi bilgisayarında). |
 | **Yapmaz** | Veri hazırlama (A1), model eğitimi ve kalıcı `ortak/ozellikler.py` (A2), servisler, gönderici, Kibana panosu (B1). Özellik tanımlarını, mesaj ve ES alanlarını tek başına değiştirmez (`ANLASMALAR.md` Bölüm 7). |
-| **Girdi** | Kafka `islemler` konusu (B1'in göndericisi, Anlaşma 2); `veri/temiz/sema.json` (A1; gelene kadar B1'in deneme verisi); `ortak/ozellikler.py` (A2; gelene kadar kendi geçici sürümünüz); `modeller/vN/` (A2; v0 gelene kadar kendi deneme modeliniz, Kart B2-3). |
+| **Girdi** | Kafka `islemler` konusu (B1'in göndericisi, Anlaşma 2); `veri/temiz/` (A1'in defterini çalıştırarak siz üretirsiniz); `ortak/ozellikler.py` (A2; gelene kadar kendi geçici sürümünüz); `modeller/vN/` (A2; v0 gelene kadar kendi deneme modeliniz, Kart B2-3). |
 | **Çıktı** | `islem-skorlari` dizinine yazılan kayıtlar (Anlaşma 5.2); `akis/puanlama.py`, `akis/olcumler.py`; `akis/sonuclar/*.csv`; `rapor_notlari/B2.md` (önerilir). |
-| **Kimi bekler** | Kimseyi beklemeden başlar: deneme verisi B1'den, geçici özellikler ve deneme modeli kendinden. A1'in gerçek verisi, A2'nin `ozellikler.py`'si ve v0/v1 modeli gelince aynı testler yeniden çalıştırılır (Kart B2-6). |
+| **Kimi bekler** | Veri gerektirmeyen kartlarla hemen başlar: B2-0 (kurulum), B2-1, B2-2 (geçici özellikler kendinden), B2-3'ün test kısmı, B2-4 — bunların testleri kendi küçük örnek verisini üretir. Gerçek veri gerektirenler (B2-3 adım 4 deneme modeli, B2-5, B2-7) A1'in ilk teslimini (defter + `sema.json`) bekler; B2-6 ayrıca A2'nin `ozellikler.py`'si ve modelini. |
 | **Kim onu bekler** | B1 (Kibana panosu gerçek kayıtlarla), demo. |
 | **B2'nin klasörleri** | Yalnız bunlara yazar: `akis/`, `rapor_notlari/B2.md`. `ortak/` A2'nindir: geçici `ozellikler.py` depoya **gönderilmez**. |
 
@@ -95,7 +95,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ## 2. Kartlar
 
-### Kart B2-0 — Kurulum ve deneme verisi
+### Kart B2-0 — Kurulum
 
 **Amaç:** Bütün servisleri kendi bilgisayarınızda çalıştırmak ve testlerin (henüz) başarısız olduğunu görmek.
 **İlgili:** `altyapi/KURULUM.md` (Bölüm 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
@@ -103,16 +103,16 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **Yapılacaklar:**
 1. Depoyu klonlayın (`git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje`). Yol kuralı: Türkçe karakter, boşluk, OneDrive yok (örn. `C:\proje\dolandiricilik`, Mac'te `~/proje/dolandiricilik`).
 2. `altyapi/KURULUM.md`'yi Bölüm 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
-3. **Deneme verisi:** B1, A1 biçiminde (Anlaşma 1) bir deneme verisi hazırlar ve ekip Drive'ına koyar (`veri_temiz_deneme.zip`). Zip'i `veri/temiz/`'e açın: `egitim.parquet/`, `test.parquet/`, `sema.json` (`"surum": "deneme"`). A1'in gerçek verisi gelince bu klasörün içeriği onunla değiştirilir. **Dikkat:** `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir); sizdeki deneme `sema.json`'ı commit'lemeyin. A1 teslim edince önce `veri/temiz/` içeriğini silin, sonra `git pull` (A1'in `sema.json`'ı gelir) ve Parquet dosyalarını Drive'dan alın; aksi halde `git pull` "untracked ... would be overwritten" hatasıyla durur ya da `sema.json` ile Parquet farklı veriden olur.
-4. Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `python3 /proje/altyapi/sifirla.py --evet`.
+3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Kart B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Bölüm 3); `git pull` ile A1'in defterini alın ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra JupyterLab'i kapatın (akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
+4. `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir): siz değiştirmeyin, commit'lemeyin.
 5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Kart B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Kart B2-3'te).
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
 |---|---|
 | `imaj_test.py`, `test_altyapi.py` | `SONUÇ: BAŞARILI` |
-| Deneme verisi | `sema.json` → `egitim_satir` 472432, `test_satir` 118108 |
-| Gönderici `--en-fazla 100` | "Bitti: 18655 ısınma + 100 test mesajı teslim edildi." |
+| Veri (A1 teslim edince) | `sema.json` → `egitim_satir` 472432, `test_satir` 118108 |
+| Gönderici `--en-fazla 100` (veri gelince) | "Bitti: 18655 ısınma + 100 test mesajı teslim edildi." |
 | B2 testleri | Hepsi başarısız, adım 5'teki mesajlarla |
 
 **Tuzaklar:** Docker'a 10 GB'tan az bellek (Elasticsearch ya da Spark kapanır); `veri/temiz/`'i Docker'ın oluşturması (içine yazılamaz; KURULUM "Sorun çıkarsa"); `docker compose down -v` (bütün verileri siler; yasak).
@@ -189,10 +189,10 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 3. `puanla`: yalnız `isinma = false` ve `bozuk = false`; `isFraud` → `gercek_etiket` (int) olarak ayrılır, modele verilmez; `skor = vector_to_array("olasilik")[1]`; `esik`, `alarm = skor >= esik`, `model_surumu` `model_bilgisi`'nden.
 4. **Uçtan uca test için deneme modeli** (A2'nin v0'ı gelene kadar; başarısı önemsiz, yalnız akış için):
    - Betik: `akis/deneme_modeli/egit.py`; çıktı `akis/deneme_modeli/model/` ve `akis/deneme_modeli/model_bilgisi.json`. Bu klasör `.gitignore`'da (depoya gitmez).
-   - Veri: deneme verisinin eğitim döneminin **son ~50 bin satırı** (Anlaşma 4.1'deki v0 önerisi); geçici `ozellik_hesapla` ile `groupBy("kart_id").applyInPandas(...)`.
+   - Veri (A1'in verisi gerekir, adım B2-0/3): eğitim döneminin **son ~50 bin satırı** (Anlaşma 4.1'deki v0 önerisi); geçici `ozellik_hesapla` ile `groupBy("kart_id").applyInPandas(...)`.
    - Girdi sütunları (öneri): `ProductCD`, `card4`, `card6` (kategorik) ve `TransactionAmt`, `C1`, `C13`, `D1` + 5 özellik (sayısal). Yasak girdiler Anlaşma 4.2.
    - Pipeline: `StringIndexer(handleInvalid="keep")` → `OneHotEncoder(handleInvalid="keep")` → `Imputer` → `VectorAssembler` → `LogisticRegression(labelCol=..., probabilityCol="olasilik", predictionCol="tahmin")`; etiket `isFraud`'un double hali.
-   - `model_bilgisi.json`: `surum: "v0-deneme"`, `sema_surumu: "deneme"`, `ozellik_surumu: "1"`, `esik: 0.1` ve Anlaşma 4.3'teki diğer alanlar (değerler önemsiz).
+   - `model_bilgisi.json`: `surum: "v0-deneme"`, `sema_surumu` = `sema.json` → `surum`, `ozellik_surumu: "1"`, `esik: 0.1` ve Anlaşma 4.3'teki diğer alanlar (değerler önemsiz).
    - Eğitmeden önce özellikli tabloyu `persist()` edin ya da Parquet'e yazıp okuyun: yoksa eğitim her turda özellikleri baştan hesaplar ve dakikalarca sürer (denendi).
    - Eğitim sırasında servisler kapalı (`docker compose --profile canli stop`); çalıştırma: `docker compose run --rm spark python3 /proje/akis/deneme_modeli/egit.py`.
    - Açılış kontrolü: `docker compose run --rm spark python3 -c "from akis.puanlama import model_yukle; print(model_yukle('/proje/akis/deneme_modeli')[1]['surum'])"` → `v0-deneme`.
@@ -249,12 +249,12 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **İlgili:** Anlaşma 4.4.
 **Fonksiyon:** `olcumler.karsilastir` ve `olcumler.main(["tutarlilik"])` (komut satırında `olcumler.py tutarlilik`).
 **Test:** `test_b2_6_7_olcumler.py`.
-**Ne zaman:** A1'in gerçek verisi, A2'nin `ortak/ozellikler.py`'si ve bir modeli (`modeller/v0/` ya da `v1/`, `kontrol_ornekleri.csv` ile) gelince. Deneme verisiyle yapılmaz (A2'nin kontrol dosyası A1'in verisine göredir).
+**Ne zaman:** A1'in gerçek verisi, A2'nin `ortak/ozellikler.py`'si ve bir modeli (`modeller/v0/` ya da `v1/`, `kontrol_ornekleri.csv` ile) gelince. (A2'nin kontrol dosyası A1'in verisine göredir.)
 
 **Yapılacaklar:**
 1. `karsilastir`: docstring'deki kurallar (sayımlar birebir; ondalıklar ve skor `TOLERANS`; iki taraf boşsa uyuşur).
 2. `main` (`tutarlilik`): `MODEL_KLASORU/kontrol_ornekleri.csv` ile ES'deki aynı `TransactionID`'li kayıtları karşılaştırıp `akis/sonuclar/tutarlilik.csv`'ye yazar; uyuşmayan satır sayısını basar.
-3. Ölçüm: geçici `ozellikler.py`'yi silin, A2'ninkini alın (`git pull`); `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın; `veri/temiz/`'i A1'in verisiyle değiştirin; `sifirla.py --evet` → akış (A2'nin modeliyle) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince `olcumler.py tutarlilik`.
+3. Ölçüm: geçici `ozellikler.py`'yi silin, A2'ninkini alın (`git pull`); `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın; A1'in defterinin son halini çalıştırıp `veri/temiz/`'i yeniden üretin; `sifirla.py --evet` → akış (A2'nin modeliyle) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince `olcumler.py tutarlilik`.
 
 **Kontrol / bitti şartı:** `test_b2_6_7_olcumler.py` (karşılaştırma kısmı) başarılı; `tutarlilik.csv`'de **0 uyuşmayan satır** (1.000 işlem × 6 sütun karşılaştırıldı). Uyuşmazlık varsa: hangi sütun, hangi işlem → A2 ile birlikte kök neden (çoğunlukla sıralama, 7 gün sınırı ya da tür).
 
@@ -305,7 +305,7 @@ Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`
 | `NotImplementedError: B2: Kart ...` | O kartın fonksiyonu henüz dolu değil; doğru kartta mısınız? |
 | Testte `ModuleNotFoundError: ortak.ozellikler` | Geçici `ozellikler.py` yok ya da `/proje/ortak/` dışında (Kart B2-2 adım 1) |
 | Akış başlarken ara kayıtla (checkpoint) ilgili hata: durum şeması uyuşmazlığı, "does not support recovering from checkpoint" vb. | Ara kayıt eski ya da başka bir sorgunun (kod/şema değişti); `sifirla.py --evet` |
-| Akış başlamıyor: `sema_surumu uyuşmuyor` | Model başka veriyle eğitilmiş (örn. `"deneme"` ↔ A1'in `"1"`); doğru modeli `MODEL_KLASORU` ile verin |
+| Akış başlamıyor: `sema_surumu uyuşmuyor` | Model `sema.json`'ın başka bir sürümüyle eğitilmiş (A1 defteri güncelledi); modeli yeniden eğitin ya da doğru modeli `MODEL_KLASORU` ile verin |
 | ES `strict_dynamic_mapping_exception` | Şablonda olmayan bir alan yazılıyor; `_source` yalnız `ES_ALANLARI` |
 | ES `index_not_found` / alanlar yanlış türde | `hazirla.py` çalıştırılmadan yazılmış; `sifirla.py --evet` sonra `hazirla.py` |
 | Gönderici "konu boş değil" | Yarım gönderim devam ettirilmez: akışı durdur → `sifirla.py --evet` → akış → gönderici |

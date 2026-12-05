@@ -62,9 +62,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 |---|---|
 | **Yapar** | `ortak/ozellikler.py` (5 davranış özelliği); eğitim verisine özellikleri ekleme; Pipeline (boş değer işleme, kategori kodlama, vektörleştirme, model); model karşılaştırma; eşik seçimi; test ölçümü; `modeller/vN/` teslimi (`model/`, `model_bilgisi.json`, `kontrol_ornekleri.csv`); sonuç grafikleri. |
 | **Yapmaz** | Veri temizleme/bölme (A1), canlı akış (B2), Elasticsearch/Kibana (B1). `ANLASMALAR.md`'deki özellik tanımlarını tek başına değiştirmez (Bölüm 7). |
-| **Girdi** | `veri/temiz/egitim.parquet/`, `veri/temiz/test.parquet/`, `veri/temiz/sema.json` (A1'den). A1 teslim edene kadar: ham veri (Kart A2-1, A2-2) ve B1'in A1 biçimindeki deneme verisi (Kart A2-3). |
+| **Girdi** | `veri/temiz/egitim.parquet/`, `veri/temiz/test.parquet/`, `veri/temiz/sema.json` (A1'den). A1'in defterini kendi bilgisayarınızda çalıştırarak üretirsiniz. A1 teslim edene kadar: ham veri (Kart A2-1, A2-2). |
 | **Çıktı** | `ortak/ozellikler.py`, `model_egitimi/a2_model.ipynb`, `model_egitimi/grafikler/*.png`, `modeller/v0/`, `modeller/v1/` (ve sonraki sürümler) |
-| **Kimi bekler** | A1'in temiz verisini (gerçek eğitim için). Beklerken Kart A2-1, A2-2 ve v0 (deneme verisiyle) yapılır. |
+| **Kimi bekler** | A1'in temiz verisini (gerçek eğitim için). Beklerken Kart A2-1 ve A2-2 yapılır; v0 (A2-3) A1'in ilk teslimiyle (Kart A1-5 erken teslim) yapılır. |
 | **Kim onu bekler** | B2: önce `ortak/ozellikler.py` ve `modeller/v0/` (uçtan uca akışı kurmak için), sonra `modeller/v1/`. **Öncelik sırası: `ozellikler.py` → v0 → v1.** |
 | **A2'nin klasörleri** | Yalnız bunlara yazar: `ortak/`, `model_egitimi/`, `modeller/`, `veri/ara/` (yalnız ara dosyalar; Git'e girmez), `rapor_notlari/A2.md`. `veri/ham/` ve `veri/temiz/`'e yazmaz (okur). |
 
@@ -82,7 +82,7 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
 **Yapılacaklar:**
 1. Depoyu bilgisayara alın (GitHub "Code → Download ZIP" ya da `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`). Yolda Türkçe karakter, boşluk, OneDrive/Drive eşitleme klasörü olmamalı (örn. `C:\proje\dolandiricilik`).
 2. Docker Desktop'ı kurun, belleği ≥ 8 GB yapın (`altyapi/KURULUM.md` Adım 2).
-3. Eksik klasörleri oluşturun: `veri/ham/`, `veri/ara/`, `ortak/`, `model_egitimi/grafikler/`, `modeller/`. Ekip Drive'ındaki iki ham zip'i `veri/ham/`'a koyun (açmadan, adını değiştirmeden).
+3. Eksik klasörleri oluşturun: `veri/ham/`, `veri/ara/`, `ortak/`, `model_egitimi/grafikler/`, `modeller/`. Ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (açmadan, adını değiştirmeden).
 4. SHA-256: Windows `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256` (ve `train_identity.csv.zip`); Mac `shasum -a 256 veri/ham/*.zip`. Büyük/küçük harf farkı önemsiz.
 5. `altyapi/` klasöründe: `docker compose build`, sonra `docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py` → son satır `SONUÇ: BAŞARILI`. Sonra `docker compose up -d` → http://localhost:8888.
 6. JupyterLab'de `model_egitimi/a2_model.ipynb` defterini oluşturun. Model kodu bu deftere yazılır; her kart bir başlıkla (Markdown hücresi "Kart A2-N — …") başlar. `ortak/ozellikler.py` ayrı bir Python dosyasıdır; defterde `from ortak.ozellikler import ...` ile alınır. `/proje` imajda Python yolundadır; bu yüzden Spark'ın işçi süreçleri de (`applyInPandas`) dosyayı bulur. Dosyayı `/proje` dışına koymayın ya da defterin içinde tanımlamayın: işçiler `ModuleNotFoundError` verir ve B2 aynı dosyayı kullanamaz. Dosyayı değiştirdikten sonra defterin çekirdeğini yeniden başlatın (Python eski hâlini bellekte tutar).
@@ -183,7 +183,7 @@ Bu örnek sınırları sınar: aynı saniyedeki iki işlem (10 ve 11), tam 1 saa
 **Amaç:** Gerçek Pipeline yapısında ama hızlıca eğitilmiş, başarısı önemsiz bir model teslim etmek. B2 bununla uçtan uca akışı kurar.
 **İlgili:** Anlaşma 4.1 (v0), 4.2 (Pipeline kuralları), 4.3 (`model_bilgisi.json`), 4.4 (`kontrol_ornekleri.csv`).
 
-**Girdi:** A1'in `veri/temiz/` dosyaları; henüz yoksa B1'in A1 biçimindeki deneme verisi (ekip Drive'ında; `sema.json`'ı da vardır). A1'in gerçek verisi gelince v0 aynı kodla yeniden üretilir (birkaç dakika).
+**Girdi:** A1'in `veri/temiz/` dosyaları: A1'in depodaki defterini (ilk teslim, Kart A1-5) kendi bilgisayarınızda Run All ile çalıştırarak üretin. A1 defteri güncellerse v0 aynı kodla yeniden üretilir (birkaç dakika).
 
 **Yapılacaklar:**
 1. Eğitim döneminin son ~50 bin satırını alın. Anlaşma 4.1: v0'ın girdi/çıktı sütunları v1 ile aynı olmalı; bu yüzden **sütun çıkarılmaz**. Parçada tamamen boş kalan bir sayısal sütun `Imputer`'ı bozarsa parçayı büyütün (örn. 100 bin satır).
