@@ -1,4 +1,4 @@
-# Kart B2-4 testi: es_belgeleri (servis gerekmez) ve es_yaz (Elasticsearch gerekir; Anlaşma 5).
+# Görev B2-4 testi: es_belgeleri (servis gerekmez) ve es_yaz (Elasticsearch gerekir; Anlaşma 5).
 #   docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_4_es.py
 # DİKKAT: sifirla.py'yi çalıştırır → islem-skorlari dizini, Kafka'daki işlemler ve ara kayıt silinir.
 import json, os, re, subprocess, sys, traceback

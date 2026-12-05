@@ -1,4 +1,4 @@
-# Kart B2-2 testi: durumlu canlı özellikler (ozellik_ekle) = toplu hesap (Anlaşma 3.3 tutarlılık şartı). Servis gerekmez.
+# Görev B2-2 testi: durumlu canlı özellikler (ozellik_ekle) = toplu hesap (Anlaşma 3.3 tutarlılık şartı). Servis gerekmez.
 # Dosya akış kaynağıyla birden çok mikro-parti çalıştırır; akışı durdurup aynı ara kayıttan yeniden başlatır.
 # Gerekir: ortak/ozellikler.py (A2'ninki ya da B2'nin geçici sürümü).
 #   docker compose run --rm spark python3 /proje/akis/test_b2_2_ozellik.py

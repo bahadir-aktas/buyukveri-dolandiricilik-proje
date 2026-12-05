@@ -1,4 +1,4 @@
-# Kart B2-5 testi: uçtan uca canlı puanlama (Anlaşma 2.3.1, 2.4, 3.4, 5).
+# Görev B2-5 testi: uçtan uca canlı puanlama (Anlaşma 2.3.1, 2.4, 3.4, 5).
 # Gerekir: servisler açık (--profile canli), hazirla.py yapılmış, veri/temiz/ (A1'in ya da B1'in deneme verisi),
 #          model (varsayılan /proje/modeller/v0; başka klasör için MODEL_KLASORU ortam değişkeni).
 #   docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_5_akis.py
@@ -25,7 +25,7 @@ AKIS = ["python3", "-c", "from akis import puanlama; puanlama.main()"]   # çal�
 GUNLUK = tempfile.mktemp(suffix="_akis.log")
 
 if not os.path.exists(os.path.join(MODEL, "model_bilgisi.json")):
-    kontrol("model var", False, f"{MODEL} boş. A2'nin v0'ı gelmediyse kendi deneme modelinizi kurup MODEL_KLASORU ile verin (Kart B2-3 adım 4)"); bitir()
+    kontrol("model var", False, f"{MODEL} boş. A2'nin v0'ı gelmediyse kendi deneme modelinizi kurup MODEL_KLASORU ile verin (Görev B2-3 adım 4)"); bitir()
 bilgi = json.load(open(os.path.join(MODEL, "model_bilgisi.json"), encoding="utf-8"))
 sema = json.load(open(os.path.join(VERI, "sema.json"), encoding="utf-8"))
 from elasticsearch import Elasticsearch

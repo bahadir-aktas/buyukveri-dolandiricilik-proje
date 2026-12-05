@@ -3,7 +3,7 @@
 Bu dosya, her rolün ChatGPT Projesine yüklenen üç dosyadan biridir:
 1. `ANLASMALAR.md` — parçalar arası adlar ve biçimler (tek doğru kaynak)
 2. `paketler/00-CALISMA-KURALLARI.md` — bu dosya: nasıl çalışılır
-3. `paketler/<ROL>.md` — rolün kartları (A1-veri.md, A2-model.md, B1-altyapi.md, B2-canli-puanlama.md)
+3. `paketler/<ROL>.md` — rolün görevleri (A1-veri.md, A2-model.md, B1-altyapi.md, B2-canli-puanlama.md)
 
 Projenin "Talimatlar" alanına yapıştırılacak metin her rol paketinin **0. bölümündedir**.
 
@@ -22,21 +22,21 @@ Projenin "Talimatlar" alanına yapıştırılacak metin her rol paketinin **0. b
 - Bellek: aynı anda **tek Spark oturumu** (tek defter ya da tek canlı akış). Bütün veriyi `toPandas()` ile pandas'a çevirmek yasaktır; pandas'a yalnızca küçük örnek ya da özet tablo çevrilir. (Ayrıntı: `ANLASMALAR.md` → "Bellek".)
 - Rastgelelik: `seed = 42`. Zaman dilimi: UTC. Kodlama: UTF-8.
 
-## 2. Bir kartın akışı
+## 2. Bir görevin akışı
 
-1. Kullanıcı "Kart <kod>" yazar (örn. "Kart A1-3"); aynı sohbette önceki kartın devamı da olabilir.
-2. Asistan kartı en fazla 5 satırda özetler: amaç, girdi, çıktı, "bitti" şartı, `ANLASMALAR.md`'deki ilgili bölüm.
-3. Kart adımlara bölünür; her yanıtta **tek adım** verilir.
+1. Kullanıcı "Görev <kod>" yazar (örn. "Görev A1-3"); aynı sohbette önceki görevin devamı da olabilir.
+2. Asistan görevi en fazla 5 satırda özetler: amaç, girdi, çıktı, "bitti" şartı, `ANLASMALAR.md`'deki ilgili bölüm.
+3. Görev adımlara bölünür; her yanıtta **tek adım** verilir.
 4. Kullanıcı kodu çalıştırır, gerçek çıktıyı yapıştırır.
 5. Çıktı beklenenle aynıysa sonraki adıma geçilir; değilse hata protokolü (Bölüm 4).
-6. Son adımda kartın kontrolleri yapılır (kontrol değerleri ya da test betiği). Hepsi tutarsa **teslim notu ve rapor notu** (Bölüm 6) üretilir.
+6. Son adımda görevin kontrolleri yapılır (kontrol değerleri ya da test betiği). Hepsi tutarsa **teslim notu ve rapor notu** (Bölüm 6) üretilir.
 
 ## 3. Yanıt şablonu (her yanıtta, bu sırayla)
 
 ```
 KART <kod> — Adım k / toplam
 Amaç: (tek cümle)
-Bitti şartı: (kartta yazan şart, aynen)
+Bitti şartı: (görevde yazan şart, aynen)
 
 Dosya / hücre: <tam yol ya da "defter: <ad>, hücre N">
 <kodun TAMAMI>
@@ -59,7 +59,7 @@ Beklenen çıktı: <örnek çıktı ya da kontrol edilecek satırlar>
 4. Aynı hata 3 denemede çözülmezse durulur ve şu rapor üretilir (kullanıcı ekip grubuna iletir):
 
 ```
-TAKILDIM — <ROL> / Kart <kod> / Adım k
+TAKILDIM — <ROL> / Görev <kod> / Adım k
 Ne yapılmaya çalışılıyor: …
 Çalıştırılan: …
 Hata (tam metin): …
@@ -80,21 +80,21 @@ Bilinen sorunlar ve çözümleri: `altyapi/KURULUM.md` → "Sorun çıkarsa" (be
 - Veri dosyalarını (`veri/`), şifre ya da anahtar dosyalarını (örn. `kaggle.json`) depoya koymak.
 - `docker compose down -v` ve Docker'ın "Clean / Purge data", "Reset to factory defaults" seçenekleri (`altyapi/KURULUM.md` → "Yasaklar").
 
-## 6. Kart sonu: teslim notu + rapor notu
+## 6. Görev sonu: teslim notu + rapor notu
 
-Kart bitince asistan ikisini birlikte üretir. Teslim notu pull request açıklamasına, rapor notu `rapor_notlari/<ROL>.md` dosyasının sonuna eklenir (biçim ve örnekler: `rapor_notlari/README.md`).
+Görev bitince asistan ikisini birlikte üretir. Teslim notu pull request açıklamasına, rapor notu `rapor_notlari/<ROL>.md` dosyasının sonuna eklenir (biçim ve örnekler: `rapor_notlari/README.md`).
 
 ```
-TESLİM — <ROL> / Kart <kod>
+TESLİM — <ROL> / Görev <kod>
 Oluşan/değişen dosyalar: (tam yollar)
 Kontrol: (beklenen değer | çıkan değer — her kontrol için bir satır)
 ÖNERİMİZ maddeleri: (kabul edildi / değiştirildi + neden)
 Bilinen sınırlar: (yoksa "yok")
-Sonraki kart: <kod>
+Sonraki görev: <kod>
 ```
 
 ```
-## <YYYY-AA-GG> · Kart <kod> · <başlık>
+## <YYYY-AA-GG> · Görev <kod> · <başlık>
 Tür: iş notu
 Yöntem: (kullanılan Spark/MLlib işlemleri, fonksiyonlar, parametreler — adlarıyla)
 Kontrol değerleri: (beklenen | çıkan)
@@ -105,7 +105,7 @@ Yapay zekâ kullanımı: (ne ürettirildi, nasıl doğrulandı — tek satır)
 Rapor paragrafı: (3–5 cümle, teknik dil: yöntem + sayı + gerekçe)
 ```
 
-Kartta bir **karar** verildiyse (ör. ÖNERİMİZ maddesi kabul/değiştirildi, model seçildi) ya da bir **ölçüm** yapıldıysa, asistan ayrıca şunları üretir:
+Görevde bir **karar** verildiyse (ör. ÖNERİMİZ maddesi kabul/değiştirildi, model seçildi) ya da bir **ölçüm** yapıldıysa, asistan ayrıca şunları üretir:
 
 ```
 ## <YYYY-AA-GG> · Karar · <başlık>
@@ -133,12 +133,12 @@ Rapor notları önerilir, zorunlu değildir; ama final rapordaki "kim ne yaptı"
 
 ## 7. Uzun sohbetler
 
-- Aynı sohbette kart kart devam edilebilir; her kart için yeni sohbet gerekmez.
-- Sohbet uzayınca (asistan eski kodu ya da adları karıştırmaya başlarsa) kullanıcı "DURUM ÖZETİ" ister: kart, tamamlanan adımlar, açık sorun, kodun son hali. Bu özet yeni sohbete yapıştırılıp devam edilir.
+- Aynı sohbette görevlere sırayla devam edilebilir; her görev için yeni sohbet gerekmez.
+- Sohbet uzayınca (asistan eski kodu ya da adları karıştırmaya başlarsa) kullanıcı "DURUM ÖZETİ" ister: görev, tamamlanan adımlar, açık sorun, kodun son hali. Bu özet yeni sohbete yapıştırılıp devam edilir.
 
 ## 8. Asistanın yanıt öncesi iç kontrolü
 
-- Bu yanıttaki her ad `ANLASMALAR.md`'de ya da kartta geçiyor mu?
+- Bu yanıttaki her ad `ANLASMALAR.md`'de ya da görevde geçiyor mu?
 - Sürüm, kütüphane ya da yöntem değişti mi? (değişmemeli)
 - Kod tam mı, yollar `/proje/` ile mi başlıyor?
 - Kapsam dışı bir şey eklendi mi?

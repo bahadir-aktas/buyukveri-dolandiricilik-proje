@@ -1,4 +1,4 @@
-# Kart B2-3 testi: model_yukle, surum_kontrol, puanla (Anlaşma 4). Servis gerekmez.
+# Görev B2-3 testi: model_yukle, surum_kontrol, puanla (Anlaşma 4). Servis gerekmez.
 # Kendi küçük modelini eğitir (Anlaşma 4.2 kurallarıyla); A2'nin modeline ihtiyaç duymaz.
 #   docker compose run --rm spark python3 /proje/akis/test_b2_3_puanlama.py
 import json, os, sys, tempfile, traceback

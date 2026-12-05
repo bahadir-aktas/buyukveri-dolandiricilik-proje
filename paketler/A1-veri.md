@@ -1,6 +1,6 @@
 # A1 — Veri hazırlama: rol paketi
 
-Bu paket A1 rolünün bütün işini kart kart anlatır. Kartlar sırayla yapılır; her kart yeni bir ChatGPT sohbetinde "Kart A1-N" yazılarak açılır.
+Bu paket A1 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A1-N" yazılarak açılır.
 
 - Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Anlaşma 1**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
 - Nasıl çalışılır: `paketler/00-CALISMA-KURALLARI.md`.
@@ -24,7 +24,7 @@ veriyi tanıtan grafikleri çizmek.
 
 KAYNAKLAR (çelişkide üstteki geçerli):
 1. ANLASMALAR.md — adlar, türler, kurallar, kontrol değerleri. Tek doğru kaynak.
-2. A1-veri.md — kartlar: amaç, girdi, çıktı, yapılacaklar, kontrol, bitti şartı.
+2. A1-veri.md — görevler: amaç, girdi, çıktı, yapılacaklar, kontrol, bitti şartı.
 3. 00-CALISMA-KURALLARI.md — çalışma protokolü, yanıt şablonu, hata protokolü,
    teslim notu ve rapor notu.
 4. Genel bilgin — yalnızca yukarıdakilerde boşluk varsa ve çelişmiyorsa.
@@ -34,14 +34,14 @@ DEĞİŞMEZ KURALLAR:
   /proje/ ile başlar. pip install yok, sürüm değişikliği yok, Spark dışı araçla
   (ör. bütün veriyi pandas'a almak) iş yapılmaz. toPandas() yalnızca küçük özetlerde.
 - Adları değiştirme: dosya, klasör ve sütun adları ANLASMALAR.md'deki gibidir.
-- Kapsam: yalnızca açık olan kart. Boş değer doldurma, ölçekleme, kodlama, davranış
+- Kapsam: yalnızca açık olan görev. Boş değer doldurma, ölçekleme, kodlama, davranış
   özelliği hesaplama A1'in işi DEĞİLDİR (Anlaşma 1.5).
 - Belgede olmayan bilgi gerekirse "BELGEDE YOK: ..." de, uydurma, onay bekle.
-- Bir adım ancak kullanıcının yapıştırdığı gerçek çıktı kartın kontrol değerlerini
+- Bir adım ancak kullanıcının yapıştırdığı gerçek çıktı görevin kontrol değerlerini
   tutturunca biter. Değerleri tutturmak için kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; kodu tam ver.
-- "Kart A1-N" yazılınca: kartı ve ilgili Anlaşma bölümünü 5 satırda
-  özetle, sonra Adım 1'e geç. Kart bitince teslim notu + rapor notu üret.
+- "Görev A1-N" yazılınca: görevi ve ilgili Anlaşma bölümünü 5 satırda
+  özetle, sonra Adım 1'e geç. Görev bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 
 Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
@@ -61,20 +61,20 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | **Çıktı** | `veri/temiz/egitim.parquet/`, `veri/temiz/test.parquet/`, `veri/temiz/sema.json`, `veri/temiz/sutun_sozlugu.md`, `veri_hazirlama/a1_veri_hazirlama.ipynb`, `veri_hazirlama/grafikler/*.png` |
 | **Kimi bekler** | Kimseyi. İlk gün başlar. |
 | **Kim onu bekler** | A2 (eğitim verisi; o zamana kadar ham veriyle çalışır), B1/B2 (`sema.json` ve `test.parquet`; gerçek veriyle akış denemesi bunu bekler). **Zincirin başı sizsiniz:** diğer roller veri gerektiren işlerini sizin defterinizle yapar. |
-| **Öncelik** | Kart A1-5'teki erken teslim. **Bu gecikirse A2'nin ve B2'nin gerçek veriyle yaptığı bütün işler gecikir.** Kart A1-4'te mükemmel listeyi aramayın: önerilen listeyle (gerekçesiyle) A1-5'i bitirip erken teslimi yapın; sütun listesini sonra iyileştirebilirsiniz (`sema.json` → `surum` artar, ekibe duyurulur). |
+| **Öncelik** | Görev A1-5'teki erken teslim. **Bu gecikirse A2'nin ve B2'nin gerçek veriyle yaptığı bütün işler gecikir.** Görev A1-4'te mükemmel listeyi aramayın: önerilen listeyle (gerekçesiyle) A1-5'i bitirip erken teslimi yapın; sütun listesini sonra iyileştirebilirsiniz (`sema.json` → `surum` artar, ekibe duyurulur). |
 | **A1'in klasörleri** | Yalnız bunlara yazar: `veri/ham/` (açılmış CSV'ler), `veri/temiz/`, `veri_hazirlama/`, `rapor_notlari/A1.md`. Başka klasöre dokunmaz. |
 
 **Bilgisayar şartı:** ≥ 12 GB RAM, Docker Desktop'a ≥ 8 GB bellek (`ANLASMALAR.md` → "Bellek").
 
 ---
 
-## 2. Kartlar
+## 2. Görevler
 
-Kontrol değerleri ekipte ham veriden ayrıca hesaplanıp doğrulanmıştır. Sizin çıktınız bunlarla **birebir** aynı olmalıdır (yüzdeler virgülden sonra 2 hane). Kart A1-4'teki boşluk oranlarında yalnızca yuvarlama farkı (± 0,1) kabul edilir.
+Kontrol değerleri ekipte ham veriden ayrıca hesaplanıp doğrulanmıştır. Sizin çıktınız bunlarla **birebir** aynı olmalıdır (yüzdeler virgülden sonra 2 hane). Görev A1-4'teki boşluk oranlarında yalnızca yuvarlama farkı (± 0,1) kabul edilir.
 
 Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar (= %24,42); `show()` zamanı `2017-12-01 00:00:00` diye gösterir (= `2017-12-01T00:00:00Z`, oturum UTC olduğu için). Zaman kontrollerinde istenirse `date_format(sütun, "yyyy-MM-dd'T'HH:mm:ss'Z'")` ile tam bu biçim yazdırılır.
 
-### Kart A1-0 — Kurulum
+### Görev A1-0 — Kurulum
 
 **Amaç:** Çalışma ortamını kurmak ve ham verinin ekipteki dosyayla aynı olduğunu doğrulamak.
 **İlgili:** `altyapi/KURULUM.md` (Adım 1–5), `ANLASMALAR.md` → "Ortak sabitler" (Proje klasörünün yolu, Ham veri, SHA-256).
@@ -91,7 +91,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 5. İmajı derleyin ve test edin (`altyapi/` klasöründe): `docker compose build`, sonra `docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py`
 6. JupyterLab'i açın: `docker compose up -d` → http://localhost:8888
 7. Eksik klasörleri oluşturun (depodan boş gelmeyebilirler): proje klasöründe `veri/ham/`, `veri/temiz/`, `veri_hazirlama/grafikler/`. Windows Gezgini, Mac Finder ya da JupyterLab'in "New Folder" düğmesiyle oluşturulabilir.
-8. JupyterLab'de `veri_hazirlama/a1_veri_hazirlama.ipynb` defterini oluşturun. Bütün A1 kodu bu tek deftere yazılır; her kart deftere bir başlık (Markdown hücresi: "Kart A1-N — …") ile başlar.
+8. JupyterLab'de `veri_hazirlama/a1_veri_hazirlama.ipynb` defterini oluşturun. Bütün A1 kodu bu tek deftere yazılır; her görev deftere bir başlık (Markdown hücresi: "Görev A1-N — …") ile başlar.
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
@@ -105,7 +105,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ---
 
-### Kart A1-1 — Ham veriyi açma ve okuma
+### Görev A1-1 — Ham veriyi açma ve okuma
 
 **Amaç:** Zip'leri açmak ve işlem tablosunu doğru türlerle bir Spark DataFrame'e almak.
 **İlgili:** Anlaşma 1.1 (zip notu), 1.2 (zorunlu sütunlar ve türleri), 1.7 (kimlik tablosu kullanılmaz).
@@ -130,13 +130,13 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 | `TransactionDT` en küçük / en büyük | 86.400 / 15.811.131 |
 | Ham veride bulunan 12 zorunlu sütunun türü (`printSchema()`; Spark `long`'u `long`, `int`'i `integer` diye yazar) | `TransactionID: long`, `TransactionDT: long`, `isFraud: integer`, `TransactionAmt: double`, `ProductCD: string`, `card1`/`card2`/`card3`/`card5`: `double`, `card4`/`card6`: `string`, `addr1: double` |
 
-(`olay_zamani` ve `kart_id` bu kartta henüz yoktur; Kart A1-2'de üretilir.)
+(`olay_zamani` ve `kart_id` bu görevde henüz yoktur; Görev A1-2'de üretilir.)
 
 **Yapılmayacaklar:** Satır silmek, sütun adı değiştirmek, pandas ile CSV okumak (bütün tabloyu pandas'a almak bellek kuralına aykırı).
 
 ---
 
-### Kart A1-2 — `olay_zamani` ve `kart_id`
+### Görev A1-2 — `olay_zamani` ve `kart_id`
 
 **Amaç:** Anlaşmadaki iki yeni sütunu üretmek.
 **İlgili:** Anlaşma 1.2 (`olay_zamani` kuralı), 1.3 (`kart_id` kuralı, örnekler, Spark tuzakları) — **aynen uygulanır**.
@@ -165,7 +165,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ---
 
-### Kart A1-3 — Zamana göre bölme
+### Görev A1-3 — Zamana göre bölme
 
 **Amaç:** Veriyi rastgele değil, zamana göre eğitim (%80) ve test (%20) diye ayırmak.
 **İlgili:** Anlaşma 1.4 — **aynen uygulanır**.
@@ -190,10 +190,10 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ---
 
-### Kart A1-4 — Ek sütun seçimi (ÖNERİMİZ'i veriyle doğrulama)
+### Görev A1-4 — Ek sütun seçimi (ÖNERİMİZ'i veriyle doğrulama)
 
-**Amaç:** Zorunlu sütunlara ek olarak modele hangi Kaggle sütunlarının verileceğine karar vermek ve gerekçelendirmek. Bu kartın kararı A1'indir; öneri bağlayıcı değildir ama gerekçe yazılı olmalıdır.
-**Uyarı:** Bu kart en uzun sürebilecek karttır ve herkes A1-5'i bekler. Burada takılırsanız önerilen listeyle devam edin; iyileştirme erken teslimden sonra yapılabilir (bkz. Bölüm 1 → Öncelik).
+**Amaç:** Zorunlu sütunlara ek olarak modele hangi Kaggle sütunlarının verileceğine karar vermek ve gerekçelendirmek. Bu görevin kararı A1'indir; öneri bağlayıcı değildir ama gerekçe yazılı olmalıdır.
+**Uyarı:** Bu görev en uzun sürebilecek görevdir ve herkes A1-5'i bekler. Burada takılırsanız önerilen listeyle devam edin; iyileştirme erken teslimden sonra yapılabilir (bkz. Bölüm 1 → Öncelik).
 **İlgili:** Anlaşma 1.7 (öneri tablosu ve kural), 1.5 (A1'in yapmadıkları).
 
 **Yapılacaklar:**
@@ -205,7 +205,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 4. Son listeyi belirleyin. Kurallar: ad Kaggle'daki gibi; tür `double` (sayısal) ya da `string` (metin); kimlik tablosu sütunları yok.
 5. Her grup için kararı ve gerekçesini (boşluk, ilişki, benzerlik) `sutun_sozlugu.md` taslağına not edin. Öneriden farklı karar verdiyseniz teslim notunda "ÖNERİMİZ maddeleri" satırına yazın.
 
-**Kontrol / bitti şartı** (ekipte **eğitim verisiyle** ölçülen boşluk oranları, %, 1 ondalık; Kart A1-3'teki bölmeyle aynı sonucu bulmalısınız, izin verilen fark yalnızca yuvarlama: ± 0,1):
+**Kontrol / bitti şartı** (ekipte **eğitim verisiyle** ölçülen boşluk oranları, %, 1 ondalık; Görev A1-3'teki bölmeyle aynı sonucu bulmalısınız, izin verilen fark yalnızca yuvarlama: ± 0,1):
 | Kontrol | Beklenen (eğitim verisi) |
 |---|---|
 | C1–C14 boşluk | hepsi %0,0 |
@@ -221,7 +221,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ---
 
-### Kart A1-5 — Parquet, `sema.json`, `sutun_sozlugu.md`
+### Görev A1-5 — Parquet, `sema.json`, `sutun_sozlugu.md`
 
 **Amaç:** Teslim dosyalarını yazmak. Bu dosyalar diğer üç rolün girdisidir.
 **İlgili:** Anlaşma 1.1 (dosyalar, `overwrite`, TIMESTAMP_MICROS), 1.2, 1.6 (`sema.json` biçimi) — **aynen uygulanır**.
@@ -246,7 +246,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
    - `zorunlu`: Anlaşma 1.2'deki 14 sütunda `true`, ek sütunlarda `false`.
    - UTF-8, 2 boşluk girintili.
 4. `sutun_sozlugu.md`: her sütun için şu sütunlu bir tablo: `ad | tur | zorunlu | bosluk_orani_egitim | anlam | gerekce`. Boşluk oranı **eğitim verisinden** hesaplanır. Anlam: Kaggle açıklaması; anonim sütunlarda "anonim — veri sahibi açıklamamış". Tablonun altında ek bölümler: `kart_id` tanımı ve sınırları (`addr1` boş gruplar), `olay_zamani`'nın yapay olduğu, bölme kuralı ve sınır değerleri.
-5. **Erken teslim:** Bu kart biter bitmez defterin o ana kadarki halini, `sema.json`'ı ve `sutun_sozlugu.md`'yi depoya gönderin (Kart A1-7'deki yolla). Parquet depoya konmaz: diğer roller defterinizi kendi bilgisayarlarında çalıştırıp `veri/temiz/`'i üretir (isterseniz `veri/temiz/`'i zip'leyip elden de paylaşabilirsiniz; zorunlu değil). Bu yüzden defter yalnız `veri/ham/`'daki iki zip'le, başka hiçbir dosyaya dayanmadan baştan sona çalışmalıdır.
+5. **Erken teslim:** Bu görev biter bitmez defterin o ana kadarki halini, `sema.json`'ı ve `sutun_sozlugu.md`'yi depoya gönderin (Görev A1-7'deki yolla). Parquet depoya konmaz: diğer roller defterinizi kendi bilgisayarlarında çalıştırıp `veri/temiz/`'i üretir (isterseniz `veri/temiz/`'i zip'leyip elden de paylaşabilirsiniz; zorunlu değil). Bu yüzden defter yalnız `veri/ham/`'daki iki zip'le, başka hiçbir dosyaya dayanmadan baştan sona çalışmalıdır.
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
@@ -262,7 +262,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ---
 
-### Kart A1-6 — Veri tanıtım grafikleri
+### Görev A1-6 — Veri tanıtım grafikleri
 
 **Amaç:** Raporda ve sunumda veriyi tanıtacak en az 4 grafik.
 **İlgili:** `ANLASMALAR.md` Bölüm 6 (teslim: `veri_hazirlama/grafikler/*.png`).
@@ -276,13 +276,13 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
    - `ProductCD` (ve/veya `card4`, `card6`) kırılımında dolandırıcılık oranı.
    - Sütun ailelerine göre boşluk oranı (C, D, M, V, …).
    - Kart başına işlem sayısı dağılımı (log ölçek).
-3. Her grafikte Türkçe başlık, eksen adları, birim; dosya adları küçük harf, `_` ile (örn. `gunluk_islem_ve_dolandiricilik.png`); 150 dpi PNG; `/proje/veri_hazirlama/grafikler/` altına (klasör yoksa Kart A1-0 adım 7; matplotlib klasörü kendisi oluşturmaz).
+3. Her grafikte Türkçe başlık, eksen adları, birim; dosya adları küçük harf, `_` ile (örn. `gunluk_islem_ve_dolandiricilik.png`); 150 dpi PNG; `/proje/veri_hazirlama/grafikler/` altına (klasör yoksa Görev A1-0 adım 7; matplotlib klasörü kendisi oluşturmaz).
 
-**Kontrol / bitti şartı:** ≥ 4 PNG dosyası; her biri tek başına okunabilir (başlık, eksen, birim); sayılar önceki kartların kontrol değerleriyle tutarlı (örn. sınıf grafiğinde %3,50).
+**Kontrol / bitti şartı:** ≥ 4 PNG dosyası; her biri tek başına okunabilir (başlık, eksen, birim); sayılar önceki görevlerin kontrol değerleriyle tutarlı (örn. sınıf grafiğinde %3,50).
 
 ---
 
-### Kart A1-7 — Baştan çalıştırma ve teslim
+### Görev A1-7 — Baştan çalıştırma ve teslim
 
 **Amaç:** Defterin baştan sona hatasız çalıştığını göstermek ve teslim etmek.
 **İlgili:** `ANLASMALAR.md` → "Defterler", Bölüm 6 (Teslim), Bölüm 7 (Değişiklik kuralı).
@@ -294,7 +294,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
    - Git kullanan: `a1-veri` adlı bir dal açın, aşağıdaki dosyaları ekleyin, pull request açın; açıklamaya teslim notunu yapıştırın.
    - Git kullanmayan: GitHub sayfasında ilgili klasöre "Add file → Upload files" ile yükleyin (dosya başına 25 MB sınırı); açıklamaya teslim notunu yazın.
 4. Parquet klasörleri depoya **konmaz**: diğer roller defteri çalıştırıp aynı dosyaları üretir (isterseniz zip'leyip elden de paylaşabilirsiniz). Teslim notuna kendi çıktınızın satır sayılarını ve sınır satırını yazın (başkaları kendi çalıştırmalarını bununla karşılaştırır).
-5. `rapor_notlari/A1.md` dosyasına kart notlarınızı ekleyin (her kart sonunda ChatGPT'nin ürettiği RAPOR NOTU).
+5. `rapor_notlari/A1.md` dosyasına görev notlarınızı ekleyin (her görev sonunda ChatGPT'nin ürettiği RAPOR NOTU).
 
 **Kontrol / bitti şartı:** "Restart and Run All" hatasız; teslim listesi (Bölüm 3) tam.
 
@@ -303,12 +303,12 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 ## 3. Teslim listesi
 
 - [ ] `veri_hazirlama/a1_veri_hazirlama.ipynb` — "Restart and Run All" hatasız, kontrol çıktıları içinde
-- [ ] `veri/temiz/sema.json` — Parquet'le birebir (erken teslim: Kart A1-5 sonunda)
+- [ ] `veri/temiz/sema.json` — Parquet'le birebir (erken teslim: Görev A1-5 sonunda)
 - [ ] `veri/temiz/sutun_sozlugu.md` — her sütun + `kart_id`, `olay_zamani`, bölme bölümleri
 - [ ] `veri_hazirlama/grafikler/*.png` — en az 4
 - [ ] `egitim.parquet`, `test.parquet` — depoda değil; defter temiz bir klasörde Run All ile bunları yeniden üretiyor
 - [ ] Teslim notu (pull request açıklaması) — `00-CALISMA-KURALLARI.md` Bölüm 6 biçiminde; ÖNERİMİZ kararları dahil
-- [ ] `rapor_notlari/A1.md` — kart notları (önerilir; final rapor bu notlardan yazılır)
+- [ ] `rapor_notlari/A1.md` — görev notları (önerilir; final rapor bu notlardan yazılır)
 
 ## 4. Ek görev: rapor ve blok şema
 
@@ -323,7 +323,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 | "Java heap space" / konteyner kapandı | Açık başka defter varsa kapatın (tek Spark oturumu kuralı); bütün veriyi `toPandas()` yapan hücre varsa kaldırın; `KURULUM.md` → "Sorun çıkarsa". |
 | Spark yazarken "Permission denied" / "Mkdirs failed" | `KURULUM.md` sorun tablosundaki `chmod` komutu. |
 | http://localhost:8888 açılmıyor | 10–20 sn bekleyin; `docker compose ps`; `KURULUM.md`. |
-| `kart_id` sayısı 43.018 değil | Kart A1-2 "Tuzaklar". |
+| `kart_id` sayısı 43.018 değil | Görev A1-2 "Tuzaklar". |
 | Satır sayısı 590.540 değil | CSV'yi `header=True` ile okuduğunuzu, zip'in tam açıldığını, hiçbir filtre/`dropna` olmadığını kontrol edin. |
 | `olay_zamani` 3 saat kaymış görünüyor | Oturum saat dilimi UTC değil ya da pandas'a çevirirken yerel saate dönüştürülmüş; Spark'ta `date_format` ile kontrol edin. |
 | Windows Gezgini'nde `egitim.parquet` bir klasör | Normal: Spark Parquet'i birden çok parça dosyası olan bir klasör olarak yazar. |

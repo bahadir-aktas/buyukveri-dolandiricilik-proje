@@ -1,4 +1,4 @@
-# Kart B2-1 testi: sema_oku, json_semasi, mesajlari_coz (Anlaşma 2.2, 2.5). Servis gerekmez.
+# Görev B2-1 testi: sema_oku, json_semasi, mesajlari_coz (Anlaşma 2.2, 2.5). Servis gerekmez.
 #   docker compose run --rm spark python3 /proje/akis/test_b2_1_okuma.py
 import json, os, sys, tempfile, traceback
 from datetime import datetime

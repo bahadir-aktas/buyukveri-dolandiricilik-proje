@@ -1,4 +1,4 @@
-# Kart B2-6 ve B2-7 testi: karsilastir (Anlaşma 4.4) ve gecikme_ozeti. Servis gerekmez.
+# Görev B2-6 ve B2-7 testi: karsilastir (Anlaşma 4.4) ve gecikme_ozeti. Servis gerekmez.
 #   docker compose run --rm spark python3 /proje/akis/test_b2_6_7_olcumler.py
 import sys, traceback
 import numpy as np, pandas as pd

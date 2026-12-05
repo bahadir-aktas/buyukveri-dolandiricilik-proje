@@ -78,40 +78,40 @@ Sonunda `altyapi/` klasöründe A tarafı `docker compose up -d` (KURULUM Adım 
 2. Paketinizin 0. bölümünde sayılan dosyaları Projeye yükleyin (bilgisayarınızdaki proje klasöründen).
 3. Paketteki talimat metnini Projenin **Talimatlar** (Instructions) alanına aynen yapıştırın. Metin, paketin 0. bölümünde iki satır ` ``` ` işaretinin arasındadır (GitHub'da gri kutu içinde görünür); işaretleri almadan, aradaki metnin tamamını kopyalayın. Bu metin ChatGPT'ye projeyi ve kuralları anlatır; Projedeki her sohbette kendiliğinden geçerlidir.
 
-## 8. Kart kart çalışın
+## 8. Görevleri sırayla yapın
 
-**Kart nedir?** Rolünüzün işi, paketinizde **kart** denen parçalara bölünmüştür (A1-0, A1-1, … gibi). Her kart kendi başına bitirilebilen, genellikle tek oturumluk bir iştir ve hep aynı bölümlerden oluşur:
+**Görev nedir?** Rolünüzün işi, paketinizde **görev** denen parçalara bölünmüştür (A1-0, A1-1, … gibi). Her görev kendi başına bitirilebilen, genellikle tek oturumluk bir iştir ve hep aynı bölümlerden oluşur:
 
 | Bölüm | İçinde ne var |
 |---|---|
-| **Amaç** | Bu kartta neyi bitireceğiniz (tek cümle) |
+| **Amaç** | Bu görevde neyi bitireceğiniz (tek cümle) |
 | **İlgili** | `ANLASMALAR.md`'nin hangi bölümüne uyulacağı |
 | **Yapılacaklar** | Numaralı adımlar |
-| **Kontrol / bitti şartı** | Çıkması gereken değerler (örn. "eğitim 472.432 satır") ya da geçmesi gereken test. Bunlar tutmadan kart bitmez. |
-| **Tuzaklar** | Bu kartta sık yapılan hatalar |
+| **Kontrol / bitti şartı** | Çıkması gereken değerler (örn. "eğitim 472.432 satır") ya da geçmesi gereken test. Bunlar tutmadan görev bitmez. |
+| **Tuzaklar** | Bu görevde sık yapılan hatalar |
 
-**Bir kart nasıl yapılır (örnek: A1'in ilk kartı):**
+**Bir görev nasıl yapılır (örnek: A1'in ilk görevi):**
 
-Not: Her rolün ilk kartı (`…-0`, kurulum) bu sayfanın 2, 5 ve 6. adımlarını içerir; onları zaten yaptınız. ChatGPT'ye "BASLARKEN'deki kurulumu yaptım" deyin; isterse SHA ve imaj testi çıktısını yeniden alıp yapıştırın. Yeni olan yalnızca kartın kalan adımlarıdır (örn. A1-0'da klasörleri ve defteri oluşturmak).
+Not: Her rolün ilk görevi (`…-0`, kurulum) bu sayfanın 2, 5 ve 6. adımlarını içerir; onları zaten yaptınız. ChatGPT'ye "BASLARKEN'deki kurulumu yaptım" deyin; isterse SHA ve imaj testi çıktısını yeniden alıp yapıştırın. Yeni olan yalnızca görevin kalan adımlarıdır (örn. A1-0'da klasörleri ve defteri oluşturmak).
 
 1. ChatGPT'de 7. adımda kurduğunuz **Projeyi** açın ve Projenin içinde bir sohbet başlatın.
-2. Sohbete yalnızca kartın adını yazıp gönderin: `Kart A1-0`
-3. ChatGPT, Projeye yüklediğiniz paketten bu kartı bulur; kartın ne olduğunu birkaç satırda anlatır ve size **ilk adımı** verir (örn. "şu komutu çalıştırın" ya da "şu kodu JupyterLab'de bir hücreye yapıştırıp çalıştırın").
+2. Sohbete yalnızca görevin adını yazıp gönderin: `Görev A1-0`
+3. ChatGPT, Projeye yüklediğiniz paketten bu görevi bulur; görevin ne olduğunu birkaç satırda anlatır ve size **ilk adımı** verir (örn. "şu komutu çalıştırın" ya da "şu kodu JupyterLab'de bir hücreye yapıştırıp çalıştırın").
 4. Söyleneni yapın. Ekranda ne çıktıysa (sonuç, sayı ya da hata mesajı) **olduğu gibi kopyalayıp** ChatGPT'ye yapıştırın. Kendiniz yorumlamayın, "çalıştı" demekle yetinmeyin: ChatGPT sonucu görmeden kontrol edemez.
-5. ChatGPT sonucu paketteki beklenen değerlerle karşılaştırır: doğruysa sonraki adımı verir, yanlışsa birlikte düzeltirsiniz. 3 ve 4'ü kart bitene kadar tekrarlayın.
-6. Kart, paketteki **"Kontrol / bitti şartı"** tablosundaki değerler sizde de aynı çıkınca biter. Örnek: A1-1'de satır sayısı 590.540 çıkmalı; 590.539 çıkarsa kart bitmemiştir.
-7. Kart bitince ChatGPT iki kısa metin yazar:
-   - **Teslim notu:** bu kartta ne yaptığınızın özeti. Proje klasörünüzde `teslim_notlari.txt` adlı bir dosyaya ekleyin (bu dosya depoya yüklenmez); teslim ederken (adım 11) gerekir.
+5. ChatGPT sonucu paketteki beklenen değerlerle karşılaştırır: doğruysa sonraki adımı verir, yanlışsa birlikte düzeltirsiniz. 3 ve 4'ü görev bitene kadar tekrarlayın.
+6. Görev, paketteki **"Kontrol / bitti şartı"** tablosundaki değerler sizde de aynı çıkınca biter. Örnek: A1-1'de satır sayısı 590.540 çıkmalı; 590.539 çıkarsa görev bitmemiştir.
+7. Görev bitince ChatGPT iki kısa metin yazar:
+   - **Teslim notu:** bu görevde ne yaptığınızın özeti. Proje klasörünüzde `teslim_notlari.txt` adlı bir dosyaya ekleyin (bu dosya depoya yüklenmez); teslim ederken (adım 11) gerekir.
    - **Rapor notu:** hocaya verilecek final rapora girecek teknik paragraf. Proje klasörünüzde `rapor_notlari/` klasöründeki **kendi rolünüzün dosyasının** (örn. `rapor_notlari/A1.md`) sonuna yapıştırın. Dosya yoksa JupyterLab'de oluşturun: sol paneldeki `rapor_notlari` klasörüne girin → **File → New → Text File** → adını `A1.md` yapın. (Not Defteri kullanırsanız "Kayıt türü: Tüm Dosyalar" seçin; yoksa `A1.md.txt` olur.)
-8. Sonraki kart için aynı sohbette `Kart A1-1` yazmanız yeterli. Sohbet çok uzayıp ChatGPT eski kodu ya da adları karıştırmaya başlarsa `DURUM ÖZETİ` yazın; çıkan özeti Projede açacağınız yeni bir sohbete yapıştırıp kaldığınız yerden devam edin.
+8. Sonraki görev için aynı sohbette `Görev A1-1` yazmanız yeterli. Sohbet çok uzayıp ChatGPT eski kodu ya da adları karıştırmaya başlarsa `DURUM ÖZETİ` yazın; çıkan özeti Projede açacağınız yeni bir sohbete yapıştırıp kaldığınız yerden devam edin.
 
 ## 9. Kim kimi bekler
 
 **İlk gün yalnızca kendi satırınıza ve "Beklerken ne yapılır" listesine bakın**; tablonun geri kalanı ilerleyen günler için.
 
-Herkes ilk gün başlar. Ama bazı kartlar başka bir rolün çıktısına ihtiyaç duyar:
+Herkes ilk gün başlar. Ama bazı görevler başka bir rolün çıktısına ihtiyaç duyar:
 
-| Kim teslim eder | Ne teslim eder | Hangi kartta | Kim bekler | Onların hangi kartı |
+| Kim teslim eder | Ne teslim eder | Hangi görevde | Kim bekler | Onların hangi görevi |
 |---|---|---|---|---|
 | A1 | Defter (o ana kadarki hali) + `veri/temiz/sema.json` + `sutun_sozlugu.md` — **erken teslim** | A1-5 | A2 ve B2 | A2: A2-3 ve sonrası · B2: B2-3 adım 4, B2-5, B2-7 |
 | A1 | Defterin son hali, grafikler | A1-7 | Herkes | Son çalıştırmalar, rapor |
@@ -153,7 +153,7 @@ Neyi teslim edeceğiniz paketinizin "Teslim listesi" bölümünde yazılıdır.
 1. GitHub'da depo sayfasında dosyanın gideceği klasöre girin (örn. `veri_hazirlama`). Klasör GitHub'da henüz yoksa (örn. `veri/temiz/`): metin dosyaları (`sema.json`, `sutun_sozlugu.md`) için depo ana sayfasında **Add file → Create new file** → ad kutusuna klasör yoluyla birlikte yazın (örn. `veri/temiz/sema.json`; `/` yazınca klasör oluşur) → dosyanın içeriğini yapıştırın → aşağıdaki 3. adımla devam edin.
 2. **Add file → Upload files** → dosyaları sürükleyin (dosya başına en fazla 25 MB).
 3. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini seçin → **Propose changes** → **Create pull request**.
-4. Kartların teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Kontrol edilip birleştirilir.
+4. Görevlerin teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Kontrol edilip birleştirilir.
 
 **Git kullanıyorsanız:** kendi dalınızda (branch) çalışın, birleştirme isteği (pull request) açın.
 
@@ -189,4 +189,4 @@ Depoda bir dosya değişince (özellikle `ANLASMALAR.md`, paketler) **ekip grubu
 | **Model v0 / v1** | v0: B2 akışı kurabilsin diye hızlıca eğitilen deneme modeli. v1: asıl model. |
 | **Dal (branch), pull request** | Git'te ana kopyayı bozmadan ayrı çalışma kolu; pull request, o koldaki değişikliğin ana kopyaya eklenmesi isteği. |
 | **SHA-256** | Dosyanın parmak izi gibi uzun bir kod; dosyada tek bir bayt farklıysa kod değişir. |
-| **Kart, teslim notu, rapor notu** | Adım 8. |
+| **Görev, teslim notu, rapor notu** | Adım 8. |

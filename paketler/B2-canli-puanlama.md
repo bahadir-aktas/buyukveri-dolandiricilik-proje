@@ -1,12 +1,12 @@
 # B2 — Canlı puanlama: rol paketi
 
-Bu paket B2 rolünün bütün işini kart kart anlatır. Kartlar sırayla yapılır; her kart yeni bir ChatGPT sohbetinde "Kart B2-N" yazılarak açılır. **İstisna:** Kart B2-6, A1'in gerçek verisini ve A2'nin `ozellikler.py`'si ile modelini bekler; bunlar gelmediyse B2-5'ten sonra B2-7'ye geçin, B2-6'yı gelince yapın.
+Bu paket B2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev B2-N" yazılarak açılır. **İstisna:** Görev B2-6, A1'in gerçek verisini ve A2'nin `ozellikler.py`'si ile modelini bekler; bunlar gelmediyse B2-5'ten sonra B2-7'ye geçin, B2-6'yı gelince yapın.
 
 - Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Anlaşma 2, 3.4, 4, 5**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
 - Nasıl çalışılır: `paketler/00-CALISMA-KURALLARI.md`.
 - Kurulum: `altyapi/KURULUM.md` (Bölüm 6: B tarafı).
 
-**A tarafından farkı:** B2'ye **iskelet kod ve testler** verilir. `akis/puanlama.py` ve `akis/olcumler.py` içinde fonksiyon adları, imzaları ve ne yapacakları yazılıdır; gövdeleri `NotImplementedError` verir. B2 gövdeleri doldurur. Her kartın bir test dosyası vardır (`akis/test_b2_*.py`); kart, testi `SONUÇ: BAŞARILI` verince biter. **Testler ve imzalar değiştirilmez** (yanlış olduğunu düşünürseniz B1'e yazın; test hatası olabilir, birlikte düzeltilir).
+**A tarafından farkı:** B2'ye **iskelet kod ve testler** verilir. `akis/puanlama.py` ve `akis/olcumler.py` içinde fonksiyon adları, imzaları ve ne yapacakları yazılıdır; gövdeleri `NotImplementedError` verir. B2 gövdeleri doldurur. Her görevin bir test dosyası vardır (`akis/test_b2_*.py`); görev, testi `SONUÇ: BAŞARILI` verince biter. **Testler ve imzalar değiştirilmez** (yanlış olduğunu düşünürseniz B1'e yazın; test hatası olabilir, birlikte düzeltilir).
 
 ---
 
@@ -27,7 +27,7 @@ Elasticsearch'e yazmak; tutarlılık ve gecikmeyi ölçmek.
 KAYNAKLAR (çelişkide üstteki geçerli):
 1. ANLASMALAR.md — adlar, türler, imzalar, kurallar. Tek doğru kaynak.
 2. akis/puanlama.py ve akis/olcumler.py — iskelet: adlar, imzalar, docstring'ler SABİT.
-3. B2-canli-puanlama.md — kartlar: amaç, yapılacaklar, test, bitti şartı, tuzaklar.
+3. B2-canli-puanlama.md — görevler: amaç, yapılacaklar, test, bitti şartı, tuzaklar.
 4. 00-CALISMA-KURALLARI.md — çalışma protokolü, yanıt şablonu, hata protokolü,
    teslim notu ve rapor notu.
 5. Genel bilgin — yalnızca yukarıdakilerde boşluk varsa ve çelişmiyorsa.
@@ -50,8 +50,8 @@ DEĞİŞMEZ KURALLAR:
 - Bir adım ancak kullanıcının yapıştırdığı gerçek test çıktısı "SONUÇ: BAŞARILI"
   verince biter. Testi geçmek için testi ya da kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; fonksiyonu tam ver.
-- "Kart B2-N" yazılınca: kartı ve ilgili Anlaşma bölümünü 5 satırda
-  özetle, sonra Adım 1'e geç. Kart bitince teslim notu + rapor notu üret.
+- "Görev B2-N" yazılınca: görevi ve ilgili Anlaşma bölümünü 5 satırda
+  özetle, sonra Adım 1'e geç. Görev bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 
 Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
@@ -67,19 +67,19 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 |---|---|
 | **Yapar** | `akis/puanlama.py` (mesaj çözme, durumlu özellikler, puanlama, ES'e yazma, akış); `akis/olcumler.py` (tutarlılık ve gecikme ölçümü); `akis/sonuclar/tutarlilik.csv`, `akis/sonuclar/gecikme.csv`; A2'ninki gelene kadar **geçici** `ortak/ozellikler.py` (yalnız kendi bilgisayarında). |
 | **Yapmaz** | Veri hazırlama (A1), model eğitimi ve kalıcı `ortak/ozellikler.py` (A2), servisler, gönderici, Kibana panosu (B1). Özellik tanımlarını, mesaj ve ES alanlarını tek başına değiştirmez (`ANLASMALAR.md` Bölüm 7). |
-| **Girdi** | Kafka `islemler` konusu (B1'in göndericisi, Anlaşma 2); `veri/temiz/` (A1'in defterini çalıştırarak siz üretirsiniz); `ortak/ozellikler.py` (A2; gelene kadar kendi geçici sürümünüz); `modeller/vN/` (A2; v0 gelene kadar kendi deneme modeliniz, Kart B2-3). |
+| **Girdi** | Kafka `islemler` konusu (B1'in göndericisi, Anlaşma 2); `veri/temiz/` (A1'in defterini çalıştırarak siz üretirsiniz); `ortak/ozellikler.py` (A2; gelene kadar kendi geçici sürümünüz); `modeller/vN/` (A2; v0 gelene kadar kendi deneme modeliniz, Görev B2-3). |
 | **Çıktı** | `islem-skorlari` dizinine yazılan kayıtlar (Anlaşma 5.2); `akis/puanlama.py`, `akis/olcumler.py`; `akis/sonuclar/*.csv`; `rapor_notlari/B2.md` (önerilir). |
-| **Kimi bekler** | Veri gerektirmeyen kartlarla hemen başlar: B2-0 (kurulum), B2-1, B2-2 (geçici özellikler kendinden), B2-3'ün test kısmı, B2-4 — bunların testleri kendi küçük örnek verisini üretir. Gerçek veri gerektirenler (B2-3 adım 4 deneme modeli, B2-5, B2-7) A1'in ilk teslimini (defter + `sema.json`) bekler; B2-6 ayrıca A2'nin `ozellikler.py`'si ve modelini. |
+| **Kimi bekler** | Veri gerektirmeyen görevlerle hemen başlar: B2-0 (kurulum), B2-1, B2-2 (geçici özellikler kendinden), B2-3'ün test kısmı, B2-4 — bunların testleri kendi küçük örnek verisini üretir. Gerçek veri gerektirenler (B2-3 adım 4 deneme modeli, B2-5, B2-7) A1'in ilk teslimini (defter + `sema.json`) bekler; B2-6 ayrıca A2'nin `ozellikler.py`'si ve modelini. |
 | **Kim onu bekler** | B1 (Kibana panosu gerçek kayıtlarla), demo. |
 | **B2'nin klasörleri** | Yalnız bunlara yazar: `akis/`, `rapor_notlari/B2.md`. `ortak/` A2'nindir: geçici `ozellikler.py` depoya **gönderilmez**. |
 
 **Bilgisayar şartı:** ≥ 12 GB RAM (16 GB önerilir); Docker'a **10 GB** bellek (bütün servisler birlikte; `ANLASMALAR.md` → "Bellek"). Akış çalışırken başka defter ya da Spark oturumu açık olmaz.
 
-**Git ile çalışma (önerilir, zorunlu değil):** Git kullanıyorsanız kendi dalınızda (örn. `b2-kart-2`) çalışın, iş bitince pull request açın; güncellemeler tek komutla (`git pull`) gelir. Kullanmıyorsanız teslim ve güncelleme `BASLARKEN.md` adım 11–12'deki web yoluyla yapılır. Her iki yolda da teslimden önce ilgili testler çalıştırılır ve sonuç teslim notuna yapıştırılır. `veri/`, `ara_kayit/` ve geçici `ortak/ozellikler.py` commit'lenmez.
+**Git ile çalışma (önerilir, zorunlu değil):** Git kullanıyorsanız kendi dalınızda (örn. `b2-gorev-2`) çalışın, iş bitince pull request açın; güncellemeler tek komutla (`git pull`) gelir. Kullanmıyorsanız teslim ve güncelleme `BASLARKEN.md` adım 11–12'deki web yoluyla yapılır. Her iki yolda da teslimden önce ilgili testler çalıştırılır ve sonuç teslim notuna yapıştırılır. `veri/`, `ara_kayit/` ve geçici `ortak/ozellikler.py` commit'lenmez.
 
 **Testlerin çalıştırılması:** Hepsi `altyapi/` klasöründe, servisler açıkken ya da kapalıyken (tabloda):
 
-| Test | Kart | Servis gerekir mi | Komut |
+| Test | Görev | Servis gerekir mi | Komut |
 |---|---|---|---|
 | `test_b2_0_ozellikler.py` | B2-2 | Hayır | `docker compose run --rm spark python3 /proje/akis/test_b2_0_ozellikler.py` |
 | `test_b2_1_okuma.py` | B2-1 | Hayır | `docker compose run --rm spark python3 /proje/akis/test_b2_1_okuma.py` |
@@ -93,9 +93,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-## 2. Kartlar
+## 2. Görevler
 
-### Kart B2-0 — Kurulum
+### Görev B2-0 — Kurulum
 
 **Amaç:** Bütün servisleri kendi bilgisayarınızda çalıştırmak ve testlerin (henüz) başarısız olduğunu görmek.
 **İlgili:** `altyapi/KURULUM.md` (Bölüm 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
@@ -103,9 +103,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **Yapılacaklar:**
 1. Depoyu bilgisayara alın: `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git` (önerilir) ya da GitHub sayfasında "Code → Download ZIP". Yol kuralı: Türkçe karakter, boşluk, OneDrive yok (örn. `C:\proje\dolandiricilik`, Mac'te `~/proje/dolandiricilik`).
 2. `altyapi/KURULUM.md`'yi Bölüm 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
-3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Kart B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Bölüm 3); A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra JupyterLab'i kapatın (akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
+3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Görev B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Bölüm 3); A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra JupyterLab'i kapatın (akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
 4. `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir): siz değiştirmeyin, commit'lemeyin.
-5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Kart B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Kart B2-3'te).
+5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Görev B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Görev B2-3'te).
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
@@ -119,7 +119,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-1 — Kafka mesajını çözme
+### Görev B2-1 — Kafka mesajını çözme
 
 **Amaç:** Kafka'nın ham mesajını (`value`: JSON metni) `sema.json`'a göre türlü sütunlara çevirmek; bozuk mesajları işaretlemek.
 **İlgili:** Anlaşma 2.2 (alanlar), 2.5 (okuma kuralı), 1.6 (`sema.json` tür adları).
@@ -137,7 +137,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-2 — Geçici `ozellikler.py` ve durumlu özellikler
+### Görev B2-2 — Geçici `ozellikler.py` ve durumlu özellikler
 
 **Amaç:** Her kartın son 7 günlük geçmişini akış boyunca saklayıp 5 davranış özelliğini **eğitimdekiyle birebir aynı** hesaplamak.
 **İlgili:** Anlaşma 3 (tamamı; özellikle 3.2 tanımlar, 3.3 imzalar, 3.4 B2'nin çağırma biçimi).
@@ -176,7 +176,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-3 — Model ve puan
+### Görev B2-3 — Model ve puan
 
 **Amaç:** A2'nin modelini yükleyip sürümleri doğrulamak ve bir partiyi puanlamak.
 **İlgili:** Anlaşma 4.1–4.3, 3.4 (sürüm kontrolü).
@@ -203,7 +203,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-4 — Elasticsearch'e yazma
+### Görev B2-4 — Elasticsearch'e yazma
 
 **Amaç:** Puanlanmış satırları Anlaşma 5.2'deki alanlarla, kopyasız ve sessiz hata olmadan yazmak.
 **İlgili:** Anlaşma 5.1, 5.2.
@@ -220,7 +220,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-5 — Akış: uçtan uca
+### Görev B2-5 — Akış: uçtan uca
 
 **Amaç:** Kafka → çözme → durumlu özellikler → (her mikro-partide) puan → Elasticsearch akışını kurup çalıştırmak; durdurup yeniden başlatınca kaldığı yerden kopyasız devam etmesini göstermek.
 **İlgili:** Anlaşma 2.3.1 (sıfırlama sırası), 2.4 (ısınma), 2.5, 3.4, 5.1.
@@ -243,7 +243,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-6 — Eğitim–canlı tutarlılık
+### Görev B2-6 — Eğitim–canlı tutarlılık
 
 **Amaç:** Canlıda hesaplanan özelliklerin ve skorun, A2'nin toplu (eğitim) hesabıyla aynı olduğunu göstermek.
 **İlgili:** Anlaşma 4.4.
@@ -260,7 +260,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
-### Kart B2-7 — Gecikme ve demo hızı
+### Görev B2-7 — Gecikme ve demo hızı
 
 **Amaç:** Bir işlemin gönderilmesinden Elasticsearch'e yazılmaya hazırlandığı ana kadar geçen süreyi (`gecikme_ms`, Anlaşma 5.2; toplu yazmanın kendi süresi dahil değil) farklı hızlarda ölçmek; demo için hızı B1 ile birlikte seçmek.
 **Fonksiyon:** `olcumler.gecikme_ozeti` ve `olcumler.main(["gecikme", "--hiz-carpani", "X"])` (komut satırında `olcumler.py gecikme --hiz-carpani X`).
@@ -282,9 +282,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 |---|---|
 | `akis/puanlama.py` | Bütün fonksiyonlar dolu; `test_b2_1` … `test_b2_5` başarılı (A2'nin `ozellikler.py`'si ve modeliyle yeniden) |
 | `akis/olcumler.py` | `test_b2_6_7` başarılı |
-| `akis/sonuclar/tutarlilik.csv` | 0 uyuşmayan satır (Kart B2-6) |
-| `akis/sonuclar/gecikme.csv` | ≥ 4 hız (Kart B2-7) |
-| `rapor_notlari/B2.md` | (önerilir; final rapor bu notlardan yazılır) her kart için iş notu; karar ve ölçüm notları |
+| `akis/sonuclar/tutarlilik.csv` | 0 uyuşmayan satır (Görev B2-6) |
+| `akis/sonuclar/gecikme.csv` | ≥ 4 hız (Görev B2-7) |
+| `rapor_notlari/B2.md` | (önerilir; final rapor bu notlardan yazılır) her görev için iş notu; karar ve ölçüm notları |
 | Teslim notu | Test çıktıları, seçilen demo hızı, bilinen sınırlar (`00-CALISMA-KURALLARI.md` Bölüm 6) |
 
 Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`, `ara_kayit/`.
@@ -302,8 +302,8 @@ Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`
 
 | Belirti | Ne yapılır |
 |---|---|
-| `NotImplementedError: B2: Kart ...` | O kartın fonksiyonu henüz dolu değil; doğru kartta mısınız? |
-| Testte `ModuleNotFoundError: ortak.ozellikler` | Geçici `ozellikler.py` yok ya da `/proje/ortak/` dışında (Kart B2-2 adım 1) |
+| `NotImplementedError: B2: Görev ...` | O görevin fonksiyonu henüz dolu değil; doğru görevde mısınız? |
+| Testte `ModuleNotFoundError: ortak.ozellikler` | Geçici `ozellikler.py` yok ya da `/proje/ortak/` dışında (Görev B2-2 adım 1) |
 | Akış başlarken ara kayıtla (checkpoint) ilgili hata: durum şeması uyuşmazlığı, "does not support recovering from checkpoint" vb. | Ara kayıt eski ya da başka bir sorgunun (kod/şema değişti); `sifirla.py --evet` |
 | Akış başlamıyor: `sema_surumu uyuşmuyor` | Model `sema.json`'ın başka bir sürümüyle eğitilmiş (A1 defteri güncelledi); modeli yeniden eğitin ya da doğru modeli `MODEL_KLASORU` ile verin |
 | ES `strict_dynamic_mapping_exception` | Şablonda olmayan bir alan yazılıyor; `_source` yalnız `ES_ALANLARI` |

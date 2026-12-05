@@ -1,8 +1,8 @@
 # B2: Canlı puanlama — Kafka'dan işlemleri okur, kart davranış özelliklerini (ortak/ozellikler.py) durumlu
 # olarak hesaplar, modelle puanlar ve Elasticsearch'e yazar (ANLASMALAR.md Anlaşma 2, 3.4, 4, 5).
 #
-# İSKELET: Adlar, imzalar ve açıklamalar SABİT; içleri B2 doldurur (paketler/B2-canli-puanlama.md kartları).
-# Her fonksiyonun testi: akis/test_b2_*.py. Bir kart, o kartın testi "SONUÇ: BAŞARILI" verince biter.
+# İSKELET: Adlar, imzalar ve açıklamalar SABİT; içleri B2 doldurur (paketler/B2-canli-puanlama.md görevleri).
+# Her fonksiyonun testi: akis/test_b2_*.py. Bir görev, o görevin testi "SONUÇ: BAŞARILI" verince biter.
 #
 # Çalıştırma (servisler açık, sifirla.py yapılmış; altyapi/ klasöründe):
 #   docker compose --profile canli run --rm spark python3 /proje/akis/puanlama.py
@@ -35,11 +35,11 @@ ES_ALANLARI = [
 ]
 
 
-# ============ Kart B2-1: Kafka mesajını çözme (Anlaşma 2.2, 2.5) ============
+# ============ Görev B2-1: Kafka mesajını çözme (Anlaşma 2.2, 2.5) ============
 
 def sema_oku(klasor: str = VERI_KLASORU) -> dict:
     """<klasor>/sema.json'ı okur ve sözlük olarak döndürür."""
-    raise NotImplementedError("B2: Kart B2-1")
+    raise NotImplementedError("B2: Görev B2-1")
 
 
 def json_semasi(sema: dict) -> StructType:
@@ -49,7 +49,7 @@ def json_semasi(sema: dict) -> StructType:
     string→StringType, timestamp→TimestampType), sonra gonderim_zamani (TimestampType) ve isinma (BooleanType).
     Bilinmeyen bir tur → ValueError.
     """
-    raise NotImplementedError("B2: Kart B2-1")
+    raise NotImplementedError("B2: Görev B2-1")
 
 
 def mesajlari_coz(kafka_df: DataFrame, sema: dict) -> DataFrame:
@@ -60,10 +60,10 @@ def mesajlari_coz(kafka_df: DataFrame, sema: dict) -> DataFrame:
     - bozuk = TransactionID boş (Anlaşma 2.5: bozuk JSON Spark'ta hata vermez, alanları boş satır üretir).
     - Satır silinmez; bozuk satırlar sonraki aşamalarda işlenmez ve sayılır.
     """
-    raise NotImplementedError("B2: Kart B2-1")
+    raise NotImplementedError("B2: Görev B2-1")
 
 
-# ============ Kart B2-2: Canlı davranış özellikleri (Anlaşma 3.4) ============
+# ============ Görev B2-2: Canlı davranış özellikleri (Anlaşma 3.4) ============
 
 def durum_fonksiyonu(anahtar: tuple, parcalar: Iterator[pd.DataFrame], durum) -> Iterator[pd.DataFrame]:
     """applyInPandasWithState fonksiyonu (anahtar = (kart_id,)).
@@ -75,7 +75,7 @@ def durum_fonksiyonu(anahtar: tuple, parcalar: Iterator[pd.DataFrame], durum) ->
     - isinma satırları da işlenir (durumu doldururlar); puanlanmamaları sonraki aşamanın işidir.
     - Çıktı: girdi sütunları (aynı sırayla) + OZELLIK_SUTUNLARI.
     """
-    raise NotImplementedError("B2: Kart B2-2")
+    raise NotImplementedError("B2: Görev B2-2")
 
 
 def ozellik_ekle(df: DataFrame) -> DataFrame:
@@ -85,20 +85,20 @@ def ozellik_ekle(df: DataFrame) -> DataFrame:
     (sayımlar IntegerType, diğerleri DoubleType)>, stateStructType="durum_json STRING",
     outputMode="append", timeoutConf=GroupStateTimeout.NoTimeout).
     """
-    raise NotImplementedError("B2: Kart B2-2")
+    raise NotImplementedError("B2: Görev B2-2")
 
 
-# ============ Kart B2-3: Model ve puan (Anlaşma 4) ============
+# ============ Görev B2-3: Model ve puan (Anlaşma 4) ============
 
 def model_yukle(klasor: str = MODEL_KLASORU):
     """(PipelineModel.load(<klasor>/model), <klasor>/model_bilgisi.json sözlüğü) döndürür."""
-    raise NotImplementedError("B2: Kart B2-3")
+    raise NotImplementedError("B2: Görev B2-3")
 
 
 def surum_kontrol(model_bilgisi: dict, sema: dict, ozellik_surumu: str) -> None:
     """model_bilgisi['sema_surumu'] == sema['surum'] ve model_bilgisi['ozellik_surumu'] == ozellik_surumu olmalı.
     Değilse ValueError (mesajda iki değer de yazılır). Akış başlamadan çağrılır (Anlaşma 3.4)."""
-    raise NotImplementedError("B2: Kart B2-3")
+    raise NotImplementedError("B2: Görev B2-3")
 
 
 def puanla(parti_df: DataFrame, model, model_bilgisi: dict) -> DataFrame:
@@ -110,10 +110,10 @@ def puanla(parti_df: DataFrame, model, model_bilgisi: dict) -> DataFrame:
       alarm = skor >= esik; model_surumu = model_bilgisi["surum"].
     - Çıktıda ES_ALANLARI için gereken bütün sütunlar bulunur (islenme_zamani ve gecikme_ms hariç).
     """
-    raise NotImplementedError("B2: Kart B2-3")
+    raise NotImplementedError("B2: Görev B2-3")
 
 
-# ============ Kart B2-4: Elasticsearch'e yazma (Anlaşma 5) ============
+# ============ Görev B2-4: Elasticsearch'e yazma (Anlaşma 5) ============
 
 def es_belgeleri(pdf: pd.DataFrame, islenme_zamani: datetime) -> list:
     """puanla çıktısının pandas hali → bulk için belge listesi.
@@ -124,16 +124,16 @@ def es_belgeleri(pdf: pd.DataFrame, islenme_zamani: datetime) -> list:
     - Tarihler ISO-8601 UTC, milisaniyeli: "2018-04-20T02:55:00.000Z".
     - Değerler Python türü (int/float/bool/str/None); NaN/NaT → None; sayımlar int; alarm bool; gercek_etiket int.
     """
-    raise NotImplementedError("B2: Kart B2-4")
+    raise NotImplementedError("B2: Görev B2-4")
 
 
 def es_yaz(es, belgeler: list) -> int:
     """elasticsearch.helpers.bulk ile yazar; yazılan belge sayısını döndürür.
     Bir belge bile hata verirse istisna yükselir (hatalar sessizce geçilmez; Anlaşma 5.1)."""
-    raise NotImplementedError("B2: Kart B2-4")
+    raise NotImplementedError("B2: Görev B2-4")
 
 
-# ============ Kart B2-5: Akış (Anlaşma 2.3.1, 2.5, 3.4, 5.1) ============
+# ============ Görev B2-5: Akış (Anlaşma 2.3.1, 2.5, 3.4, 5.1) ============
 
 def parti_isleyici(model, model_bilgisi: dict, es) -> Callable[[DataFrame, int], None]:
     """foreachBatch için fonksiyon döndürür: (parti_df, parti_no) → None.
@@ -141,7 +141,7 @@ def parti_isleyici(model, model_bilgisi: dict, es) -> Callable[[DataFrame, int],
     Parti başına: persist; bozuk satırları say ve yaz (print); puanla; toPandas (parti küçüktür);
     es_belgeleri(islenme_zamani = şimdi, UTC); es_yaz; unpersist; kısa özet yaz (parti_no, işlem, alarm, bozuk).
     """
-    raise NotImplementedError("B2: Kart B2-5")
+    raise NotImplementedError("B2: Görev B2-5")
 
 
 def akisi_baslat(spark: SparkSession) -> StreamingQuery:
@@ -150,7 +150,7 @@ def akisi_baslat(spark: SparkSession) -> StreamingQuery:
     writeStream.foreachBatch(parti_isleyici(...)).option("checkpointLocation", ARA_KAYIT).trigger(processingTime=TETIK).
     Başlamadan önce: sema_oku, model_yukle, surum_kontrol (uyuşmazsa başlamaz).
     """
-    raise NotImplementedError("B2: Kart B2-5")
+    raise NotImplementedError("B2: Görev B2-5")
 
 
 def main() -> None:

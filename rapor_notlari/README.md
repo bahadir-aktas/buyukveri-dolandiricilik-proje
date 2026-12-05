@@ -3,16 +3,16 @@
 Final rapor (hocaya teslim edilen teknik belge) bu notlardan yazılır: her rolün teknik bölümü ve "kim ne yaptı" katkı tablosu.
 
 - Her rolün bir dosyası var: `A1.md`, `A2.md`, `B1.md`, `B2.md`. **İsim yazılmaz** (depo herkese açık); isimler yalnızca final belgede yer alır.
-- Notlar iş yapılırken yazılır, sona bırakılmaz. Her kart bitince ChatGPT "RAPOR NOTU"nu üretir (`paketler/00-CALISMA-KURALLARI.md` Bölüm 6), dosyanın sonuna yapıştırılır.
+- Notlar iş yapılırken yazılır, sona bırakılmaz. Her görev bitince ChatGPT "RAPOR NOTU"nu üretir (`paketler/00-CALISMA-KURALLARI.md` Bölüm 6), dosyanın sonuna yapıştırılır.
 - Notlar **teknik** olur: yöntem, parametre, sayı, gerekçe. "Çok uğraştık", "çok şey öğrendik" gibi yansıtma cümleleri yazılmaz.
 - Her not yeniden üretilebilir olur: hangi dosya/defter, hangi komut, hangi veri.
 
 ## Not türleri
 
-### 1. İş notu (her kart sonunda)
+### 1. İş notu (her görev sonunda)
 
 ```
-## <YYYY-AA-GG> · Kart <kod> · <başlık>
+## <YYYY-AA-GG> · Görev <kod> · <başlık>
 Tür: iş notu
 Yöntem: (kullanılan Spark/MLlib işlemleri, fonksiyonlar, parametreler — adlarıyla)
 Kontrol değerleri: (beklenen | çıkan)

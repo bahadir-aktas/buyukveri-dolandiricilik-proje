@@ -1,5 +1,5 @@
 # B2: Tutarlılık (Anlaşma 4.4) ve gecikme ölçümü (Anlaşma 6, akis/sonuclar/).
-# İSKELET: Adlar ve imzalar SABİT; içleri B2 doldurur (Kart B2-6, B2-7). Testler: akis/test_b2_6_7_olcumler.py
+# İSKELET: Adlar ve imzalar SABİT; içleri B2 doldurur (Görev B2-6, B2-7). Testler: akis/test_b2_6_7_olcumler.py
 #
 # Çalıştırma (akış bitince; servisler açık; altyapi/ klasöründe):
 #   docker compose --profile canli run --rm spark python3 /proje/akis/olcumler.py tutarlilik
@@ -20,7 +20,7 @@ GECIKME_SUTUNLARI = ["hiz_carpani", "islem_sayisi", "gecikme_ms_medyan", "gecikm
 
 
 def karsilastir(toplu: pd.DataFrame, canli: pd.DataFrame) -> pd.DataFrame:
-    """Kart B2-6. toplu = modeller/vN/kontrol_ornekleri.csv; canli = aynı işlemlerin ES'deki kayıtları.
+    """Görev B2-6. toplu = modeller/vN/kontrol_ornekleri.csv; canli = aynı işlemlerin ES'deki kayıtları.
     İkisinde de TransactionID, OZELLIKLER, skor sütunları var.
 
     Yalnız iki tarafta da bulunan TransactionID'ler karşılaştırılır. Her (TransactionID, sütun) için:
@@ -30,14 +30,14 @@ def karsilastir(toplu: pd.DataFrame, canli: pd.DataFrame) -> pd.DataFrame:
     Döndürür: yalnız UYUŞMAYAN satırlar, sütunlar TUTARLILIK_SUTUNLARI; TransactionID ve sütuna göre sıralı.
     Uyuşmazlık yoksa aynı sütunlarla boş tablo.
     """
-    raise NotImplementedError("B2: Kart B2-6")
+    raise NotImplementedError("B2: Görev B2-6")
 
 
 def gecikme_ozeti(gecikmeler_ms, hiz_carpani: float) -> dict:
-    """Kart B2-7. gecikmeler_ms: ES'deki gecikme_ms değerleri (liste/Series).
+    """Görev B2-7. gecikmeler_ms: ES'deki gecikme_ms değerleri (liste/Series).
     Döndürür: GECIKME_SUTUNLARI anahtarlı sözlük; medyan ve p95 pandas quantile (doğrusal) ile, en büyük max;
     islem_sayisi int. Boş girdi → ValueError."""
-    raise NotImplementedError("B2: Kart B2-7")
+    raise NotImplementedError("B2: Görev B2-7")
 
 
 def main(argv) -> None:
@@ -47,7 +47,7 @@ def main(argv) -> None:
     'tutarlilik': kontrol_ornekleri.csv (MODEL_KLASORU) ile ES'deki kayıtları karşılaştırır → SONUC_KLASORU/tutarlilik.csv,
     uyuşmayan satır sayısını yazar. 'gecikme --hiz-carpani X': ES'deki bütün gecikme_ms → SONUC_KLASORU/gecikme.csv'ye
     bir satır EKLER (dosya yoksa başlıkla oluşturur)."""
-    raise NotImplementedError("B2: Kart B2-6 / B2-7")
+    raise NotImplementedError("B2: Görev B2-6 / B2-7")
 
 
 if __name__ == "__main__":
