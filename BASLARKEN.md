@@ -69,7 +69,7 @@ Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun: ne yaparsınız, n
 
 Bu sırada: Docker Desktop kurulur, belleği ayarlanır, proje imajı derlenir (bir kez, ~5 dk, internet gerekir) ve test edilir. Testin son satırı `SONUÇ: BAŞARILI` olmalı; değilse durun ve ekip grubuna yazın.
 
-Sonunda (KURULUM Adım 5) `altyapi/` klasöründe `docker compose up -d` çalıştırın, sonra tarayıcınızı açıp adres çubuğuna **http://localhost:8888** yazın: **JupyterLab** açılır (kendiliğinden açılmaz). Kodları burada çalıştıracaksınız; bu sayfayı açık tutun.
+Sonunda `altyapi/` klasöründe A tarafı `docker compose up -d` (KURULUM Adım 5), B tarafı `docker compose --profile canli up -d --wait` (KURULUM Adım 6; JupyterLab'i de açar) çalıştırır. Sonra tarayıcınızı açıp adres çubuğuna **http://localhost:8888** yazın: **JupyterLab** açılır (kendiliğinden açılmaz). Kodları burada çalıştıracaksınız; bu sayfayı açık tutun.
 
 ## 7. ChatGPT Projesini kurun
 
@@ -94,7 +94,7 @@ Sonunda (KURULUM Adım 5) `altyapi/` klasöründe `docker compose up -d` çalı�
 
 Not: Her rolün ilk kartı (`…-0`, kurulum) bu sayfanın 2, 5 ve 6. adımlarını içerir; onları zaten yaptınız. ChatGPT'ye "BASLARKEN'deki kurulumu yaptım" deyin; isterse SHA ve imaj testi çıktısını yeniden alıp yapıştırın. Yeni olan yalnızca kartın kalan adımlarıdır (örn. A1-0'da klasörleri ve defteri oluşturmak).
 
-1. ChatGPT'de 7. adımda kurduğunuz **Projeyi** açın ve Projenin içinde **yeni bir sohbet** başlatın.
+1. ChatGPT'de 7. adımda kurduğunuz **Projeyi** açın ve Projenin içinde bir sohbet başlatın.
 2. Sohbete yalnızca kartın adını yazıp gönderin: `Kart A1-0`
 3. ChatGPT, Projeye yüklediğiniz paketten bu kartı bulur; kartın ne olduğunu birkaç satırda anlatır ve size **ilk adımı** verir (örn. "şu komutu çalıştırın" ya da "şu kodu JupyterLab'de bir hücreye yapıştırıp çalıştırın").
 4. Söyleneni yapın. Ekranda ne çıktıysa (sonuç, sayı ya da hata mesajı) **olduğu gibi kopyalayıp** ChatGPT'ye yapıştırın. Kendiniz yorumlamayın, "çalıştı" demekle yetinmeyin: ChatGPT sonucu görmeden kontrol edemez.
@@ -103,7 +103,7 @@ Not: Her rolün ilk kartı (`…-0`, kurulum) bu sayfanın 2, 5 ve 6. adımları
 7. Kart bitince ChatGPT iki kısa metin yazar:
    - **Teslim notu:** bu kartta ne yaptığınızın özeti. Proje klasörünüzde `teslim_notlari.txt` adlı bir dosyaya ekleyin (bu dosya depoya yüklenmez); teslim ederken (adım 11) gerekir.
    - **Rapor notu:** hocaya verilecek final rapora girecek teknik paragraf. Proje klasörünüzde `rapor_notlari/` klasöründeki **kendi rolünüzün dosyasının** (örn. `rapor_notlari/A1.md`) sonuna yapıştırın. Dosya yoksa JupyterLab'de oluşturun: sol paneldeki `rapor_notlari` klasörüne girin → **File → New → Text File** → adını `A1.md` yapın. (Not Defteri kullanırsanız "Kayıt türü: Tüm Dosyalar" seçin; yoksa `A1.md.txt` olur.)
-8. Sonraki kart için **yeni bir sohbet** açıp `Kart A1-1` yazın. Neden her kart için yeni sohbet: çok uzayan sohbetlerde ChatGPT eski ayrıntıları karıştırmaya başlar; her kart kendi sohbetinde temiz başlar.
+8. Sonraki kart için aynı sohbette `Kart A1-1` yazmanız yeterli. Sohbet çok uzayıp ChatGPT eski kodu ya da adları karıştırmaya başlarsa `DURUM ÖZETİ` yazın; çıkan özeti Projede açacağınız yeni bir sohbete yapıştırıp kaldığınız yerden devam edin.
 
 ## 9. Kim kimi bekler
 
@@ -113,8 +113,7 @@ Herkes ilk gün başlar. Ama bazı kartlar başka bir rolün çıktısına ihtiy
 
 | Kim teslim eder | Ne teslim eder | Hangi kartta | Kim bekler | Onların hangi kartı |
 |---|---|---|---|---|
-| A1 | Defter (o ana kadarki hali) + `veri/temiz/sema.json` + `sutun_sozlugu.md` — **erken teslim** | A1-5 | A2 | A2-3 ve sonrası |
-| | | | B2 | B2-3 adım 4, B2-5, B2-7 |
+| A1 | Defter (o ana kadarki hali) + `veri/temiz/sema.json` + `sutun_sozlugu.md` — **erken teslim** | A1-5 | A2 ve B2 | A2: A2-3 ve sonrası · B2: B2-3 adım 4, B2-5, B2-7 |
 | A1 | Defterin son hali, grafikler | A1-7 | Herkes | Son çalıştırmalar, rapor |
 | A2 | `ortak/ozellikler.py` | A2-2 | B2 | B2-6 (o zamana kadar kendi geçici sürümüyle çalışır) |
 | A2 | `modeller/v0/` (deneme amaçlı ilk model) | A2-3 | B2 | B2-5, B2-6 |
@@ -123,7 +122,7 @@ Herkes ilk gün başlar. Ama bazı kartlar başka bir rolün çıktısına ihtiy
 | B2 | Gecikme ölçümü (`akis/sonuclar/gecikme.csv`) | B2-7 | B1 | Demo hızının seçimi |
 
 **Beklerken ne yapılır:**
-- **A1:** kimseyi beklemez. **Önce A1-5'e kadar gidip erken teslimi yapın**; ekibin geri kalanı buna bağlı.
+- **A1:** kimseyi beklemez. **Önce A1-5'e kadar gidip erken teslimi yapın: bu gecikirse ekibin bütün gerçek veri işleri gecikir.** A1-4'te (sütun seçimi) takılırsanız önerilen listeyle devam edin; iyileştirme sonra yapılabilir.
 - **A2:** A2-0, A2-1 (ham veriyle), A2-2.
 - **B2:** B2-0, B2-1, B2-2, B2-3'ün testi, B2-4 (testler kendi küçük örnek verisini üretir).
 - **B1:** altyapı hazır; Kibana panosu ve demo hızı B2'yi bekler.
@@ -134,6 +133,8 @@ Herkes ilk gün başlar. Ama bazı kartlar başka bir rolün çıktısına ihtiy
 1. A1 erken teslimi yapınca (ekip grubunda duyurulur) depodan güncel dosyaları alın (adım 12).
 2. JupyterLab'de `veri_hazirlama/a1_veri_hazirlama.ipynb` defterini açın → menüden **Run → Run All Cells** (bütün hücreleri sırayla çalıştırır).
 3. Bitince proje klasörünüzde `veri/temiz/` oluşur. Bunun için yalnızca `veri/ham/`'daki iki zip gerekir.
+
+A1 temiz veriyi zip'leyip elden de paylaşabilir (zorunlu değil). Öyle alırsanız zip'i proje klasörünüzde `veri/` içine açın (`veri/temiz/egitim.parquet/` … oluşmalı).
 
 ## 10. Takılırsanız
 
@@ -146,8 +147,10 @@ Neyi teslim edeceğiniz paketinizin "Teslim listesi" bölümünde yazılıdır.
 
 **GitHub'a yazma izni:** sayfanın başındaki "İlk gün yapın" adımı. Davet kabul edilmeden yükleme yapılamaz.
 
+**GitHub kullanmanızı öneriyoruz:** teslim ve güncellemeler tek yerden olur, kim neyi ne zaman gönderdi görünür.
+
 **Git kullanmıyorsanız (web'den yükleme):**
-1. GitHub'da depo sayfasında dosyanın gideceği klasöre girin (örn. `veri_hazirlama`).
+1. GitHub'da depo sayfasında dosyanın gideceği klasöre girin (örn. `veri_hazirlama`). Klasör GitHub'da henüz yoksa (örn. `veri/temiz/`): metin dosyaları (`sema.json`, `sutun_sozlugu.md`) için depo ana sayfasında **Add file → Create new file** → ad kutusuna klasör yoluyla birlikte yazın (örn. `veri/temiz/sema.json`; `/` yazınca klasör oluşur) → dosyanın içeriğini yapıştırın → aşağıdaki 3. adımla devam edin.
 2. **Add file → Upload files** → dosyaları sürükleyin (dosya başına en fazla 25 MB).
 3. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini seçin → **Propose changes** → **Create pull request**.
 4. Kartların teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Kontrol edilip birleştirilir.

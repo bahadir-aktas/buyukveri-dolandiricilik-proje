@@ -1,4 +1,4 @@
-# ANLAŞMALAR — Taslak 5.1
+# ANLAŞMALAR — Taslak 5.2
 
 Proje: Bankacılık işlemlerinde gerçek zamanlı dolandırıcılık tespiti.
 Bu dosya parçalar arasındaki **dikiş yerlerini** tanımlar: bir rolün çıktısının adı, yeri ve biçimi, onu kullanan rolün girdisiyle birebir aynı olsun diye.
@@ -41,7 +41,7 @@ Bu dosya parçalar arasındaki **dikiş yerlerini** tanımlar: bir rolün çıkt
 | Karakter kodlaması | UTF-8. |
 | Ad yazımı | Yeni üretilen bütün adlar küçük harf, Türkçe karakter yok, kelimeler `_` ile (örn. `kart_islem_sayisi_1s`). Kaggle'dan gelen sütun adları **olduğu gibi** kalır (örn. `TransactionAmt`, `card1`). |
 | Kod deposu | https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje — herkes kodu, anlaşmaları ve rol paketlerini buradan alır; teslimi buraya yapar (kendi dalından pull request ya da GitHub web arayüzünden dosya yükleme). Veri dosyaları depoya konmaz ("Git'e konmayanlar"). |
-| Ham veri | `veri/ham/train_transaction.csv.zip` ve `veri/ham/train_identity.csv.zip`. Ekipte elden paylaşılır (depoya konmaz: Kaggle yarışma verisi); Kaggle'dan ayrıca indirilmez. Herkes aynı dosyayı aldığını SHA-256 ile doğrular (değerler aşağıda). Temiz veri (`veri/temiz/*.parquet`) kimseye dosya olarak gönderilmez: herkes A1'in depodaki defterini (`veri_hazirlama/a1_veri_hazirlama.ipynb`) kendi bilgisayarında baştan sona (Run All) çalıştırıp üretir. |
+| Ham veri | `veri/ham/train_transaction.csv.zip` ve `veri/ham/train_identity.csv.zip`. Ekipte elden paylaşılır (depoya konmaz: Kaggle yarışma verisi); Kaggle'dan ayrıca indirilmez. Herkes aynı dosyayı aldığını SHA-256 ile doğrular (değerler aşağıda). Temiz veri (`veri/temiz/*.parquet`) depoya konmaz: herkes A1'in depodaki defterini (`veri_hazirlama/a1_veri_hazirlama.ipynb`) kendi bilgisayarında baştan sona (Run All) çalıştırıp üretir. A1 isterse `veri/temiz/` klasörünü zip'leyip ham zip'ler gibi elden de paylaşabilir (zorunlu değil); alan kişi `sema.json`'daki satır sayılarını ve sınırı kendi klasöründekiyle karşılaştırır. |
 | Git'e konmayanlar | `veri/` klasörü (iki istisna: `veri/temiz/sema.json` ve `veri/temiz/sutun_sozlugu.md` Git'e konur, çünkü B1 ve B2 bunlarla çalışır), `ara_kayit/` klasörü (Docker biriminin boş bağlanma noktası), kişisel ayar ve anahtar dosyaları. |
 | Proje klasörünün yolu | Yolda **Türkçe karakter, boşluk ve OneDrive klasörü olmaz** (örn. `C:\proje\dolandiricilik` uygun; `C:\Users\Çağrı\OneDrive\Masaüstü\proje` uygun değil). Neden: Docker/Spark Türkçe karakterli ve boşluklu yollarda hata verebilir; OneDrive dosyaları eşitlerken kilitler. |
 | Satır sonları | Bütün metin dosyaları (`.py`, `.sh`, `.json`, `.md`) LF satır sonuyla saklanır (depoda `.gitattributes` ile zorunlu). Neden: Windows'ta yazılan CRLF'li bir `.sh` dosyası Linux konteynerinde çalışmaz. |
@@ -449,7 +449,7 @@ Kalıcı kayıt için Cassandra kullanımı henüz kararlaştırılmadı. Karar 
 
 ## 6. Teslim (SABİT)
 
-Her rol işini aşağıdaki dosyalarla, ekip deposuna (GitHub, "Ortak sabitler" → Kod deposu) teslim eder. Veri dosyaları Git'e konmaz. Temiz veri (`veri/temiz/*.parquet`) kimseye dosya olarak gönderilmez: herkes A1'in depodaki defterini (`veri_hazirlama/a1_veri_hazirlama.ipynb`) kendi bilgisayarında baştan sona (Run All) çalıştırıp üretir. Teslim alınınca kontrol değerleri ve şartlar (bu dosyadaki) ekipte kontrol edilir; eksik varsa ne eksik olduğu yazılı olarak geri bildirilir.
+Her rol işini aşağıdaki dosyalarla, ekip deposuna (GitHub, "Ortak sabitler" → Kod deposu) teslim eder. Veri dosyaları Git'e konmaz. Temiz veri (`veri/temiz/*.parquet`) depoya konmaz: herkes A1'in depodaki defterini (`veri_hazirlama/a1_veri_hazirlama.ipynb`) kendi bilgisayarında baştan sona (Run All) çalıştırıp üretir. A1 isterse `veri/temiz/` klasörünü zip'leyip ham zip'ler gibi elden de paylaşabilir (zorunlu değil); alan kişi `sema.json`'daki satır sayılarını ve sınırı kendi klasöründekiyle karşılaştırır. Teslim alınınca kontrol değerleri ve şartlar (bu dosyadaki) ekipte kontrol edilir; eksik varsa ne eksik olduğu yazılı olarak geri bildirilir.
 
 | Rol | Teslim edilenler |
 |---|---|
@@ -479,3 +479,4 @@ Her teslimle birlikte kısa bir teslim notu: ne yapıldı, ÖNERİMİZ maddeleri
 | 2026-12-04 | Ortak, 4 | Taslak 4 son okuma: "Dosya yolları" satırı mutlak yol kuralıyla uyumlu hale getirildi; sema.json ve sutun_sozlugu.md Git istisnası; 4.1 kaydetme örneği mutlak yol; v0 için boş sütun notu | Hepsi |
 | 2026-12-05 | Ortak, 2, 5 | Taslak 5 (altyapı kurulumu ve ölçümler): Spark 3.5.10/Python 3.10 ve paket sürümleri, ES/Kibana 8.19.26 (istemci 8.19.3), Kafka 3.9.2, proje klasörü normal diskte (WSL gerekmez), ara kayıt `/proje/ara_kayit/` Docker biriminde, bellek (Spark konteyneri 6 GB; A tarafı Docker ≥ 8 GB, bilgisayar ≥ 12 GB; servisler açıkken eğitim yok; tek Spark oturumu), servisler/profiller, gönderici ve sıfırlama betiği adları | Hepsi |
 | 2026-12-05 | 1, 3, 6 | Taslak 5.1 (açıklama; anlam değişmedi): `sema.json` tür adı eşlemesi ve `zorunlu` değeri (1.6); "önceki işlem yoksa" = son 7 gün içinde (3.2); göndericiye `--bekle` seçeneği (2.3); ham veri elden, temiz veri A1'in defteri çalıştırılarak (Drive yok; Ortak sabitler, 6); teslim GitHub deposuna, veri Drive'a (6); "Kod deposu" satırı | A1, A2, B1, B2 |
+| 2026-12-05 | Ortak, 6 | Taslak 5.2: A1 temiz veriyi isterse elden de paylaşabilir (zorunlu değil; varsayılan yine defteri çalıştırmak). | Hepsi |

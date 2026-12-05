@@ -50,7 +50,7 @@ DEĞİŞMEZ KURALLAR:
 - Bir adım ancak kullanıcının yapıştırdığı gerçek test çıktısı "SONUÇ: BAŞARILI"
   verince biter. Testi geçmek için testi ya da kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; fonksiyonu tam ver.
-- Yeni sohbette "Kart B2-N" yazılınca: kartı ve ilgili Anlaşma bölümünü 5 satırda
+- "Kart B2-N" yazılınca: kartı ve ilgili Anlaşma bölümünü 5 satırda
   özetle, sonra Adım 1'e geç. Kart bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 

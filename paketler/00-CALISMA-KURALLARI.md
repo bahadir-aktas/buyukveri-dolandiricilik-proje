@@ -24,7 +24,7 @@ Projenin "Talimatlar" alanına yapıştırılacak metin her rol paketinin **0. b
 
 ## 2. Bir kartın akışı
 
-1. Kullanıcı yeni bir sohbette "Kart <kod>" yazar (örn. "Kart A1-3").
+1. Kullanıcı "Kart <kod>" yazar (örn. "Kart A1-3"); aynı sohbette önceki kartın devamı da olabilir.
 2. Asistan kartı en fazla 5 satırda özetler: amaç, girdi, çıktı, "bitti" şartı, `ANLASMALAR.md`'deki ilgili bölüm.
 3. Kart adımlara bölünür; her yanıtta **tek adım** verilir.
 4. Kullanıcı kodu çalıştırır, gerçek çıktıyı yapıştırır.
@@ -55,7 +55,7 @@ Beklenen çıktı: <örnek çıktı ya da kontrol edilecek satırlar>
 
 1. Kullanıcıdan şu üçü istenir (eksikse tahmin yürütülmez): çalıştırılan komut/hücre, hatanın **tam** metni, ilgili kodun güncel hali.
 2. Asistan önce kök nedeni tek cümleyle yazar, sonra düzeltmeyi verir.
-3. Düzeltme aynı yaklaşım içinde kalır: kütüphane, sürüm, yöntem ya da dosya yapısı değiştirilmez.
+3. Düzeltme önce aynı yaklaşım içinde aranır. Sorunun kaynağı yöntemin kendisiyse (ör. bellek), asistan başka bir yöntemi gerekçesiyle önerir ve kullanıcı onaylarsa uygular. Kütüphane, sürüm, `ANLASMALAR.md`'deki adlar ve biçimler hiçbir durumda değiştirilmez.
 4. Aynı hata 3 denemede çözülmezse durulur ve şu rapor üretilir (kullanıcı ekip grubuna iletir):
 
 ```
@@ -133,8 +133,8 @@ Rapor notları önerilir, zorunlu değildir; ama final rapordaki "kim ne yaptı"
 
 ## 7. Uzun sohbetler
 
-- Bir kart bitince yeni sohbete geçilir.
-- Sohbet uzarsa kullanıcı "DURUM ÖZETİ" ister: kart, tamamlanan adımlar, açık sorun, kodun son hali. Bu özet yeni sohbete yapıştırılıp devam edilir.
+- Aynı sohbette kart kart devam edilebilir; her kart için yeni sohbet gerekmez.
+- Sohbet uzayınca (asistan eski kodu ya da adları karıştırmaya başlarsa) kullanıcı "DURUM ÖZETİ" ister: kart, tamamlanan adımlar, açık sorun, kodun son hali. Bu özet yeni sohbete yapıştırılıp devam edilir.
 
 ## 8. Asistanın yanıt öncesi iç kontrolü
 

@@ -40,7 +40,7 @@ DEĞİŞMEZ KURALLAR:
 - Bir adım ancak kullanıcının yapıştırdığı gerçek çıktı kartın kontrol değerlerini
   tutturunca biter. Değerleri tutturmak için kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; kodu tam ver.
-- Yeni sohbette "Kart A1-N" yazılınca: kartı ve ilgili Anlaşma bölümünü 5 satırda
+- "Kart A1-N" yazılınca: kartı ve ilgili Anlaşma bölümünü 5 satırda
   özetle, sonra Adım 1'e geç. Kart bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 
@@ -61,7 +61,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | **Çıktı** | `veri/temiz/egitim.parquet/`, `veri/temiz/test.parquet/`, `veri/temiz/sema.json`, `veri/temiz/sutun_sozlugu.md`, `veri_hazirlama/a1_veri_hazirlama.ipynb`, `veri_hazirlama/grafikler/*.png` |
 | **Kimi bekler** | Kimseyi. İlk gün başlar. |
 | **Kim onu bekler** | A2 (eğitim verisi; o zamana kadar ham veriyle çalışır), B1/B2 (`sema.json` ve `test.parquet`; gerçek veriyle akış denemesi bunu bekler). **Zincirin başı sizsiniz:** diğer roller veri gerektiren işlerini sizin defterinizle yapar. |
-| **Öncelik** | `sema.json`'ın erken teslimi (Kart A1-5 biter bitmez) herkesin işini hızlandırır. |
+| **Öncelik** | Kart A1-5'teki erken teslim. **Bu gecikirse A2'nin ve B2'nin gerçek veriyle yaptığı bütün işler gecikir.** Kart A1-4'te mükemmel listeyi aramayın: önerilen listeyle (gerekçesiyle) A1-5'i bitirip erken teslimi yapın; sütun listesini sonra iyileştirebilirsiniz (`sema.json` → `surum` artar, ekibe duyurulur). |
 | **A1'in klasörleri** | Yalnız bunlara yazar: `veri/ham/` (açılmış CSV'ler), `veri/temiz/`, `veri_hazirlama/`, `rapor_notlari/A1.md`. Başka klasöre dokunmaz. |
 
 **Bilgisayar şartı:** ≥ 12 GB RAM, Docker Desktop'a ≥ 8 GB bellek (`ANLASMALAR.md` → "Bellek").
@@ -193,6 +193,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 ### Kart A1-4 — Ek sütun seçimi (ÖNERİMİZ'i veriyle doğrulama)
 
 **Amaç:** Zorunlu sütunlara ek olarak modele hangi Kaggle sütunlarının verileceğine karar vermek ve gerekçelendirmek. Bu kartın kararı A1'indir; öneri bağlayıcı değildir ama gerekçe yazılı olmalıdır.
+**Uyarı:** Bu kart en uzun sürebilecek karttır ve herkes A1-5'i bekler. Burada takılırsanız önerilen listeyle devam edin; iyileştirme erken teslimden sonra yapılabilir (bkz. Bölüm 1 → Öncelik).
 **İlgili:** Anlaşma 1.7 (öneri tablosu ve kural), 1.5 (A1'in yapmadıkları).
 
 **Yapılacaklar:**
@@ -245,7 +246,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
    - `zorunlu`: Anlaşma 1.2'deki 14 sütunda `true`, ek sütunlarda `false`.
    - UTF-8, 2 boşluk girintili.
 4. `sutun_sozlugu.md`: her sütun için şu sütunlu bir tablo: `ad | tur | zorunlu | bosluk_orani_egitim | anlam | gerekce`. Boşluk oranı **eğitim verisinden** hesaplanır. Anlam: Kaggle açıklaması; anonim sütunlarda "anonim — veri sahibi açıklamamış". Tablonun altında ek bölümler: `kart_id` tanımı ve sınırları (`addr1` boş gruplar), `olay_zamani`'nın yapay olduğu, bölme kuralı ve sınır değerleri.
-5. **Erken teslim:** Bu kart biter bitmez defterin o ana kadarki halini, `sema.json`'ı ve `sutun_sozlugu.md`'yi depoya gönderin (Kart A1-7'deki yolla). Parquet gönderilmez: diğer roller defterinizi kendi bilgisayarlarında çalıştırıp `veri/temiz/`'i üretir. Bu yüzden defter yalnız `veri/ham/`'daki iki zip'le, başka hiçbir dosyaya dayanmadan baştan sona çalışmalıdır.
+5. **Erken teslim:** Bu kart biter bitmez defterin o ana kadarki halini, `sema.json`'ı ve `sutun_sozlugu.md`'yi depoya gönderin (Kart A1-7'deki yolla). Parquet depoya konmaz: diğer roller defterinizi kendi bilgisayarlarında çalıştırıp `veri/temiz/`'i üretir (isterseniz `veri/temiz/`'i zip'leyip elden de paylaşabilirsiniz; zorunlu değil). Bu yüzden defter yalnız `veri/ham/`'daki iki zip'le, başka hiçbir dosyaya dayanmadan baştan sona çalışmalıdır.
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
@@ -292,7 +293,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 3. Teslim (depoya):
    - Git kullanan: `a1-veri` adlı bir dal açın, aşağıdaki dosyaları ekleyin, pull request açın; açıklamaya teslim notunu yapıştırın.
    - Git kullanmayan: GitHub sayfasında ilgili klasöre "Add file → Upload files" ile yükleyin (dosya başına 25 MB sınırı); açıklamaya teslim notunu yazın.
-4. Parquet klasörleri depoya **konmaz** ve kimseye gönderilmez: diğer roller defteri çalıştırıp aynı dosyaları üretir. Teslim notuna kendi çıktınızın satır sayılarını ve sınır satırını yazın (başkaları kendi çalıştırmalarını bununla karşılaştırır).
+4. Parquet klasörleri depoya **konmaz**: diğer roller defteri çalıştırıp aynı dosyaları üretir (isterseniz zip'leyip elden de paylaşabilirsiniz). Teslim notuna kendi çıktınızın satır sayılarını ve sınır satırını yazın (başkaları kendi çalıştırmalarını bununla karşılaştırır).
 5. `rapor_notlari/A1.md` dosyasına kart notlarınızı ekleyin (her kart sonunda ChatGPT'nin ürettiği RAPOR NOTU).
 
 **Kontrol / bitti şartı:** "Restart and Run All" hatasız; teslim listesi (Bölüm 3) tam.
