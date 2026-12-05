@@ -196,5 +196,8 @@ Depoda bir dosya değişince (özellikle `ANLASMALAR.md`, paketler) **ekip grubu
 | **`sema.json`** | Temiz verinin sütun adlarını ve türlerini listeleyen dosya; herkes buna göre okur. |
 | **Model v0 / v1** | v0: B2 akışı kurabilsin diye hızlıca eğitilen deneme modeli. v1: asıl model. |
 | **Dal (branch), pull request** | Git'te ana kopyayı bozmadan ayrı çalışma kolu; pull request, o koldaki değişikliğin ana kopyaya eklenmesi isteği. |
+| **Commit** | Git'te yaptığınız değişiklikleri bir açıklamayla kaydetmek ("şu dosyaları şöyle değiştirdim"). Web'den yüklemede GitHub bunu sizin yerinize yapar. |
+| **Isınma (B tarafı)** | Canlı akış başlamadan önce gönderilen geçmiş işlemler: kartların son 7 günlük geçmişi dolsun diye gönderilir, puanlanmaz ve panoya yazılmaz. |
+| **Ara kayıt (B tarafı)** | Canlı akışın nerede kaldığını ve kartların geçmişini sakladığı klasör (`/proje/ara_kayit`). Akış durup yeniden başlayınca buradan devam eder; sıfırlamada silinir. |
 | **SHA-256** | Dosyanın parmak izi gibi uzun bir kod; dosyada tek bir bayt farklıysa kod değişir. |
 | **Görev, teslim notu, rapor notu** | Adım 8. |
