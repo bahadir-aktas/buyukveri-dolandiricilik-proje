@@ -1,4 +1,4 @@
-# ANLAŞMALAR — Taslak 5
+# ANLAŞMALAR — Taslak 5.1
 
 Proje: Bankacılık işlemlerinde gerçek zamanlı dolandırıcılık tespiti.
 Bu dosya parçalar arasındaki **dikiş yerlerini** tanımlar: bir rolün çıktısının adı, yeri ve biçimi, onu kullanan rolün girdisiyle birebir aynı olsun diye.
@@ -156,7 +156,7 @@ Kısaltılmış örnek (gerçek dosyada Parquet'teki bütün sütunlar bulunur):
 }
 ```
 
-- `sutunlar`, Parquet dosyalarındaki **bütün** sütunları, dosyadaki sırayla listeler. `tur` yalnızca şunlardan biri olabilir: `long`, `int`, `double`, `string`, `timestamp`.
+- `sutunlar`, Parquet dosyalarındaki **bütün** sütunları, dosyadaki sırayla listeler. `tur` yalnızca şunlardan biri olabilir: `long`, `int`, `double`, `string`, `timestamp`. Bunlar Spark'ın kendi yazdığı adlar değildir (Spark `bigint`, `integer` gibi adlar verir); eşleme: `LongType`→`long`, `IntegerType`→`int`, `DoubleType`→`double`, `StringType`→`string`, `TimestampType`→`timestamp`. `zorunlu`: 1.2'deki 14 sütunda `true`, ek sütunlarda `false`.
 - B1 ve B2 bu dosyayı okuyarak çalışır (Kafka mesajının alanları ve Spark'ın JSON şeması buradan üretilir). Bu yüzden `sema.json` ile Parquet birebir aynı olmalıdır.
 - `sinir` alanındaki sıfırlar örnektir; gerçek değerler yazılır.
 
@@ -478,3 +478,4 @@ Her teslimle birlikte kısa bir teslim notu: ne yapıldı, ÖNERİMİZ maddeleri
 | 2026-12-04 | Ortak, 1, 2, 3, 4, 5, 6 | Taslak 4 (bağımsız inceleme + son tarama): mutlak `/proje` yolları ve içe aktarma, JAR ve shuffle ayarı, bellek bütçesi/.wslconfig, kart_id Spark tuzakları, gerçek örnek mesaj, gönderici kütüphane/ayarlar/yeniden başlatma kuralı, tür dönüşümü, bozuk mesaj tanımı, akış ayarları, sürüm uyum kontrolü, eşik–son model kuralı, tolerans, ilk 7 gün ve görülmemiş kartlar önerisi, ES güvenlik/hata/şablon adı, B2 sonuç dosyaları, bölüm numaraları | Hepsi |
 | 2026-12-04 | Ortak, 4 | Taslak 4 son okuma: "Dosya yolları" satırı mutlak yol kuralıyla uyumlu hale getirildi; sema.json ve sutun_sozlugu.md Git istisnası; 4.1 kaydetme örneği mutlak yol; v0 için boş sütun notu | Hepsi |
 | 2026-12-05 | Ortak, 2, 5 | Taslak 5 (altyapı kurulumu ve ölçümler): Spark 3.5.10/Python 3.10 ve paket sürümleri, ES/Kibana 8.19.26 (istemci 8.19.3), Kafka 3.9.2, proje klasörü normal diskte (WSL gerekmez), ara kayıt `/proje/ara_kayit/` Docker biriminde, bellek (Spark konteyneri 6 GB; A tarafı Docker ≥ 8 GB, bilgisayar ≥ 12 GB; servisler açıkken eğitim yok; tek Spark oturumu), servisler/profiller, gönderici ve sıfırlama betiği adları | Hepsi |
+| 2026-12-05 | 1, 6 | Taslak 5.1 (açıklama; anlam değişmedi): `sema.json` tür adı eşlemesi ve `zorunlu` değeri (1.6); teslim GitHub deposuna, veri Drive'a (6); "Kod deposu" satırı | A1, B1, B2 |
