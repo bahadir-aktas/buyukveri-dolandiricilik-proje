@@ -1,0 +1,6 @@
+# Bütün metin dosyaları depoda ve çalışma kopyasında LF satır sonuyla (ANLASMALAR.md "Satır sonları").
+# Neden: Windows'ta CRLF'li bir .sh/.py dosyası Linux konteynerinde çalışmayabilir.
+* text=auto eol=lf
+*.zip binary
+*.parquet binary
+*.png binary

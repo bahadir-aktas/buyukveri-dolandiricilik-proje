@@ -1,0 +1,115 @@
+# Kurulum (Taslak 1, 2026-12-05)
+
+Bu belge, proje ortamını kendi bilgisayarınızda kurmayı anlatır. Herkes aynı Docker imajını kullanır; Spark, Java ya da Python'u bilgisayarınıza ayrıca kurmayın (sürüm farkı modeli açılmaz yapar).
+
+- **A1, A2:** Adım 1–5 yeter (yalnız Spark + JupyterLab).
+- **B1, B2 ve demo bilgisayarı:** Adım 1–6.
+
+Komutlar terminalde çalıştırılır: Windows'ta PowerShell, Mac'te Terminal.
+
+## 1. Bilgisayar şartları
+
+| Şart | Değer |
+|---|---|
+| Bellek (RAM) | En az 12 GB (16 GB önerilir) |
+| Boş disk | En az 30 GB |
+| Windows | Windows 11 sürüm 23H2 (derleme 22631) ya da sonrası; Home olur. Windows 10 ise sürüm 22H2 (derleme 19045) olmalı; Docker yalnızca Microsoft'un hâlâ desteklediği Windows sürümlerini destekler, sorun çıkarsa B1'e haber verin. Sürümü görmek için: `winver`. Görev Yöneticisi → Performans → CPU'da "Sanallaştırma: Etkin" yazmalı; yazmıyorsa BIOS'tan açılır. |
+| Mac | Apple Silicon (M1 ve sonrası) ya da Intel; macOS güncel |
+
+## 2. Docker Desktop
+
+1. https://www.docker.com/products/docker-desktop/ adresinden indirip kurun. Windows'ta kurulumda **"Use WSL 2"** seçili olsun.
+2. Docker'a ayrılan bellek:
+   - **Windows:** Bellek Docker Desktop ekranından değil, dosyayla ayarlanır. `C:\Users\<kullanıcı adınız>\.wslconfig` dosyasını oluşturun (uzantısız) ve şunu yazın (A tarafı en az `8GB`, B tarafı `10GB`):
+     ```
+     [wsl2]
+     memory=10GB
+     ```
+     Sonra PowerShell'de `wsl --shutdown` çalıştırın ve Docker Desktop'ı yeniden açın.
+   - **Mac:** Docker Desktop → Settings → Resources → Advanced → **Memory limit**: A tarafı en az 8 GB, B tarafı 10 GB → "Apply & restart". (Varsayılan, bilgisayar belleğinin yarısıdır; 16 GB'lık Mac'te 8 GB → B tarafı için yetmez.)
+3. Kontrol: `docker run --rm hello-world` → "Hello from Docker!" yazmalı. (Windows'ta Docker en az WSL 2.1.5 ister; WSL ile ilgili bir hata verirse PowerShell'de `wsl --update` çalıştırıp bilgisayarı yeniden başlatın.)
+
+## 3. Proje klasörü
+
+- Depoyu (proje klasörünü) normal diskinize koyun. Yolda **Türkçe karakter, boşluk ve OneDrive klasörü olmasın** (örn. Windows `C:\proje\buyukveri`, Mac `~/proje/buyukveri`).
+- Ham veri dosyalarını ekip Drive'ından `veri/ham/` klasörüne koyun.
+- Konteynerin içinde proje klasörü her zaman `/proje` olarak görünür.
+
+## 4. İmajı derleme (bir kez; ~5 dk, internet gerekir)
+
+Proje klasöründeki `altyapi/` klasörüne geçip:
+
+```
+docker compose build
+```
+
+Kontrol (her satır `OK` olmalı):
+
+```
+docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py
+```
+
+`HATA` ya da `Traceback` görürseniz durun ve B1'e haber verin.
+
+## 5. A tarafı: Spark + JupyterLab
+
+```
+docker compose up -d
+```
+
+Tarayıcıda http://localhost:8888 açılır (parola yok). Defterleriniz proje klasörünüze kaydedilir.
+Durdurmak için: `docker compose stop`. Tekrar başlatmak için: `docker compose up -d`.
+
+## 6. B tarafı ve demo: bütün servisler
+
+```
+docker compose --profile canli up -d --wait
+```
+
+Bütün servisler hazır olunca komut biter (~40 sn). Adresler:
+
+| Servis | Bilgisayardan | Docker ağı içinden (Spark konteyneri) |
+|---|---|---|
+| JupyterLab | http://localhost:8888 | — |
+| Kafka | `localhost:9092` | `kafka:29092` |
+| Elasticsearch | http://localhost:9200 | `http://elasticsearch:9200` |
+| Kibana | http://localhost:5601 | — |
+
+Durdurmak için: `docker compose --profile canli stop` (veriler kalır).
+
+İlk kurulumda bir kez (tekrar çalıştırmak zararsız): Kafka'da `islemler` konusunu (3 bölüm) ve Elasticsearch'te `islem-skorlari-sablonu` dizin şablonunu kurar.
+
+```
+docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py
+```
+
+Canlı akışı sıfırdan başlatmak için (önce B2'nin akışı durdurulur; Kafka'daki işlemler, `islem-skorlari` dizini ve ara kayıt silinir):
+
+```
+docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet
+```
+
+Sonra B2 başlatılır, ardından gönderici. Gönderici önce ısınmayı (eğitimin son 7 günü) gönderir, sonra test işlemlerini (varsayılan hız: verinin 1 günü = 1 dakika). A1'in dosyaları (`veri/temiz/`) gerekir; konu boş değilse çalışmaz:
+
+```
+docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py
+```
+
+Kısa deneme için: `... gonderici.py --en-fazla 500` (yalnız ilk 500 test işlemi). Durdurmak: Ctrl+C; yarıda kalan gönderim devam ettirilmez, sıfırlamayla baştan başlanır. Göndericinin testi (sıfırlama yapar!): `docker compose --profile canli run --rm spark python3 /proje/gonderici/test_gonderici.py`. Altyapının doğru kurulduğunu sınamak için (sıfırlama yapar!): `docker compose --profile canli run --rm spark python3 /proje/altyapi/test_altyapi.py` → son satır `SONUÇ: BAŞARILI`.
+
+## Yasaklar ve uyarılar
+
+- **`docker compose down -v`, `docker volume prune -a` ve Docker Desktop'ın "Clean / Purge data" ya da "Reset to factory defaults" seçenekleri yasak:** Kafka, Elasticsearch ve canlı akışın ara kayıt verilerini siler. Canlı akışı baştan başlatmak gerekiyorsa sıfırlama betiği kullanılır (B1).
+- `pip install` ile paket kurmak/güncellemek yasak; bütün paketler imajda sabit sürümlerle gelir.
+- Proje klasöründeki `ara_kayit/` klasörü boş görünür; bu normaldir (içerik Docker biriminde durur, JupyterLab'de görünür).
+- Aynı anda yalnız **bir** Spark oturumu (defter ya da canlı akış) açık olsun; Spark kullanan ve `docker compose run` ile çalıştırılan betikler (örn. `imaj_test.py`) de ayrı bir Spark oturumu sayılır; `hazirla.py`, `sifirla.py` ve gönderici Spark kullanmaz: iki oturum Spark konteynerinin bellek sınırını aşar ve konteyner (Jupyter dahil) kapanır. Bütün servisler açıkken (`--profile canli`) model eğitilmez; eğitim yalnız Spark açıkken yapılır.
+
+## Sorun çıkarsa
+
+| Belirti | Neden / çözüm |
+|---|---|
+| `docker: command not found` / bağlanamıyor | Docker Desktop açık değil; açıp tekrar deneyin. Windows'ta kurulumdan sonra yeni terminal açın. |
+| localhost:8888 açılmıyor | Konteyner yeni başladıysa 10–20 sn bekleyin; `docker compose ps` ile `spark` servisinin çalıştığına bakın. |
+| "port is already allocated" | Aynı porttan başka bir program/konteyner kullanıyor; önceki konteynerleri `docker compose stop` ile durdurun. |
+| Spark yazarken "Mkdirs failed" / "Permission denied" (Windows) | Klasörü Docker oluşturmuş (örn. compose'a iç içe ek bağlama eklenince); Docker'ın oluşturduğu klasörlere konteyner yazamaz. Klasörleri Gezgin'den ya da JupyterLab'den oluşturun. Düzeltme: `docker compose run --rm -u root spark chmod 777 /proje/<klasör>` |
+| Spark "Java heap space" ya da konteyner kendiliğinden kapanıyor | Bellek yetmiyor: Docker'a ayrılan belleği kontrol edin (Adım 2), açık Spark oturumlarını kapatın. Konteyner kapandıysa yeniden başlatın: `docker compose up -d` (B tarafı: `docker compose --profile canli up -d --wait`). |

@@ -1,0 +1,37 @@
+{
+  "index_patterns": ["islem-skorlari"],
+  "template": {
+    "settings": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0,
+      "refresh_interval": "1s"
+    },
+    "mappings": {
+      "dynamic": "strict",
+      "properties": {
+        "TransactionID":         {"type": "long"},
+        "kart_id":               {"type": "keyword"},
+        "olay_zamani":           {"type": "date"},
+        "gonderim_zamani":       {"type": "date"},
+        "islenme_zamani":        {"type": "date"},
+        "gecikme_ms":            {"type": "long"},
+        "TransactionAmt":        {"type": "double"},
+        "ProductCD":             {"type": "keyword"},
+        "card4":                 {"type": "keyword"},
+        "card6":                 {"type": "keyword"},
+        "P_emaildomain":         {"type": "keyword"},
+        "kart_islem_sayisi_1s":  {"type": "integer"},
+        "kart_islem_sayisi_24s": {"type": "integer"},
+        "kart_tutar_ort_7g":     {"type": "double"},
+        "tutar_ort_orani":       {"type": "double"},
+        "son_islemden_gecen_sn": {"type": "double"},
+        "skor":                  {"type": "double"},
+        "esik":                  {"type": "double"},
+        "alarm":                 {"type": "boolean"},
+        "model_surumu":          {"type": "keyword"},
+        "gercek_etiket":         {"type": "integer"}
+      }
+    }
+  },
+  "_meta": {"kaynak": "ANLASMALAR.md Anlaşma 5.2", "surum": 1}
+}

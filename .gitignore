@@ -1,0 +1,21 @@
+# Veri Git'e konmaz (büyük; ekip Drive'ından alınır). İki istisna: B1 ve B2 bunlarla çalışır.
+veri/*
+!veri/temiz/
+veri/temiz/*
+!veri/temiz/sema.json
+!veri/temiz/sutun_sozlugu.md
+
+# Docker biriminin boş bağlanma noktası (canlı akışın ara kaydı birimde durur).
+ara_kayit/
+
+# Jupyter ve Python geçici dosyaları
+.ipynb_checkpoints/
+__pycache__/
+
+# Kişisel ayar ve anahtar dosyaları
+.env
+*.key
+.DS_Store
+spark-warehouse/
+metastore_db/
+derby.log
