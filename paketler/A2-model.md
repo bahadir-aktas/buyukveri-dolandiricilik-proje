@@ -56,6 +56,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ## 1. Rol bir bakışta
 
+**Bu rolde ne yapacaksınız:** Her işleme "bu işlem ne kadar şüpheli?" sorusuna 0 ile 1 arasında bir puan veren bir model eğitiyorsunuz. Önce her işlem için kartın yakın geçmişini özetleyen 5 bilgi hesaplıyorsunuz (örneğin "bu kart son bir saatte kaç işlem yaptı?"); bu hesap canlı akışta da aynen kullanılacağı için ayrı bir dosyaya yazılır. Sonra birkaç modeli karşılaştırıp en iyisini seçiyor, hangi puandan sonra alarm verileceğine karar veriyor ve sonuçları ölçüyorsunuz. Canlı puanlama (B2) sizin dosyanızı ve modelinizi kullanır.
+
 **Amaç:** Her işleme dolandırıcılık skoru veren, canlı akışta aynen kullanılabilecek bir MLlib Pipeline modeli ve bu modelin girdisi olan kart davranış özelliklerini üretmek; sonuçları ölçülebilir ve savunulabilir biçimde raporlamak.
 
 | | |
@@ -78,6 +80,8 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
 
 ### Görev A2-0 — Kurulum
 
+**Kısaca:** Projenin çalışma ortamını kuruyor, veri dosyalarını kontrol ediyor ve çalışacağınız defteri açıyorsunuz. `BASLARKEN.md`'yi izlediyseniz bunun çoğu zaten yapıldı; yeni olan klasörler ve defter.
+
 **Amaç:** Çalışma ortamını kurmak.
 **Yapılacaklar:**
 1. Depoyu bilgisayara alın (GitHub "Code → Download ZIP" ya da `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`). Yolda Türkçe karakter, boşluk, OneDrive/Drive eşitleme klasörü olmamalı (örn. `C:\proje\dolandiricilik`).
@@ -92,6 +96,8 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
 ---
 
 ### Görev A2-1 — Problemi tanıma ve değerlendirme planı (A1'i beklemeden)
+
+**Kısaca:** Model eğitmeden önce başarının nasıl ölçüleceğine karar veriyorsunuz. Bu veride işlemlerin yalnızca %3,5'i dolandırıcılık; her işleme "normal" diyen işe yaramaz bir model bile %96,5 doğru çıkar. Bu yüzden "doğruluk" yerine dolandırıcılığı ne kadar yakaladığımızı ölçen ölçütler kullanılır. Bu görevin çıktısı koddan çok gerekçeli kararlardır.
 
 **Amaç:** Modeli eğitmeden önce neyin, nasıl ölçüleceğine karar vermek. Bu görevin çıktısı koddan çok kararlardır (karar notu).
 **İlgili:** Anlaşma 4.2 (yasak girdiler), 4.3 (`metrikler_test`, doğrulama dilimi), 4.4 sonundaki ÖNERİMİZ.
@@ -121,6 +127,8 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
 ---
 
 ### Görev A2-2 — `ortak/ozellikler.py`
+
+**Kısaca:** Her işlem için kartın yakın geçmişini özetleyen 5 bilgiyi hesaplayan bir dosya yazıyorsunuz: son 1 saatteki ve son 24 saatteki işlem sayısı, son 7 günün ortalama tutarı, bu işlemin o ortalamaya oranı, önceki işlemden bu yana geçen süre. Dolandırıcılığı ele veren çoğu zaman bu tür davranış değişiklikleridir. Aynı dosya canlı akışta da kullanılacağı için sonuçlar verilen örnekle birebir aynı çıkmalı. Biter bitmez teslim edin: B2 bu dosyayı bekliyor.
 
 **Amaç:** Beş davranış özelliğini hesaplayan, eğitimde ve canlı akışta **aynen** kullanılacak dosyayı yazmak. Bu dosya B2'nin canlı puanlaması için kritik yoldadır: biter bitmez teslim edin.
 **İlgili:** Anlaşma 3.1, 3.2 (tanımlar), 3.3 (adlar, imzalar, kurallar), 3.4 (kim nasıl çağırır) — **aynen uygulanır**.
@@ -180,6 +188,8 @@ Bu örnek sınırları sınar: aynı saniyedeki iki işlem (10 ve 11), tam 1 saa
 
 ### Görev A2-3 — v0: sahte model (B2'nin erken başlaması için)
 
+**Kısaca:** Başarısı önemli olmayan, hızlıca eğitilmiş bir deneme modeli (v0) teslim ediyorsunuz. Amacı iyi sonuç vermek değil, B2'nin canlı akışı gerçek bir modelle uçtan uca kurabilmesi. Asıl modeli sonra yaparsınız; bu sayede B2 sizi beklemeden ilerler.
+
 **Amaç:** Gerçek Pipeline yapısında ama hızlıca eğitilmiş, başarısı önemsiz bir model teslim etmek. B2 bununla uçtan uca akışı kurar.
 **İlgili:** Anlaşma 4.1 (v0), 4.2 (Pipeline kuralları), 4.3 (`model_bilgisi.json`), 4.4 (`kontrol_ornekleri.csv`).
 
@@ -207,6 +217,8 @@ Bu örnek sınırları sınar: aynı saniyedeki iki işlem (10 ve 11), tam 1 saa
 ---
 
 ### Görev A2-4 — Özellikleri eğitim verisine ekleme
+
+**Kısaca:** Görev A2-2'de yazdığınız hesabı bütün eğitim verisine uyguluyor ve sonucu kaydediyorsunuz. Kontrol değerleri, hesabın gerçek veride de doğru çalıştığını gösterir. Sonucu dosyaya kaydetmek, sonraki görevlerde eğitimin dakikalarca beklemeden çalışmasını sağlar.
 
 **Amaç:** Bütün eğitim dönemine 5 davranış özelliğini eklemek ve gerçek veride doğrulamak.
 **İlgili:** Anlaşma 3.4 (A2: her kart grubu için `ozellik_hesapla(bos_durum(), grup)`).
@@ -236,6 +248,8 @@ Küçük kayan nokta farkı (< 1e-9) kabul edilir; sayımlar ve boş sayıları 
 
 ### Görev A2-5 — Pipeline v1 ve model karşılaştırma
 
+**Kısaca:** Birkaç farklı model türünü eğitip aynı ölçütle karşılaştırıyor ve en iyisini seçiyorsunuz. Karşılaştırma eğitim döneminin son bölümünde yapılır; asıl sınav verisi (test) en sona saklanır, böylece sonuç kendimizi kandırmadan ölçülür. Seçiminizi ve gerekçesini yazarsınız.
+
 **Amaç:** Doğrulama diliminde modelleri karşılaştırıp en iyisini seçmek.
 **İlgili:** Anlaşma 4.2, 4.3 (doğrulama dilimi kuralı), 4.4 ÖNERİMİZ.
 
@@ -261,6 +275,8 @@ Küçük kayan nokta farkı (< 1e-9) kabul edilir; sayımlar ve boş sayıları 
 
 ### Görev A2-6 — Eşik seçimi ve test ölçümü
 
+**Kısaca:** Model her işleme 0 ile 1 arasında bir puan verir; hangi puandan sonra "alarm" denileceğine (eşik) siz karar veriyorsunuz. Eşik düşükse çok sayıda yanlış alarm olur, yüksekse dolandırıcılıklar kaçar. Eşiği seçtikten sonra modeli saklanan test verisinde bir kez ölçersiniz; rapordaki asıl sonuç budur.
+
 **Amaç:** Alarm eşiğini doğrulama diliminde seçmek ve modeli test döneminde **bir kez** ölçmek.
 **İlgili:** Anlaşma 4.3 (`esik`, `metrikler_test`, "teslim edilen model eşiğin seçildiği modelin kendisidir").
 
@@ -282,6 +298,8 @@ Küçük kayan nokta farkı (< 1e-9) kabul edilir; sayımlar ve boş sayıları 
 ---
 
 ### Görev A2-7 — `model_bilgisi.json` ve `kontrol_ornekleri.csv` (v1)
+
+**Kısaca:** Modelinizle birlikte iki dosya teslim ediyorsunuz: modelin tanıtım dosyası (`model_bilgisi.json`: hangi sütunları kullandığı, eşik, sonuçlar) ve ilk 1.000 test işleminin hesaplanmış bilgileri ile puanları (`kontrol_ornekleri.csv`). B2 bu ikinci dosyayla, canlı akışta hesaplanan puanların sizinkiyle aynı olduğunu kanıtlar.
 
 **Amaç:** B2'nin modeli doğru kullanması ve eğitim–canlı tutarlılığının kanıtlanması için teslim dosyalarını yazmak.
 **İlgili:** Anlaşma 4.3, 4.4 — **aynen uygulanır**.
@@ -312,6 +330,8 @@ Test döneminin tamamı (118.108 satır, bütün veri üzerinde): toplam 1s / 24
 ---
 
 ### Görev A2-8 — Sonuç grafikleri, baştan çalıştırma, teslim
+
+**Kısaca:** Raporda ve sunumda model sonuçlarını gösterecek grafikleri çiziyor, defterinizi baştan sona çalıştırıp hatasız bittiğini gösteriyor ve işinizi teslim ediyorsunuz.
 
 **Amaç:** Raporda ve sunumda model sonuçlarını gösterecek grafikler ve teslim.
 

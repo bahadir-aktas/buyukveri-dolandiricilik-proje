@@ -61,6 +61,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ## 1. Rol bir bakışta
 
+**Bu rolde ne yapacaksınız:** Gösterim sırasında işlemler tek tek, gerçek zamanlıymış gibi sisteme akar. Yazacağınız program her gelen işlemi alır, kartın son 7 günlük davranışını hatırlayarak 5 davranış bilgisini hesaplar, A2'nin modeline puanlatır ve sonucu birkaç saniye içinde panoya (Kibana) yazar. Ayrıca bu hesabın eğitimdekiyle birebir aynı olduğunu ve ne kadar hızlı çalıştığını ölçüp gösterirsiniz. Programın iskeleti ve her parçanın testi hazır; siz parçaların içini doldurursunuz.
+
 **Amaç:** Kafka'dan gelen her işlemi, kartın son 7 günlük davranışıyla birlikte, eğitimdekiyle **birebir aynı** özelliklerle puanlamak ve sonucu birkaç saniye içinde Elasticsearch'e (Kibana panosuna) yazmak; bunun doğru (tutarlılık) ve hızlı (gecikme) olduğunu ölçerek göstermek.
 
 | | |
@@ -97,6 +99,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-0 — Kurulum
 
+**Kısaca:** Bütün servisleri (Kafka, Elasticsearch, Kibana) kendi bilgisayarınızda çalıştırıyor ve hazır testleri bir kez çalıştırıyorsunuz. Testlerin şimdilik başarısız olması normal: içlerini siz dolduracaksınız. Her görev, o görevin testi başarılı olunca biter.
+
 **Amaç:** Bütün servisleri kendi bilgisayarınızda çalıştırmak ve testlerin (henüz) başarısız olduğunu görmek.
 **İlgili:** `altyapi/KURULUM.md` (Bölüm 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
 
@@ -121,6 +125,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-1 — Kafka mesajını çözme
 
+**Kısaca:** İşlemler sisteme düz metin (JSON) olarak gelir. Bu görevde gelen metni, her alanı doğru türde (sayı, tarih, metin) olan tablo satırlarına çeviriyorsunuz. Bozuk gelen bir mesaj programı durdurmamalı; işaretlenip ayrılmalı.
+
 **Amaç:** Kafka'nın ham mesajını (`value`: JSON metni) `sema.json`'a göre türlü sütunlara çevirmek; bozuk mesajları işaretlemek.
 **İlgili:** Anlaşma 2.2 (alanlar), 2.5 (okuma kuralı), 1.6 (`sema.json` tür adları).
 **Fonksiyonlar:** `sema_oku`, `json_semasi`, `mesajlari_coz` (`akis/puanlama.py`).
@@ -138,6 +144,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 ---
 
 ### Görev B2-2 — Geçici `ozellikler.py` ve durumlu özellikler
+
+**Kısaca:** Program her kartın son 7 günlük geçmişini hafızasında tutmalı ki yeni bir işlem geldiğinde "bu kart son bir saatte kaç işlem yaptı?" gibi soruları cevaplayabilsin. Bu görevde bu hafızayı ve 5 davranış bilgisinin hesabını kuruyorsunuz. A2'nin hesap dosyası gelene kadar kendi geçici sürümünüzü yazarsınız; sonuçlar eğitimdekiyle birebir aynı olmalı, yoksa model yanlış puan verir.
 
 **Amaç:** Her kartın son 7 günlük geçmişini akış boyunca saklayıp 5 davranış özelliğini **eğitimdekiyle birebir aynı** hesaplamak.
 **İlgili:** Anlaşma 3 (tamamı; özellikle 3.2 tanımlar, 3.3 imzalar, 3.4 B2'nin çağırma biçimi).
@@ -178,6 +186,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-3 — Model ve puan
 
+**Kısaca:** A2'nin eğittiği modeli yükleyip her işleme puan veriyorsunuz; puan eşiği geçerse işlem "alarm" olur. Modelin sizin veri ve hesap sürümünüzle uyumlu olduğunu da kontrol edersiniz. A2'nin modeli gelene kadar kendi küçük deneme modelinizi eğitirsiniz.
+
 **Amaç:** A2'nin modelini yükleyip sürümleri doğrulamak ve bir partiyi puanlamak.
 **İlgili:** Anlaşma 4.1–4.3, 3.4 (sürüm kontrolü).
 **Fonksiyonlar:** `model_yukle`, `surum_kontrol`, `puanla`.
@@ -205,6 +215,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-4 — Elasticsearch'e yazma
 
+**Kısaca:** Puanlanmış işlemleri, panonun okuduğu veri deposuna (Elasticsearch) yazıyorsunuz. Her alan anlaşmadaki ad ve biçimle yazılmalı; aynı işlem iki kez yazılmamalı ve hiçbir hata sessizce kaybolmamalı.
+
 **Amaç:** Puanlanmış satırları Anlaşma 5.2'deki alanlarla, kopyasız ve sessiz hata olmadan yazmak.
 **İlgili:** Anlaşma 5.1, 5.2.
 **Fonksiyonlar:** `es_belgeleri`, `es_yaz`.
@@ -221,6 +233,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 ---
 
 ### Görev B2-5 — Akış: uçtan uca
+
+**Kısaca:** Önceki görevlerdeki parçaları birleştirip çalışan canlı akışı kuruyorsunuz: işlem gelir → çözülür → davranış bilgileri hesaplanır → puanlanır → panoya yazılır. Program durdurulup yeniden başlatılınca kaldığı yerden, hiçbir işlemi tekrarlamadan devam etmeli. Bu görev bitince sistem uçtan uca çalışır.
 
 **Amaç:** Kafka → çözme → durumlu özellikler → (her mikro-partide) puan → Elasticsearch akışını kurup çalıştırmak; durdurup yeniden başlatınca kaldığı yerden kopyasız devam etmesini göstermek.
 **İlgili:** Anlaşma 2.3.1 (sıfırlama sırası), 2.4 (ısınma), 2.5, 3.4, 5.1.
@@ -245,6 +259,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-6 — Eğitim–canlı tutarlılık
 
+**Kısaca:** Canlı akışta hesaplanan bilgilerin ve puanların, A2'nin eğitimde hesapladıklarıyla birebir aynı olduğunu kanıtlıyorsunuz. Bu, projenin en önemli doğruluk kanıtıdır: model eğitimde başka, canlıda başka bilgi görürse puanları anlamsız olur. A1'in verisi ile A2'nin dosyası ve modeli gelince yapılır.
+
 **Amaç:** Canlıda hesaplanan özelliklerin ve skorun, A2'nin toplu (eğitim) hesabıyla aynı olduğunu göstermek.
 **İlgili:** Anlaşma 4.4.
 **Fonksiyon:** `olcumler.karsilastir` ve `olcumler.main(["tutarlilik"])` (komut satırında `olcumler.py tutarlilik`).
@@ -261,6 +277,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 ---
 
 ### Görev B2-7 — Gecikme ve demo hızı
+
+**Kısaca:** Bir işlemin gönderildiği andan panoya yazılmaya hazır olduğu ana kadar geçen süreyi farklı hızlarda ölçüyorsunuz. Sunum 10 dakika; test dönemindeki işlemleri göstermek için akışı hızlandırmak gerekir. Bu ölçümle, gecikme kabul edilebilir kalırken gösterimin ne kadar hızlandırılabileceğini B1 ile birlikte seçersiniz.
 
 **Amaç:** Bir işlemin gönderilmesinden Elasticsearch'e yazılmaya hazırlandığı ana kadar geçen süreyi (`gecikme_ms`, Anlaşma 5.2; toplu yazmanın kendi süresi dahil değil) farklı hızlarda ölçmek; demo için hızı B1 ile birlikte seçmek.
 **Fonksiyon:** `olcumler.gecikme_ozeti` ve `olcumler.main(["gecikme", "--hiz-carpani", "X"])` (komut satırında `olcumler.py gecikme --hiz-carpani X`).

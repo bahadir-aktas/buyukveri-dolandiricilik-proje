@@ -44,7 +44,7 @@ Projenin ne yaptığını ve hangi klasörün hangi role ait olduğunu anlatır 
 | B1 | Docker, Kafka, Elasticsearch, Kibana altyapısı ve demo | `paketler/B1-altyapi.md` (hazırlanıyor; gelene kadar yalnız adım 1–6) |
 | B2 | Canlı akışta işlemleri puanlar | `paketler/B2-canli-puanlama.md` |
 
-Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun: ne yaparsınız, neyi yapmazsınız, kimi beklersiniz. **0. bölümü şimdilik atlayın**; adım 7'de döneceğiz.
+Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun; en üstteki **"Bu rolde ne yapacaksınız"** paragrafı işinizi sade dille anlatır. Ardından tablo: ne yaparsınız, neyi yapmazsınız, kimi beklersiniz. **0. bölümü şimdilik atlayın**; adım 7'de döneceğiz.
 
 ## 5. Ham veriyi yerine koyun
 
@@ -84,6 +84,7 @@ Sonunda `altyapi/` klasöründe A tarafı `docker compose up -d` (KURULUM Adım 
 
 | Bölüm | İçinde ne var |
 |---|---|
+| **Kısaca** | Bu görevde ne yaptığınız ve neden, sade dille (önce bunu okuyun) |
 | **Amaç** | Bu görevde neyi bitireceğiniz (tek cümle) |
 | **İlgili** | `ANLASMALAR.md`'nin hangi bölümüne uyulacağı |
 | **Yapılacaklar** | Numaralı adımlar |

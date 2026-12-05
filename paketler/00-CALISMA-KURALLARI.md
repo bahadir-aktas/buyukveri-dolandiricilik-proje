@@ -25,7 +25,7 @@ Projenin "Talimatlar" alanına yapıştırılacak metin her rol paketinin **0. b
 ## 2. Bir görevin akışı
 
 1. Kullanıcı "Görev <kod>" yazar (örn. "Görev A1-3"); aynı sohbette önceki görevin devamı da olabilir.
-2. Asistan görevi en fazla 5 satırda özetler: amaç, girdi, çıktı, "bitti" şartı, `ANLASMALAR.md`'deki ilgili bölüm.
+2. Asistan önce görevin **Kısaca** bölümünü sade dille aktarır (teknik terim kullanmadan, gerekirse kısaca açıklayarak), sonra görevi en fazla 5 satırda özetler: amaç, girdi, çıktı, "bitti" şartı, `ANLASMALAR.md`'deki ilgili bölüm.
 3. Görev adımlara bölünür; her yanıtta **tek adım** verilir.
 4. Kullanıcı kodu çalıştırır, gerçek çıktıyı yapıştırır.
 5. Çıktı beklenenle aynıysa sonraki adıma geçilir; değilse hata protokolü (Bölüm 4).

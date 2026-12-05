@@ -51,6 +51,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ## 1. Rol bir bakışta
 
+**Bu rolde ne yapacaksınız:** Elinizde bankanın kart işlemlerinden oluşan büyük ve dağınık bir tablo var (yaklaşık 590 bin işlem, 394 sütun). İşiniz bu tabloyu herkesin güvenle kullanabileceği düzenli bir hale getirmek: her işleme bir tarih-saat ve bir kart kimliği eklemek, işlemleri eski (eğitim) ve yeni (test) diye ikiye ayırmak, modele hangi sütunların gireceğine karar vermek ve veriyi tanıtan grafikleri çizmek. Ekipteki herkes sizin hazırladığınız veriyle çalışır; zincirin ilk halkası sizsiniz.
+
 **Amaç:** Ham IEEE-CIS işlem verisini, diğer rollerin hiç soru sormadan kullanabileceği temiz ve belgelenmiş bir veri setine dönüştürmek.
 
 | | |
@@ -75,6 +77,8 @@ Kontrol değerleri ekipte ham veriden ayrıca hesaplanıp doğrulanmıştır. Si
 Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar (= %24,42); `show()` zamanı `2017-12-01 00:00:00` diye gösterir (= `2017-12-01T00:00:00Z`, oturum UTC olduğu için). Zaman kontrollerinde istenirse `date_format(sütun, "yyyy-MM-dd'T'HH:mm:ss'Z'")` ile tam bu biçim yazdırılır.
 
 ### Görev A1-0 — Kurulum
+
+**Kısaca:** Bilgisayarınıza projenin çalışma ortamını kuruyor ve elinizdeki veri dosyalarının ekiptekilerle aynı olduğunu kontrol ediyorsunuz. Herkes aynı ortamı ve aynı veriyi kullanınca, bir bilgisayarda çıkan sonuç diğerlerinde de aynı çıkar. `BASLARKEN.md`'yi izlediyseniz bunun çoğu zaten yapıldı; yeni olan klasörler ve defter.
 
 **Amaç:** Çalışma ortamını kurmak ve ham verinin ekipteki dosyayla aynı olduğunu doğrulamak.
 **İlgili:** `altyapi/KURULUM.md` (Adım 1–5), `ANLASMALAR.md` → "Ortak sabitler" (Proje klasörünün yolu, Ham veri, SHA-256).
@@ -107,6 +111,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ### Görev A1-1 — Ham veriyi açma ve okuma
 
+**Kısaca:** Sıkıştırılmış veri dosyalarını açıp işlem tablosunu okuyor, her sütunun doğru türde (sayı mı, metin mi) okunduğundan emin oluyorsunuz. Satır sayısı gibi temel sayıları ekipte önceden bulunan değerlerle karşılaştırırsınız. Burada bir hata olursa sonraki her şey yanlış olur; bu yüzden sayılar birebir tutmalı.
+
 **Amaç:** Zip'leri açmak ve işlem tablosunu doğru türlerle bir Spark DataFrame'e almak.
 **İlgili:** Anlaşma 1.1 (zip notu), 1.2 (zorunlu sütunlar ve türleri), 1.7 (kimlik tablosu kullanılmaz).
 
@@ -138,6 +144,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ### Görev A1-2 — `olay_zamani` ve `kart_id`
 
+**Kısaca:** Her işleme iki yeni bilgi ekliyorsunuz: işlemin tarih-saati (veride yalnızca "başlangıçtan bu yana geçen saniye" var) ve işlemin hangi karta ait olduğunu gösteren bir kimlik. Veride kart numarası yok; kimliği kartla ilgili birkaç sütunu birleştirerek siz oluşturuyorsunuz. Modelin "bu kart son bir saatte kaç işlem yaptı?" gibi soruları sorabilmesi bu kimliğe bağlı.
+
 **Amaç:** Anlaşmadaki iki yeni sütunu üretmek.
 **İlgili:** Anlaşma 1.2 (`olay_zamani` kuralı), 1.3 (`kart_id` kuralı, örnekler, Spark tuzakları) — **aynen uygulanır**.
 
@@ -167,6 +175,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ### Görev A1-3 — Zamana göre bölme
 
+**Kısaca:** Veriyi zamana göre ikiye ayırıyorsunuz: ilk %80'lik dönem modeli eğitmek, son %20'lik dönem sınamak için. Rastgele ayırmıyoruz, çünkü gerçekte model geleceği göremez; geçmişle öğrenip gelecekte sınanmalı. Canlı akış gösteriminde gönderilen işlemler de bu son %20'lik dönemdir.
+
 **Amaç:** Veriyi rastgele değil, zamana göre eğitim (%80) ve test (%20) diye ayırmak.
 **İlgili:** Anlaşma 1.4 — **aynen uygulanır**.
 
@@ -191,6 +201,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 ---
 
 ### Görev A1-4 — Ek sütun seçimi (ÖNERİMİZ'i veriyle doğrulama)
+
+**Kısaca:** Tabloda yüzlerce sütun var; bir kısmı çoğunlukla boş, bir kısmı birbirinin neredeyse kopyası. Bu görevde modele hangi sütunların gireceğine siz karar verip gerekçesini yazıyorsunuz. Bir öneri listemiz var; veriye bakıp kabul edebilir ya da değiştirebilirsiniz. Rolünüzde asıl karar verdiğiniz görev budur, ama takılıp kalmayın: ekip bir sonraki görevin teslimini bekliyor.
 
 **Amaç:** Zorunlu sütunlara ek olarak modele hangi Kaggle sütunlarının verileceğine karar vermek ve gerekçelendirmek. Bu görevin kararı A1'indir; öneri bağlayıcı değildir ama gerekçe yazılı olmalıdır.
 **Uyarı:** Bu görev en uzun sürebilecek görevdir ve herkes A1-5'i bekler. Burada takılırsanız önerilen listeyle devam edin; iyileştirme erken teslimden sonra yapılabilir (bkz. Bölüm 1 → Öncelik).
@@ -222,6 +234,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 ---
 
 ### Görev A1-5 — Parquet, `sema.json`, `sutun_sozlugu.md`
+
+**Kısaca:** Hazırladığınız veriyi kalıcı dosyalara yazıyor ve iki belge üretiyorsunuz: sütunların listesi ve türleri (`sema.json`) ile her sütunun ne anlama geldiğini anlatan sözlük (`sutun_sozlugu.md`). Diğer roller bu dosyalara göre çalışır. Görev biter bitmez defterinizi ve bu iki dosyayı teslim edin: ekibin geri kalanı bunu bekliyor.
 
 **Amaç:** Teslim dosyalarını yazmak. Bu dosyalar diğer üç rolün girdisidir.
 **İlgili:** Anlaşma 1.1 (dosyalar, `overwrite`, TIMESTAMP_MICROS), 1.2, 1.6 (`sema.json` biçimi) — **aynen uygulanır**.
@@ -264,6 +278,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ### Görev A1-6 — Veri tanıtım grafikleri
 
+**Kısaca:** Raporda ve sunumda veriyi tanıtmak için en az 4 grafik çiziyorsunuz: örneğin dolandırıcılık işlemlerinin ne kadar az olduğu, tutarların dağılımı, günlere göre işlem sayısı. Bu grafikler "elimizdeki veri nasıl bir veri?" sorusunun cevabıdır.
+
 **Amaç:** Raporda ve sunumda veriyi tanıtacak en az 4 grafik.
 **İlgili:** `ANLASMALAR.md` Bölüm 6 (teslim: `veri_hazirlama/grafikler/*.png`).
 
@@ -283,6 +299,8 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 ---
 
 ### Görev A1-7 — Baştan çalıştırma ve teslim
+
+**Kısaca:** Defterinizi en baştan, hiç müdahale etmeden çalıştırıp hatasız bittiğini gösteriyor ve işinizi teslim ediyorsunuz. Diğer roller defterinizi kendi bilgisayarlarında aynen çalıştıracağı için defterin baştan sona kendi kendine çalışması şart.
 
 **Amaç:** Defterin baştan sona hatasız çalıştığını göstermek ve teslim etmek.
 **İlgili:** `ANLASMALAR.md` → "Defterler", Bölüm 6 (Teslim), Bölüm 7 (Değişiklik kuralı).
