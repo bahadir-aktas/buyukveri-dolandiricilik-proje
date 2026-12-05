@@ -7,8 +7,9 @@ Ders projesi (Bilgi Mühendisliği ve Büyük Veriye Giriş). Veri: IEEE-CIS Fra
 ## Nereden başlanır
 
 1. **`ANLASMALAR.md`** — parçalar arasındaki bütün adlar ve biçimler (tek doğru kaynak). Önce bunu okuyun.
-2. **`paketler/`** — her rolün ayrıntılı iş paketi.
+2. **`paketler/`** — her rolün ayrıntılı iş paketi; önce `paketler/00-CALISMA-KURALLARI.md`.
 3. **`altyapi/KURULUM.md`** — Docker kurulumu ve servislerin başlatılması.
+4. **`rapor_notlari/`** — final rapor için teknik notlar (her rol kendi dosyasına; biçim `rapor_notlari/README.md`).
 
 ## Klasörler
 
@@ -21,6 +22,7 @@ Ders projesi (Bilgi Mühendisliği ve Büyük Veriye Giriş). Veri: IEEE-CIS Fra
 | `altyapi/` | B1 | Docker compose, Spark imajı, kurulum/sıfırlama betikleri, Elasticsearch şablonu |
 | `gonderici/` | B1 | İşlemleri Kafka'ya gönderen program |
 | `akis/` | B2 | Canlı puanlama programı |
+| `rapor_notlari/` | Herkes | Teknik rapor notları (iş, karar, ölçüm) |
 | `veri/` | — | Veri dosyaları depoya konmaz (ekip Drive'ı); yalnızca `veri/temiz/sema.json` ve `veri/temiz/sutun_sozlugu.md` |
 
 ## Çalışma kuralları
