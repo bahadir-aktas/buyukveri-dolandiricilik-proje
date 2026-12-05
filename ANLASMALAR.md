@@ -1,4 +1,4 @@
-# ANLAŞMALAR — Taslak 5.2
+# ANLAŞMALAR — Taslak 5.3
 
 Proje: Bankacılık işlemlerinde gerçek zamanlı dolandırıcılık tespiti.
 Bu dosya parçalar arasındaki **dikiş yerlerini** tanımlar: bir rolün çıktısının adı, yeri ve biçimi, onu kullanan rolün girdisiyle birebir aynı olsun diye.
@@ -13,7 +13,7 @@ Bu dosya parçalar arasındaki **dikiş yerlerini** tanımlar: bir rolün çıkt
 
 | # | Anlaşma | Üreten → Kullanan |
 |---|---|---|
-| 1 | Temiz veri | A1 → A2, B1 |
+| 1 | Temiz veri | A1 → A2, B1, B2 |
 | 2 | Kafka mesajı | B1 → B2 |
 | 3 | Davranış özellikleri (`ozellikler.py`) | A2 → A2 (eğitim), B2 (canlı) |
 | 4 | Model teslimi | A2 → B2 |
@@ -161,6 +161,8 @@ Kısaltılmış örnek (gerçek dosyada Parquet'teki bütün sütunlar bulunur):
 - `sinir` alanındaki sıfırlar örnektir; gerçek değerler yazılır.
 
 ### 1.7 Ek sütunlar (ÖNERİMİZ — A1 doğrular)
+
+Aşağıdaki boşluk oranları **bütün veriden** (590.540 satır, keşif aşaması) yaklaşık değerlerdir. A1'in karşılaştıracağı kesin kontrol değerleri eğitim verisinden hesaplanmıştır (A1 paketi, Görev A1-4); ikisinin farklı olması normaldir.
 
 Zorunlu sütunlara ek olarak modelin kullanabileceği sütunlar. Kural: ek sütunun türü `double` (sayısal) ya da `string` (metin) olur; adı Kaggle'daki gibi kalır.
 
@@ -443,7 +445,7 @@ Tarih alanları ISO-8601 UTC olarak yazılır. Kibana'daki zaman alanı: `islenm
 
 ### 5.3 Cassandra
 
-Kalıcı kayıt için Cassandra kullanımı henüz kararlaştırılmadı. Karar verilirse bu bölüme ayrı bir alt bölüm eklenir (Bölüm 7).
+Cassandra projede **kullanılacak** (ön fikir: puanlanmış işlemlerin kalıcı kaydı). Ayrıntılar (tablo yapısı, kim kurar, kim yazar, ne zaman) henüz belirlenmedi; belirlenince bu bölüme yazılır ve ekibe duyurulur (Bölüm 7). O zamana kadar hiçbir rol Cassandra için iş yapmaz.
 
 ---
 
@@ -456,7 +458,7 @@ Her rol işini aşağıdaki dosyalarla, ekip deposuna (GitHub, "Ortak sabitler" 
 | A1 | `veri_hazirlama/a1_veri_hazirlama.ipynb` (baştan sona çalışan defter; ham zip'ten `veri/temiz/` çıktılarını üretir) · `veri/temiz/sema.json` · `veri/temiz/sutun_sozlugu.md` · veri tanıtım grafikleri (`veri_hazirlama/grafikler/*.png`) · `veri/temiz/*.parquet` Git'e konmaz; diğerleri defteri çalıştırıp üretir |
 | A2 | `ortak/ozellikler.py` · `model_egitimi/a2_model.ipynb` · `modeller/vN/` (model, `model_bilgisi.json`, `kontrol_ornekleri.csv`) · sonuç grafikleri (`model_egitimi/grafikler/*.png`) |
 | B1 | `altyapi/` (docker-compose dosyası, imaj dosyası, kurulum/sıfırlama betikleri, ES şablonu, Kibana dışa aktarma dosyası) · `gonderici/` (işlem gönderen program) |
-| B2 | `akis/` (canlı puanlama programı) · `akis/sonuclar/tutarlilik.csv` (4.4 karşılaştırması: TransactionID, sütun, toplu değer, canlı değer, fark) · `akis/sonuclar/gecikme.csv` (ölçüm başına: hiz_carpani, islem_sayisi, gecikme_ms medyan, p95, en büyük) |
+| B2 | `akis/` (canlı puanlama programı) · `akis/sonuclar/tutarlilik.csv` (4.4 karşılaştırması: `TransactionID`, `sutun`, `toplu_deger`, `canli_deger`, `fark`) · `akis/sonuclar/gecikme.csv` (ölçüm başına: `hiz_carpani`, `islem_sayisi`, `gecikme_ms_medyan`, `gecikme_ms_p95`, `gecikme_ms_en_buyuk`) |
 
 Not: `model_egitimi/` (A2'nin kodu) ile `modeller/` (kaydedilen modeller) ayrı klasörlerdir; karıştırılmaz.
 
@@ -478,5 +480,6 @@ Her teslimle birlikte kısa bir teslim notu: ne yapıldı, ÖNERİMİZ maddeleri
 | 2026-12-04 | Ortak, 1, 2, 3, 4, 5, 6 | Taslak 4 (bağımsız inceleme + son tarama): mutlak `/proje` yolları ve içe aktarma, JAR ve shuffle ayarı, bellek bütçesi/.wslconfig, kart_id Spark tuzakları, gerçek örnek mesaj, gönderici kütüphane/ayarlar/yeniden başlatma kuralı, tür dönüşümü, bozuk mesaj tanımı, akış ayarları, sürüm uyum kontrolü, eşik–son model kuralı, tolerans, ilk 7 gün ve görülmemiş kartlar önerisi, ES güvenlik/hata/şablon adı, B2 sonuç dosyaları, bölüm numaraları | Hepsi |
 | 2026-12-04 | Ortak, 4 | Taslak 4 son okuma: "Dosya yolları" satırı mutlak yol kuralıyla uyumlu hale getirildi; sema.json ve sutun_sozlugu.md Git istisnası; 4.1 kaydetme örneği mutlak yol; v0 için boş sütun notu | Hepsi |
 | 2026-12-05 | Ortak, 2, 5 | Taslak 5 (altyapı kurulumu ve ölçümler): Spark 3.5.10/Python 3.10 ve paket sürümleri, ES/Kibana 8.19.26 (istemci 8.19.3), Kafka 3.9.2, proje klasörü normal diskte (WSL gerekmez), ara kayıt `/proje/ara_kayit/` Docker biriminde, bellek (Spark konteyneri 6 GB; A tarafı Docker ≥ 8 GB, bilgisayar ≥ 12 GB; servisler açıkken eğitim yok; tek Spark oturumu), servisler/profiller, gönderici ve sıfırlama betiği adları | Hepsi |
-| 2026-12-05 | 1, 3, 6 | Taslak 5.1 (açıklama; anlam değişmedi): `sema.json` tür adı eşlemesi ve `zorunlu` değeri (1.6); "önceki işlem yoksa" = son 7 gün içinde (3.2); göndericiye `--bekle` seçeneği (2.3); ham veri elden, temiz veri A1'in defteri çalıştırılarak (Drive yok; Ortak sabitler, 6); teslim GitHub deposuna, veri Drive'a (6); "Kod deposu" satırı | A1, A2, B1, B2 |
+| 2026-12-05 | 1, 3, 6 | Taslak 5.1 (açıklama; anlam değişmedi): `sema.json` tür adı eşlemesi ve `zorunlu` değeri (1.6); "önceki işlem yoksa" = son 7 gün içinde (3.2); göndericiye `--bekle` seçeneği (2.3); ham veri elden, temiz veri A1'in defteri çalıştırılarak (Drive yok; Ortak sabitler, 6); teslim GitHub deposuna, veri elden (6); "Kod deposu" satırı | A1, A2, B1, B2 |
 | 2026-12-05 | Ortak, 6 | Taslak 5.2: A1 temiz veriyi isterse elden de paylaşabilir (zorunlu değil; varsayılan yine defteri çalıştırmak). | Hepsi |
+| 2026-12-05 | 1, 5, 6 | Taslak 5.3: temiz veri tüketicilerine B2 eklendi; 1.7 boşluk oranlarının bütün veriden olduğu yazıldı; Bölüm 6 sonuç sütun adları tam yazıldı; 5.3 Cassandra kullanılacak, ayrıntı sonra. | Hepsi |

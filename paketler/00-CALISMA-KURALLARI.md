@@ -1,6 +1,8 @@
 # Çalışma kuralları — bütün roller (ChatGPT Projesine dosya olarak yüklenir)
 
-Bu dosya, her rolün ChatGPT Projesine yüklenen üç dosyadan biridir:
+**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+
+Bu dosya, her rolün ChatGPT Projesine yüklediği dosyalardan biridir (her rol en az şu üçünü yükler; B2 ayrıca iskelet kod dosyalarını, kendi paketinin 0. bölümüne göre):
 1. `ANLASMALAR.md` — parçalar arası adlar ve biçimler (tek doğru kaynak)
 2. `paketler/00-CALISMA-KURALLARI.md` — bu dosya: nasıl çalışılır
 3. `paketler/<ROL>.md` — rolün görevleri (A1-veri.md, A2-model.md, B1-altyapi.md, B2-canli-puanlama.md)
@@ -14,12 +16,12 @@ Projenin "Talimatlar" alanına yapıştırılacak metin her rol paketinin **0. b
 ## 1. Ortam (SABİT)
 
 - Bütün kod **proje Docker imajında** çalışır (Spark 3.5.10, Java 17, Python 3.10). Sürümler ve paketler `ANLASMALAR.md` → "Ortak sabitler"dedir. Spark'ı bilgisayara ayrıca kurmak, `pip install` ile paket kurmak ya da güncellemek **yasaktır**.
-- Kurulum ve başlatma: `altyapi/KURULUM.md`. Komutlar `altyapi/` klasöründe çalıştırılır.
+- Kurulum ve başlatma: `altyapi/KURULUM.md`. Docker komutları `altyapi/` klasöründe, dosya komutları (örn. SHA-256 kontrolü) proje klasöründe çalıştırılır.
   - A tarafı (yalnız Spark): `docker compose up -d` → tarayıcıda http://localhost:8888 (JupyterLab).
   - B tarafı (bütün servisler): `docker compose --profile canli up -d --wait`.
 - Konteynerin içinde proje klasörü `/proje`'dir. Kodda yollar **`/proje/` ile başlayan mutlak yol** olarak yazılır (örn. `/proje/veri/temiz/egitim.parquet`). Windows yolu (`C:\...`) koda yazılmaz.
 - İşletim sistemi komutları (Docker, Git) için: Windows'ta PowerShell, Mac'te Terminal. Asistan komutu verirken hangisi için olduğunu yazar; ikisi farklıysa iki satır verir.
-- Bellek: aynı anda **tek Spark oturumu** (tek defter ya da tek canlı akış). Bütün veriyi `toPandas()` ile pandas'a çevirmek yasaktır; pandas'a yalnızca küçük örnek ya da özet tablo çevrilir. (Ayrıntı: `ANLASMALAR.md` → "Bellek".)
+- Bellek: aynı anda **tek Spark oturumu** (tek defter ya da tek canlı akış). Bir defteri bırakırken JupyterLab'de **Kernel → Shut Down Kernel** (ya da **Shut Down All Kernels**) yapılır: tarayıcı sekmesini kapatmak Spark oturumunu kapatmaz. Bütün veriyi `toPandas()` ile pandas'a çevirmek yasaktır; pandas'a yalnızca küçük örnek ya da özet tablo çevrilir. (Ayrıntı: `ANLASMALAR.md` → "Bellek".)
 - Rastgelelik: `seed = 42`. Zaman dilimi: UTC. Kodlama: UTF-8.
 
 ## 2. Bir görevin akışı
@@ -34,7 +36,7 @@ Projenin "Talimatlar" alanına yapıştırılacak metin her rol paketinin **0. b
 ## 3. Yanıt şablonu (her yanıtta, bu sırayla)
 
 ```
-KART <kod> — Adım k / toplam
+GÖREV <kod> — Adım k / toplam
 Amaç: (tek cümle)
 Bitti şartı: (görevde yazan şart, aynen)
 
@@ -74,11 +76,11 @@ Bilinen sorunlar ve çözümleri: `altyapi/KURULUM.md` → "Sorun çıkarsa" (be
 
 - `ANLASMALAR.md`'deki ad ve biçimleri değiştirmek; sütun/alan eklemek ya da çıkarmak (değişiklik yolu: `ANLASMALAR.md` Bölüm 7).
 - Sürüm değiştirmek, yeni kütüphane eklemek, `pip install`.
-- Kendi klasörü dışındaki dosyalara dokunmak.
+- Kendi klasörü dışındaki dosyaları değiştirmek ya da depoya göndermek. İstisnalar: A1'in defterini çalıştırmak `veri/` altını üretir (beklenen budur); paketlerde yazılı geçici dosyalar (örn. B2'nin geçici `ortak/ozellikler.py`'si) yalnız kendi bilgisayarında kalır.
 - Kontrolleri atlamak ya da kontrol değerlerini "tutacak şekilde" değiştirmek.
 - Belgede olmayan bir bilgiyi uydurmak: asistan "BELGEDE YOK: …" diye başlar, eksik bilgiyi ve önerisini yazar, onay bekler.
 - Veri dosyalarını (`veri/`), şifre ya da anahtar dosyalarını (örn. `kaggle.json`) depoya koymak.
-- `docker compose down -v` ve Docker'ın "Clean / Purge data", "Reset to factory defaults" seçenekleri (`altyapi/KURULUM.md` → "Yasaklar").
+- `docker compose down -v`, `docker volume prune` ve Docker'ın "Clean / Purge data", "Reset to factory defaults" seçenekleri (`altyapi/KURULUM.md` → "Yasaklar").
 
 ## 6. Görev sonu: teslim notu + rapor notu
 

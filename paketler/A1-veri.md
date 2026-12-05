@@ -1,5 +1,7 @@
 # A1 — Veri hazırlama: rol paketi
 
+**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+
 Bu paket A1 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A1-N" yazılarak açılır.
 
 - Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Anlaşma 1**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
@@ -37,11 +39,14 @@ DEĞİŞMEZ KURALLAR:
 - Kapsam: yalnızca açık olan görev. Boş değer doldurma, ölçekleme, kodlama, davranış
   özelliği hesaplama A1'in işi DEĞİLDİR (Anlaşma 1.5).
 - Belgede olmayan bilgi gerekirse "BELGEDE YOK: ..." de, uydurma, onay bekle.
-- Bir adım ancak kullanıcının yapıştırdığı gerçek çıktı görevin kontrol değerlerini
-  tutturunca biter. Değerleri tutturmak için kuralı değiştirme.
+- Bir adım, kullanıcının yapıştırdığı gerçek çıktı beklenenle aynı olunca biter;
+  görev ancak görevin kontrol değerleri gerçek çıktıyla tutunca biter.
+  Değerleri tutturmak için kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; kodu tam ver.
-- "Görev A1-N" yazılınca: görevi ve ilgili Anlaşma bölümünü 5 satırda
-  özetle, sonra Adım 1'e geç. Görev bitince teslim notu + rapor notu üret.
+- "Görev A1-N" yazılınca: paket dosyasında "### Görev A1-N" başlığını bul
+  ve oradaki metne dayan. Önce görevin "Kısaca" bölümünü sade dille aktar, sonra
+  görevi ve ilgili Anlaşma bölümünü 5 satırda özetle, Adım 1'e geç. Görev
+  bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 - "DURUM ÖZETİ" istenince 00-CALISMA-KURALLARI.md Bölüm 7 şablonunu kullan.
 
@@ -73,7 +78,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ## 2. Görevler
 
-Kontrol değerleri ekipte ham veriden ayrıca hesaplanıp doğrulanmıştır. Sizin çıktınız bunlarla **birebir** aynı olmalıdır (yüzdeler virgülden sonra 2 hane). Görev A1-4'teki boşluk oranlarında yalnızca yuvarlama farkı (± 0,1) kabul edilir.
+Kontrol değerleri ekipte ham veriden ayrıca hesaplanıp doğrulanmıştır. Sizin çıktınız bunlarla **birebir** aynı olmalıdır (yüzdeler virgülden sonra 2 hane; Görev A1-4'teki boşluk oranları 1 hane). Görev A1-4'teki boşluk oranlarında yalnızca yuvarlama farkı (± 0,1) kabul edilir.
 
 Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar (= %24,42); `show()` zamanı `2017-12-01 00:00:00` diye gösterir (= `2017-12-01T00:00:00Z`, oturum UTC olduğu için). Zaman kontrollerinde istenirse `date_format(sütun, "yyyy-MM-dd'T'HH:mm:ss'Z'")` ile tam bu biçim yazdırılır.
 
@@ -90,7 +95,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 2. Docker Desktop'ı kurun, belleği ≥ 8 GB yapın (`KURULUM.md` Adım 2).
 3. Ekipte elden paylaşılan iki zip'i proje klasöründe `veri/ham/` içine koyun (zip'ler açılmaz, adları değişmez).
 4. SHA-256 kontrolü (proje klasöründe):
-   - Windows PowerShell: `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256` (ve `train_identity.csv.zip`)
+   - Windows PowerShell: `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256 | Format-List` (ve `train_identity.csv.zip`)
    - Mac Terminal: `shasum -a 256 veri/ham/*.zip`
    - Windows büyük harfle yazar; büyük/küçük harf farkı önemli değildir.
 5. İmajı derleyin ve test edin (`altyapi/` klasöründe): `docker compose build`, sonra `docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py`
@@ -106,7 +111,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 | İmaj testi son satırı | `SONUÇ: BAŞARILI` |
 | JupyterLab | http://localhost:8888 açılıyor; defter `veri_hazirlama/` altında |
 
-**Tuzaklar:** SHA farklıysa dosya eksik/bozuk inmiştir, yeniden indirin; Kaggle'dan ayrıca indirmeyin (ekip aynı dosyayı kullanır). Docker hataları için `KURULUM.md` → "Sorun çıkarsa".
+**Tuzaklar:** SHA farklıysa dosya eksik/bozuk ya da yanlıştır, ekip grubuna yazıp dosyayı yeniden isteyin; Kaggle'dan ayrıca indirmeyin (ekip aynı dosyayı kullanır). Docker hataları için `KURULUM.md` → "Sorun çıkarsa".
 
 ---
 
@@ -176,7 +181,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 
 ### Görev A1-3 — Zamana göre bölme
 
-**Kısaca:** Veriyi zamana göre ikiye ayırıyorsunuz: ilk %80'lik dönem modeli eğitmek, son %20'lik dönem sınamak için. Rastgele ayırmıyoruz, çünkü gerçekte model geleceği göremez; geçmişle öğrenip gelecekte sınanmalı. Canlı akış gösteriminde gönderilen işlemler de bu son %20'lik dönemdir.
+**Kısaca:** Veriyi zamana göre ikiye ayırıyorsunuz: zaman sırasıyla işlemlerin ilk %80'i modeli eğitmek, son %20'si sınamak için. Rastgele ayırmıyoruz, çünkü gerçekte model geleceği göremez; geçmişle öğrenip gelecekte sınanmalı. Canlı akış gösteriminde gönderilen işlemler de bu son %20'dir.
 
 **Amaç:** Veriyi rastgele değil, zamana göre eğitim (%80) ve test (%20) diye ayırmak.
 **İlgili:** Anlaşma 1.4 — **aynen uygulanır**.
@@ -311,7 +316,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 2. Defterdeki bütün kontrol hücrelerinin çıktısı beklenen değerlerle aynı olmalı.
 3. Teslim (depoya):
    - Git kullanan: `a1-veri` adlı bir dal açın, aşağıdaki dosyaları ekleyin, pull request açın; açıklamaya teslim notunu yapıştırın.
-   - Git kullanmayan: GitHub sayfasında ilgili klasöre "Add file → Upload files" ile yükleyin (dosya başına 25 MB sınırı); açıklamaya teslim notunu yazın.
+   - Git kullanmayan: `BASLARKEN.md` adım 11'deki web yolu (yeni dal + pull request; GitHub'da henüz olmayan klasör için oradaki not); açıklamaya teslim notunu yazın.
 4. Parquet klasörleri depoya **konmaz**: diğer roller defteri çalıştırıp aynı dosyaları üretir (isterseniz zip'leyip elden de paylaşabilirsiniz). Teslim notuna kendi çıktınızın satır sayılarını ve sınır satırını yazın (başkaları kendi çalıştırmalarını bununla karşılaştırır).
 5. `rapor_notlari/A1.md` dosyasına görev notlarınızı ekleyin (her görev sonunda ChatGPT'nin ürettiği RAPOR NOTU).
 
@@ -340,6 +345,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 | Belirti | Ne yapılır |
 |---|---|
 | "Java heap space" / konteyner kapandı | Açık başka defter varsa kapatın (tek Spark oturumu kuralı); bütün veriyi `toPandas()` yapan hücre varsa kaldırın; `KURULUM.md` → "Sorun çıkarsa". |
+| Defteri bıraktım ama bellek dolu / Spark yavaş | Tarayıcı sekmesini kapatmak Spark oturumunu kapatmaz: JupyterLab'de **Kernel → Shut Down All Kernels**. |
 | Spark yazarken "Permission denied" / "Mkdirs failed" | `KURULUM.md` sorun tablosundaki `chmod` komutu. |
 | http://localhost:8888 açılmıyor | 10–20 sn bekleyin; `docker compose ps`; `KURULUM.md`. |
 | `kart_id` sayısı 43.018 değil | Görev A1-2 "Tuzaklar". |

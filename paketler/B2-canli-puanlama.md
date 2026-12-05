@@ -1,10 +1,12 @@
 # B2 — Canlı puanlama: rol paketi
 
+**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+
 Bu paket B2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev B2-N" yazılarak açılır. **İstisna:** Görev B2-6, A1'in gerçek verisini ve A2'nin `ozellikler.py`'si ile modelini bekler; bunlar gelmediyse B2-5'ten sonra B2-7'ye geçin, B2-6'yı gelince yapın.
 
 - Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Anlaşma 2, 3.4, 4, 5**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
 - Nasıl çalışılır: `paketler/00-CALISMA-KURALLARI.md`.
-- Kurulum: `altyapi/KURULUM.md` (Bölüm 6: B tarafı).
+- Kurulum: `altyapi/KURULUM.md` (Adım 6: B tarafı).
 
 **A tarafından farkı:** B2'ye **iskelet kod ve testler** verilir. `akis/puanlama.py` ve `akis/olcumler.py` içinde fonksiyon adları, imzaları ve ne yapacakları yazılıdır; gövdeleri `NotImplementedError` verir. B2 gövdeleri doldurur. Her görevin bir test dosyası vardır (`akis/test_b2_*.py`); görev, testi `SONUÇ: BAŞARILI` verince biter. **Testler ve imzalar değiştirilmez** (yanlış olduğunu düşünürseniz B1'e yazın; test hatası olabilir, birlikte düzeltilir).
 
@@ -47,11 +49,15 @@ DEĞİŞMEZ KURALLAR:
 - Bellek: aynı anda tek Spark oturumu; akış çalışırken defter açık olmaz;
   docker compose down -v ve docker volume prune yasak.
 - Belgede olmayan bilgi gerekirse "BELGEDE YOK: ..." de, uydurma, onay bekle.
-- Bir adım ancak kullanıcının yapıştırdığı gerçek test çıktısı "SONUÇ: BAŞARILI"
-  verince biter. Testi geçmek için testi ya da kuralı değiştirme.
+- Bir görev ancak bitti şartı (çoğunlukla testin "SONUÇ: BAŞARILI" çıktısı)
+  kullanıcının yapıştırdığı gerçek çıktıyla karşılanınca biter (Görev B2-0'da
+  B2 testlerinin başarısız olması beklenir). Testi geçmek için testi ya da
+  kuralı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; fonksiyonu tam ver.
-- "Görev B2-N" yazılınca: görevi ve ilgili Anlaşma bölümünü 5 satırda
-  özetle, sonra Adım 1'e geç. Görev bitince teslim notu + rapor notu üret.
+- "Görev B2-N" yazılınca: paket dosyasında "### Görev B2-N" başlığını bul
+  ve oradaki metne dayan. Önce görevin "Kısaca" bölümünü sade dille aktar, sonra
+  görevi ve ilgili Anlaşma bölümünü 5 satırda özetle, Adım 1'e geç. Görev
+  bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 - "DURUM ÖZETİ" istenince 00-CALISMA-KURALLARI.md Bölüm 7 şablonunu kullan.
 
@@ -100,15 +106,15 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-0 — Kurulum
 
-**Kısaca:** Bütün servisleri (Kafka, Elasticsearch, Kibana) kendi bilgisayarınızda çalıştırıyor ve hazır testleri bir kez çalıştırıyorsunuz. Testlerin şimdilik başarısız olması normal: içlerini siz dolduracaksınız. Her görev, o görevin testi başarılı olunca biter.
+**Kısaca:** Bütün servisleri (Kafka, Elasticsearch, Kibana) kendi bilgisayarınızda çalıştırıyor ve hazır testleri bir kez çalıştırıyorsunuz. Altyapı testleri başarılı olmalı; B2 testlerinin (`test_b2_*`) ise şimdilik başarısız olması normal: içlerini siz dolduracaksınız. Her görev, o görevin testi başarılı olunca biter.
 
 **Amaç:** Bütün servisleri kendi bilgisayarınızda çalıştırmak ve testlerin (henüz) başarısız olduğunu görmek.
-**İlgili:** `altyapi/KURULUM.md` (Bölüm 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
+**İlgili:** `altyapi/KURULUM.md` (Adım 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
 
 **Yapılacaklar:**
 1. Depoyu bilgisayara alın: `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git` (önerilir) ya da GitHub sayfasında "Code → Download ZIP". Yol kuralı: Türkçe karakter, boşluk, OneDrive yok (örn. `C:\proje\dolandiricilik`, Mac'te `~/proje/dolandiricilik`).
-2. `altyapi/KURULUM.md`'yi Bölüm 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
-3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Görev B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Bölüm 3); A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra JupyterLab'i kapatın (akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
+2. `altyapi/KURULUM.md`'yi Adım 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
+3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Görev B2-1'e geçin):** ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (SHA-256 kontrolü: KURULUM Adım 3); A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra defterin Spark oturumunu kapatın: JupyterLab'de **Kernel → Shut Down All Kernels** (sekmeyi kapatmak yetmez; akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
 4. `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir): siz değiştirmeyin, commit'lemeyin.
 5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Görev B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Görev B2-3'te).
 
@@ -200,8 +206,8 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 3. `puanla`: yalnız `isinma = false` ve `bozuk = false`; `isFraud` → `gercek_etiket` (int) olarak ayrılır, modele verilmez; `skor = vector_to_array("olasilik")[1]`; `esik`, `alarm = skor >= esik`, `model_surumu` `model_bilgisi`'nden.
 4. **Uçtan uca test için deneme modeli** (A2'nin v0'ı gelene kadar; başarısı önemsiz, yalnız akış için):
    - Betik: `akis/deneme_modeli/egit.py`; çıktı `akis/deneme_modeli/model/` ve `akis/deneme_modeli/model_bilgisi.json`. Bu klasör `.gitignore`'da (depoya gitmez).
-   - Veri (A1'in verisi gerekir, adım B2-0/3): eğitim döneminin **son ~50 bin satırı** (Anlaşma 4.1'deki v0 önerisi); geçici `ozellik_hesapla` ile `groupBy("kart_id").applyInPandas(...)`.
-   - Girdi sütunları (öneri): `ProductCD`, `card4`, `card6` (kategorik) ve `TransactionAmt`, `C1`, `C13`, `D1` + 5 özellik (sayısal). Yasak girdiler Anlaşma 4.2.
+   - Veri (A1'in verisi gerekir, Görev B2-0 adım 3): eğitim döneminin **son ~50 bin satırı** (Anlaşma 4.1'deki v0 önerisi); geçici `ozellik_hesapla` ile `groupBy("kart_id").applyInPandas(...)`.
+   - Girdi sütunları (öneri): `ProductCD`, `card4`, `card6` (kategorik) ve `TransactionAmt`, `C1`, `C13`, `D1` + 5 özellik (sayısal). Bunlardan biri `sema.json`'da yoksa (A1 seçmediyse) atlayın. Yasak girdiler Anlaşma 4.2.
    - Pipeline: `StringIndexer(handleInvalid="keep")` → `OneHotEncoder(handleInvalid="keep")` → `Imputer` → `VectorAssembler` → `LogisticRegression(labelCol=..., probabilityCol="olasilik", predictionCol="tahmin")`; etiket `isFraud`'un double hali.
    - `model_bilgisi.json`: `surum: "v0-deneme"`, `sema_surumu` = `sema.json` → `surum`, `ozellik_surumu: "1"`, `esik: 0.1` ve Anlaşma 4.3'teki diğer alanlar (değerler önemsiz).
    - Eğitmeden önce özellikli tabloyu `persist()` edin ya da Parquet'e yazıp okuyun: yoksa eğitim her turda özellikleri baştan hesaplar ve dakikalarca sürer (denendi).
@@ -235,7 +241,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-5 — Akış: uçtan uca
 
-**Kısaca:** Önceki görevlerdeki parçaları birleştirip çalışan canlı akışı kuruyorsunuz: işlem gelir → çözülür → davranış bilgileri hesaplanır → puanlanır → panoya yazılır. Program durdurulup yeniden başlatılınca kaldığı yerden, hiçbir işlemi tekrarlamadan devam etmeli. Bu görev bitince sistem uçtan uca çalışır.
+**Kısaca:** Önceki görevlerdeki parçaları birleştirip çalışan canlı akışı kuruyorsunuz: işlem gelir → çözülür → davranış bilgileri hesaplanır → puanlanır → panoya yazılır. Program durdurulup yeniden başlatılınca kaldığı yerden devam etmeli ve hiçbir işlemi ikinci kez kaydetmemeli (kopya olmamalı). Bu görev bitince sistem uçtan uca çalışır.
 
 **Amaç:** Kafka → çözme → durumlu özellikler → (her mikro-partide) puan → Elasticsearch akışını kurup çalıştırmak; durdurup yeniden başlatınca kaldığı yerden kopyasız devam etmesini göstermek.
 **İlgili:** Anlaşma 2.3.1 (sıfırlama sırası), 2.4 (ısınma), 2.5, 3.4, 5.1.
@@ -271,7 +277,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 **Yapılacaklar:**
 1. `karsilastir`: docstring'deki kurallar (sayımlar birebir; ondalıklar ve skor `TOLERANS`; iki taraf boşsa uyuşur).
 2. `main` (`tutarlilik`): `MODEL_KLASORU/kontrol_ornekleri.csv` ile ES'deki aynı `TransactionID`'li kayıtları karşılaştırıp `akis/sonuclar/tutarlilik.csv`'ye yazar; uyuşmayan satır sayısını basar.
-3. Ölçüm: geçici `ozellikler.py`'yi silin, A2'ninkini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12); `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın; A1'in defterinin son halini çalıştırıp `veri/temiz/`'i yeniden üretin; `sifirla.py --evet` → akış (A2'nin modeliyle) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince `olcumler.py tutarlilik`.
+3. Ölçüm: geçici `ozellikler.py`'yi silin, A2'ninkini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12); `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın; A1'in defterinin son halini çalıştırıp `veri/temiz/`'i yeniden üretin; `sifirla.py --evet` → akış (A2'nin modeliyle: `-e MODEL_KLASORU=/proje/modeller/v1`, v1 yoksa `v0`) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince `olcumler.py tutarlilik` (aynı `-e MODEL_KLASORU=...` ile; verilmezse `v0`'ın kontrol dosyası kullanılır).
 
 **Kontrol / bitti şartı:** `test_b2_6_7_olcumler.py` (karşılaştırma kısmı) başarılı; `tutarlilik.csv`'de **0 uyuşmayan satır** (1.000 işlem × 6 sütun karşılaştırıldı). Uyuşmazlık varsa: hangi sütun, hangi işlem → A2 ile birlikte kök neden (çoğunlukla sıralama, 7 gün sınırı ya da tür).
 
@@ -330,4 +336,5 @@ Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`
 | Gönderici "konu boş değil" | Yarım gönderim devam ettirilmez: akışı durdur → `sifirla.py --evet` → akış → gönderici |
 | `gecikme_ms` çok büyük (on saniyeler) | İlk parti ısınmayı işliyor; ölçümde `--bekle 60` |
 | "Java heap space" / konteyner kapandı | Başka defter ya da Spark oturumu açık mı; Docker'a 10 GB verildi mi |
+| Defteri bıraktım ama bellek dolu / Spark yavaş | Tarayıcı sekmesini kapatmak Spark oturumunu kapatmaz: JupyterLab'de **Kernel → Shut Down All Kernels**. |
 | Kibana'da kayıt görünmüyor | Zaman aralığı (`islenme_zamani`, "Last 15 minutes"); dizin deseni `islem-skorlari` |

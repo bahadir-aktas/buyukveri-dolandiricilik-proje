@@ -80,7 +80,7 @@ Sonunda `altyapi/` klasöründe A tarafı `docker compose up -d` (KURULUM Adım 
 
 ## 8. Görevleri sırayla yapın
 
-**Görev nedir?** Rolünüzün işi, paketinizde **görev** denen parçalara bölünmüştür (A1-0, A1-1, … gibi). Her görev kendi başına bitirilebilen, genellikle tek oturumluk bir iştir ve hep aynı bölümlerden oluşur:
+**Görev nedir?** Rolünüzün işi, paketinizde **görev** denen parçalara bölünmüştür (A1-0, A1-1, … gibi). Her görev kendi başına bitirilebilen, genellikle tek oturumluk bir iştir ve çoğunlukla şu bölümlerden oluşur:
 
 | Bölüm | İçinde ne var |
 |---|---|
@@ -137,12 +137,12 @@ Herkes ilk gün başlar. Ama bazı görevler başka bir rolün çıktısına iht
 
 **Erken teslim nasıl yapılır (A1):** adım 11'deki yolla. Defter `veri_hazirlama/`, `sema.json` ve `sutun_sozlugu.md` `veri/temiz/` klasörüne yüklenir; sonra ekip grubunda duyurulur.
 
-**A1 dışındakiler temiz veriyi nasıl alır?** Temiz veri dosyaları kimseye gönderilmez; herkes kendisi üretir:
-1. A1 erken teslimi yapınca (ekip grubunda duyurulur) depodan güncel dosyaları alın (adım 12).
+**A1 dışındakiler temiz veriyi nasıl alır?** Temiz veri depoya konmaz; varsayılan olarak herkes kendisi üretir:
+1. A1'in erken teslimi depoda birleştirilip ekip grubunda duyurulunca depodan güncel dosyaları alın (adım 12). Duyurudan önce depoda yoktur.
 2. JupyterLab'de `veri_hazirlama/a1_veri_hazirlama.ipynb` defterini açın → menüden **Run → Run All Cells** (bütün hücreleri sırayla çalıştırır).
 3. Bitince proje klasörünüzde `veri/temiz/` oluşur. Bunun için yalnızca `veri/ham/`'daki iki zip gerekir.
 
-A1 temiz veriyi zip'leyip elden de paylaşabilir (zorunlu değil). Öyle alırsanız zip'i proje klasörünüzde `veri/` içine açın (`veri/temiz/egitim.parquet/` … oluşmalı).
+A1 temiz veriyi zip'leyip elden de paylaşabilir (zorunlu değil). Öyle alırsanız zip'i proje klasörünüzde `veri/` içine açın (`veri/temiz/egitim.parquet/` … oluşmalı). Doğru geldiğini görmek için ChatGPT'ye "temiz veriyi sema.json ile doğrula" deyin.
 
 ## 10. Takılırsanız
 
@@ -161,7 +161,7 @@ Neyi teslim edeceğiniz paketinizin "Teslim listesi" bölümünde yazılıdır.
 1. GitHub'da depo sayfasında dosyanın gideceği klasöre girin (örn. `veri_hazirlama`). Klasör GitHub'da henüz yoksa (örn. `veri/temiz/`): metin dosyaları (`sema.json`, `sutun_sozlugu.md`) için depo ana sayfasında **Add file → Create new file** → ad kutusuna klasör yoluyla birlikte yazın (örn. `veri/temiz/sema.json`; `/` yazınca klasör oluşur) → dosyanın içeriğini yapıştırın → aşağıdaki 3. adımla devam edin.
 2. **Add file → Upload files** → dosyaları sürükleyin (dosya başına en fazla 25 MB).
 3. Altta **"Create a new branch for this commit and start a pull request"** seçeneğini seçin → **Propose changes** → **Create pull request**.
-4. Görevlerin teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Kontrol edilip birleştirilir.
+4. Görevlerin teslim notlarını (`teslim_notlari.txt`) pull request'in açıklama kutusuna yapıştırın; ekip grubuna da haber verin. Depo sorumlusu kontrol edip birleştirir ve ekip grubunda duyurur; diğerleri dosyaları bu duyurudan sonra alır.
 
 **Git kullanıyorsanız:** kendi dalınızda (branch) çalışın, birleştirme isteği (pull request) açın.
 
@@ -175,7 +175,7 @@ Depoda bir dosya değişince (özellikle `ANLASMALAR.md`, paketler) **ekip grubu
 
 - **Git kullanıyorsanız:** proje klasöründe `git pull`.
 - **ZIP ile indirdiyseniz:** yeni ZIP'i **ayrı bir yere** açın ve yalnızca değişen dosyaları (duyuruda yazar) eski proje klasörünüzün üzerine kopyalayın. **Proje klasörünüzü komple değiştirmeyin:** içinde kendi çalışmanız, `veri/` ve notlarınız var; yeni ZIP'te bunlar yok.
-- ChatGPT Projesindeki değişen dosyaları da silip yenilerini yükleyin.
+- ChatGPT Projesindeki değişen dosyaları da silip yenilerini yükleyin. Hangisinin eski olduğunu dosyaların başındaki **Sürüm** satırından görürsünüz.
 
 ---
 

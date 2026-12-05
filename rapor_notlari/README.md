@@ -2,7 +2,7 @@
 
 Final rapor (hocaya teslim edilen teknik belge) bu notlardan yazılır: her rolün teknik bölümü ve "kim ne yaptı" katkı tablosu.
 
-- Her rolün bir dosyası var: `A1.md`, `A2.md`, `B1.md`, `B2.md`. **İsim yazılmaz** (depo herkese açık); isimler yalnızca final belgede yer alır.
+- Her rolün bir dosyası olur: `A1.md`, `A2.md`, `B1.md`, `B2.md` (yoksa ilk notunuzda oluşturun). **İsim yazılmaz** (depo herkese açık); isimler yalnızca final belgede yer alır.
 - Notlar iş yapılırken yazılır, sona bırakılmaz. Her görev bitince ChatGPT "RAPOR NOTU"nu üretir (`paketler/00-CALISMA-KURALLARI.md` Bölüm 6), dosyanın sonuna yapıştırılır.
 - Notlar **teknik** olur: yöntem, parametre, sayı, gerekçe. "Çok uğraştık", "çok şey öğrendik" gibi yansıtma cümleleri yazılmaz.
 - Her not yeniden üretilebilir olur: hangi dosya/defter, hangi komut, hangi veri.

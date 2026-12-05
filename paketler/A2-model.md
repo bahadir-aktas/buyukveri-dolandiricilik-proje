@@ -1,5 +1,7 @@
 # A2 — Model: rol paketi
 
+**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+
 Bu paket A2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A2-N" yazılarak açılır.
 
 - Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Anlaşma 3** ve **Anlaşma 4**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
@@ -42,11 +44,14 @@ DEĞİŞMEZ KURALLAR:
   CrossValidator/TrainValidationSplit kullanılmaz (rastgele böler); seçim zamana
   göre ayrılmış doğrulama diliminde elle yapılır. seed=42.
 - Belgede olmayan bilgi gerekirse "BELGEDE YOK: ..." de, uydurma, onay bekle.
-- Bir adım ancak kullanıcının yapıştırdığı gerçek çıktı görevin kontrol değerlerini
-  tutturunca biter. Değerleri tutturmak için kuralı ya da tanımı değiştirme.
+- Bir adım, kullanıcının yapıştırdığı gerçek çıktı beklenenle aynı olunca biter;
+  görev ancak görevin kontrol değerleri gerçek çıktıyla tutunca biter.
+  Değerleri tutturmak için kuralı ya da tanımı değiştirme.
 - Her yanıtta 00-CALISMA-KURALLARI.md Bölüm 3 şablonunu kullan; kodu tam ver.
-- "Görev A2-N" yazılınca: görevi ve ilgili Anlaşma bölümünü 5 satırda
-  özetle, sonra Adım 1'e geç. Görev bitince teslim notu + rapor notu üret.
+- "Görev A2-N" yazılınca: paket dosyasında "### Görev A2-N" başlığını bul
+  ve oradaki metne dayan. Önce görevin "Kısaca" bölümünü sade dille aktar, sonra
+  görevi ve ilgili Anlaşma bölümünü 5 satırda özetle, Adım 1'e geç. Görev
+  bitince teslim notu + rapor notu üret.
 - Aynı hata 3 denemede çözülmezse TAKILDIM raporu üret.
 - "DURUM ÖZETİ" istenince 00-CALISMA-KURALLARI.md Bölüm 7 şablonunu kullan.
 
@@ -69,7 +74,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | **Çıktı** | `ortak/ozellikler.py`, `model_egitimi/a2_model.ipynb`, `model_egitimi/grafikler/*.png`, `modeller/v0/`, `modeller/v1/` (ve sonraki sürümler) |
 | **Kimi bekler** | A1'in temiz verisini (gerçek eğitim için). Beklerken Görev A2-1 ve A2-2 yapılır; v0 (A2-3) A1'in ilk teslimiyle (Görev A1-5 erken teslim) yapılır. |
 | **Kim onu bekler** | B2: önce `ortak/ozellikler.py` ve `modeller/v0/` (uçtan uca akışı kurmak için), sonra `modeller/v1/`. **Öncelik sırası: `ozellikler.py` → v0 → v1.** |
-| **A2'nin klasörleri** | Yalnız bunlara yazar: `ortak/`, `model_egitimi/`, `modeller/`, `veri/ara/` (yalnız ara dosyalar; Git'e girmez), `rapor_notlari/A2.md`. `veri/ham/` ve `veri/temiz/`'e yazmaz (okur). |
+| **A2'nin klasörleri** | Yalnız bunlara yazar: `ortak/`, `model_egitimi/`, `modeller/`, `veri/ara/` (yalnız ara dosyalar; Git'e girmez), `rapor_notlari/A2.md`. `veri/ham/`'a yalnız zip açarken, `veri/temiz/`'e yalnız A1'in defterini çalıştırırken yazılır; bu klasörlerdeki dosyalar elle değiştirilmez. |
 
 **Bilgisayar şartı:** ≥ 12 GB RAM, Docker Desktop'a ≥ 8 GB bellek. Bütün veriyle eğitimde Spark konteyneri 6 GB'ın ~5,3 GB'ını kullanır (ekipte ölçüldü); bu yüzden eğitim sırasında başka defter, Kafka ya da Elasticsearch açık olmaz (`ANLASMALAR.md` → "Bellek").
 
@@ -88,7 +93,7 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
 1. Depoyu bilgisayara alın (GitHub "Code → Download ZIP" ya da `git clone https://github.com/bahadir-aktas/buyukveri-dolandiricilik-proje.git`). Yolda Türkçe karakter, boşluk, OneDrive/Drive eşitleme klasörü olmamalı (örn. `C:\proje\dolandiricilik`).
 2. Docker Desktop'ı kurun, belleği ≥ 8 GB yapın (`altyapi/KURULUM.md` Adım 2).
 3. Eksik klasörleri oluşturun: `veri/ham/`, `veri/ara/`, `ortak/`, `model_egitimi/grafikler/`, `modeller/`. Ekipte elden paylaşılan iki ham zip'i `veri/ham/`'a koyun (açmadan, adını değiştirmeden).
-4. SHA-256: Windows `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256` (ve `train_identity.csv.zip`); Mac `shasum -a 256 veri/ham/*.zip`. Büyük/küçük harf farkı önemsiz.
+4. SHA-256: Windows `Get-FileHash veri\ham\train_transaction.csv.zip -Algorithm SHA256 | Format-List` (ve `train_identity.csv.zip`); Mac `shasum -a 256 veri/ham/*.zip`. Büyük/küçük harf farkı önemsiz.
 5. `altyapi/` klasöründe: `docker compose build`, sonra `docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py` → son satır `SONUÇ: BAŞARILI`. Sonra `docker compose up -d` → http://localhost:8888.
 6. JupyterLab'de `model_egitimi/a2_model.ipynb` defterini oluşturun. Model kodu bu deftere yazılır; her görev bir başlıkla (Markdown hücresi "Görev A2-N — …") başlar. `ortak/ozellikler.py` ayrı bir Python dosyasıdır; defterde `from ortak.ozellikler import ...` ile alınır. `/proje` imajda Python yolundadır; bu yüzden Spark'ın işçi süreçleri de (`applyInPandas`) dosyayı bulur. Dosyayı `/proje` dışına koymayın ya da defterin içinde tanımlamayın: işçiler `ModuleNotFoundError` verir ve B2 aynı dosyayı kullanamaz. Dosyayı değiştirdikten sonra defterin çekirdeğini yeniden başlatın (Python eski hâlini bellekte tutar).
 
@@ -101,7 +106,7 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
 **Kısaca:** Model eğitmeden önce başarının nasıl ölçüleceğine karar veriyorsunuz. Bu veride işlemlerin yalnızca %3,5'i dolandırıcılık; her işleme "normal" diyen işe yaramaz bir model bile %96,5 doğru çıkar. Bu yüzden "doğruluk" yerine dolandırıcılığı ne kadar yakaladığımızı ölçen ölçütler kullanılır. Bu görevin çıktısı koddan çok gerekçeli kararlardır.
 
 **Amaç:** Modeli eğitmeden önce neyin, nasıl ölçüleceğine karar vermek. Bu görevin çıktısı koddan çok kararlardır (karar notu).
-**İlgili:** Anlaşma 4.2 (yasak girdiler), 4.3 (`metrikler_test`, doğrulama dilimi), 4.4 sonundaki ÖNERİMİZ.
+**İlgili:** Anlaşma 1.4 (zamana göre bölme: A1'in verisi henüz yoksa eğitim/test ayrımını ham veriyle bu kurala göre kendiniz yaparsınız), 4.2 (yasak girdiler), 4.3 (`metrikler_test`, doğrulama dilimi), 4.4 sonundaki ÖNERİMİZ.
 
 **Yapılacaklar:**
 1. A1'in verisi geldiyse `veri/temiz/`'i kullanın. Gelmediyse ham işlem tablosunu okuyun: `train_transaction.csv.zip`'i Python `zipfile` ile `/proje/veri/ham/` içine açın (Spark zip okuyamaz); Spark ile `header=True` okuyun; `TransactionID`, `TransactionDT` → `long`, `isFraud` → `int`, `TransactionAmt` → `double` olarak açıkça çevirin (tür tahmini bunları `int` okur). Yalnız ihtiyaç duyduğunuz sütunları seçin.
@@ -145,7 +150,7 @@ Kontrol değerleri ekipte gerçek veriyle ve anlaşmadaki tanımlarla ayrıca he
    - **Elle kontrol örneği** (aşağıdaki tablo): tek çağrıyla.
    - **Parça parça tutarlılık:** aynı örneği 3 + 3 + 2 satırlık üç ardışık çağrıyla (durum aktararak) verin; sonuç tek çağrıyla **birebir** aynı olmalı.
    - **JSON gidiş-dönüş:** `json_durum(durum_json(d)) == d`.
-   - **Performans:** 9.900 işlemlik en büyük kart (`kart_id` = `15885|545|185|visa|138|debit|NA`) tek çağrıda birkaç saniyede işlenmeli.
+   - **Performans:** 9.900 işlemlik en büyük kart (`kart_id` = `15885|545|185|visa|138|debit|NA`) tek çağrıda birkaç saniyede işlenmeli. A1'in verisi henüz yoksa aynı büyüklükte, tek kartlık 9.900 satırlık uydurma (sentetik) veriyle ölçmek yeterli; gerçek kartla Görev A2-4'te tekrarlayın.
    - **Gerçek veri:** Görev A2-4'te.
 3. Teslim: `ortak/ozellikler.py`'yi hemen depoya gönderin (B2 onu bekliyor); B2 o zamana kadar kendi geçici sürümüyle çalışır.
 
@@ -345,7 +350,7 @@ Test döneminin tamamı (118.108 satır, bütün veri üzerinde): toplam 1s / 24
    - Özellik önemleri (ağaç modeliyse; ilk 20), davranış özellikleri vurgulu.
    Grafik verisi Spark'ta özetlenir; yalnız küçük sonuç `toPandas()` ile alınır.
 2. "Kernel → Restart Kernel and Run All Cells": hatasız; toplam süre not edilir.
-3. Teslim (depoya): Git kullanan `a2-model` dalı + pull request; kullanmayan GitHub web arayüzünden yükleme. Teslim notu (`00-CALISMA-KURALLARI.md` Bölüm 6) PR açıklamasına; ÖNERİMİZ maddelerinin her biri için kabul/değişiklik ve gerekçe.
+3. Teslim (depoya): Git kullanan `a2-model` dalı + pull request; kullanmayan `BASLARKEN.md` adım 11'deki web yolu. Teslim notu (`00-CALISMA-KURALLARI.md` Bölüm 6) PR açıklamasına; ÖNERİMİZ maddelerinin her biri için kabul/değişiklik ve gerekçe.
 4. `rapor_notlari/A2.md`: görev notları (karar notları özellikle: doğrulama dilimi, ilk 7 gün, model seçimi, eşik).
 
 **Kontrol / bitti şartı:** Run All hatasız; teslim listesi (Bölüm 3) tam.
@@ -372,6 +377,7 @@ Sunumda model bölümü (1–2 slayt): sınıf dengesizliği ve neden PR-AUC; za
 |---|---|
 | `fit` saatlerce sürüyor, tek çekirdek çalışıyor | Özellik tablosu kaydedilmeden eğitiliyor; her turda `applyInPandas` baştan çalışıyor. Görev A2-4 adım 2: `veri/ara/egitim_ozellikli.parquet`'e yazıp oradan okuyun. |
 | "Java heap space" / konteyner kapandı | Başka defter, Kafka, Elasticsearch kapalı mı; `toPandas()` yapan büyük hücre var mı; ağaç sayısı/derinliği azaltın. `KURULUM.md` → "Sorun çıkarsa". |
+| Defteri bıraktım ama bellek dolu / Spark yavaş | Tarayıcı sekmesini kapatmak Spark oturumunu kapatmaz: JupyterLab'de **Kernel → Shut Down All Kernels**. |
 | `Imputer` "surrogate" / boş sütun hatası | O sütun seçilen parçada tamamen boş; parçayı büyütün ya da sütunu çıkarıp `notlar`a yazın. |
 | `StringIndexer` canlıda/testte yeni değerde hata | `handleInvalid="keep"` verilmemiş. |
 | `applyInPandas` şema hatası (tür uyuşmazlığı) | Şemadaki türler ile pandas sütunları uyumlu olmalı; sayım sütunu boş değer yüzünden `float64` olmuşsa hesapta hata var (sayımlar hiç boş olmaz). |
