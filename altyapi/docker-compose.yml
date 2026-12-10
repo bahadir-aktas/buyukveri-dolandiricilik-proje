@@ -10,7 +10,7 @@
 # YASAK: "docker compose down -v" ve "docker volume prune -a": Kafka, Elasticsearch, Cassandra ve ara kayıt verilerini siler.
 #
 # Docker belleği: B tarafı ve demo 10 GB, A tarafı (yalnız Spark) en az 8 GB. Sınırların toplamı 12 GB Docker belleğini aşar;
-# servislerin ölçülen kullanımı ~4,2 GB (Cassandra dahil), Spark eğitimde 5,3 GB → bütün servisler açıkken model eğitilmez.
+# servislerin ölçülen kullanımı ~4,4 GB (Cassandra dahil), Spark eğitimde 5,3 GB, canlı akışta 2,7 GB → bütün servisler açıkken model eğitilmez.
 # Bütün portlar yalnız bu bilgisayardan erişilir (127.0.0.1); Jupyter parolasızdır.
 # Değerlerin gerekçesi: ANLASMALAR.md "Ortak sabitler" → Bellek.
 
