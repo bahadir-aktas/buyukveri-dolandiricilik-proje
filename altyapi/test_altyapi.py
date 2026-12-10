@@ -1,13 +1,26 @@
 # B1 altyapı testi: hazirla.py ve sifirla.py'nin ANLASMALAR.md'ye uygun çalıştığını sınar.
 # Servisler açıkken (docker compose --profile canli up -d --wait), altyapi/ klasöründe:
 #   docker compose --profile canli run --rm spark python3 /proje/altyapi/test_altyapi.py
-# DİKKAT: Test sifirla.py'yi çalıştırır → Kafka'daki işlemler, islem-skorlari dizini ve canlı akışın ara kaydı silinir.
+# DİKKAT: Test sifirla.py'yi çalıştırır → Kafka'daki işlemler, islem-skorlari dizini, Cassandra'daki islem_skorlari
+# tablosunun satırları ve canlı akışın ara kaydı silinir.
 import json, os, subprocess, sys, time
+from datetime import datetime, timezone
 from confluent_kafka import Consumer, Producer, TopicPartition
 from confluent_kafka.admin import AdminClient
 from elasticsearch import Elasticsearch, BadRequestError
+from cassandra.cluster import Cluster, ExecutionProfile, EXEC_PROFILE_DEFAULT
+from cassandra.policies import DCAwareRoundRobinPolicy
 
 KAFKA, ES = "kafka:29092", "http://elasticsearch:9200"
+CASSANDRA, KEYSPACE, TABLO = "cassandra", "dolandiricilik", "islem_skorlari"
+# ANLASMALAR.md 5.3: ES alanlarıyla aynı, küçük harf.
+CASS_SUTUNLAR = {
+    "kart_id": "text", "olay_zamani": "timestamp", "transactionid": "bigint", "gonderim_zamani": "timestamp",
+    "islenme_zamani": "timestamp", "gecikme_ms": "bigint", "transactionamt": "double", "productcd": "text",
+    "card4": "text", "card6": "text", "p_emaildomain": "text", "kart_islem_sayisi_1s": "int",
+    "kart_islem_sayisi_24s": "int", "kart_tutar_ort_7g": "double", "tutar_ort_orani": "double",
+    "son_islemden_gecen_sn": "double", "skor": "double", "esik": "double", "alarm": "boolean",
+    "model_surumu": "text", "gercek_etiket": "int"}
 KONU, DIZIN, SABLON = "islemler", "islem-skorlari", "islem-skorlari-sablonu"
 ARA_KAYIT = "/proje/ara_kayit/puanlama"
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -70,6 +83,28 @@ except Exception as e:
     durum = str(e)[:120]
 kontrol("dizin yeşil (tek düğümde replika 0)", durum == "green", durum)
 
+# --- Cassandra: keyspace, tablo, anahtar, sıralama, üzerine yazma ---
+kume = Cluster([CASSANDRA], execution_profiles={EXEC_PROFILE_DEFAULT: ExecutionProfile(
+    load_balancing_policy=DCAwareRoundRobinPolicy(local_dc="datacenter1"))})
+cs = kume.connect()
+ks = cs.execute("SELECT replication FROM system_schema.keyspaces WHERE keyspace_name=%s", [KEYSPACE]).one()
+kontrol("Cassandra keyspace var (SimpleStrategy, 1 kopya)", ks is not None and ks.replication.get("replication_factor") == "1"
+        and ks.replication.get("class", "").endswith("SimpleStrategy"), str(ks and ks.replication))
+satirlar = list(cs.execute("SELECT column_name, type, kind, position, clustering_order FROM system_schema.columns "
+                           "WHERE keyspace_name=%s AND table_name=%s", [KEYSPACE, TABLO]))
+kontrol("Cassandra sütunları ve türleri", {r.column_name: r.type for r in satirlar} == CASS_SUTUNLAR, f"{len(satirlar)} / {len(CASS_SUTUNLAR)} sütun")
+anahtar = sorted((r.kind, r.position, r.column_name, r.clustering_order) for r in satirlar if r.kind != "regular")
+kontrol("Cassandra anahtarı ((kart_id), olay_zamani DESC, transactionid DESC)", anahtar == [
+    ("clustering", 0, "olay_zamani", "desc"), ("clustering", 1, "transactionid", "desc"), ("partition_key", 0, "kart_id", "none")], str(anahtar))
+EKLE = f"INSERT INTO {KEYSPACE}.{TABLO} (kart_id, olay_zamani, transactionid, skor) VALUES (%s, %s, %s, %s)"
+if satirlar: cs.execute(f"TRUNCATE {KEYSPACE}.{TABLO}")
+t1, t2 = datetime(2017, 12, 1, tzinfo=timezone.utc), datetime(2017, 12, 2, tzinfo=timezone.utc)
+cs.execute(EKLE, ["test|kart", t1, 1, 0.1]); cs.execute(EKLE, ["test|kart", t1, 1, 0.2]); cs.execute(EKLE, ["test|kart", t2, 2, 0.3])
+kart = list(cs.execute(f"SELECT transactionid, skor FROM {KEYSPACE}.{TABLO} WHERE kart_id=%s", ["test|kart"]))
+kontrol("aynı anahtar üzerine yazar (kopya yok)", len(kart) == 2 and kart[1].skor == 0.2, str(kart))
+kontrol("bir kartın işlemleri en yeni üstte", [r.transactionid for r in kart] == [2, 1], str(kart))
+def cass_satir_sayisi(): return cs.execute(f"SELECT COUNT(*) FROM {KEYSPACE}.{TABLO}").one()[0]
+
 # --- sifirla.py: onaysız çalışmamalı, onayla her şeyi temizlemeli ---
 p = Producer({"bootstrap.servers": KAFKA})
 for i in range(10): p.produce(KONU, key=str(i), value=json.dumps({"i": i}))
@@ -79,7 +114,8 @@ kontrol("sıfırlama öncesi Kafka'da mesaj var", mesaj_sayisi() == 10, str(mesa
 
 r = subprocess.run([sys.executable, os.path.join(BURASI, "sifirla.py")], capture_output=True, text=True)
 kontrol("sifirla.py onaysız çalışmaz (çıkış kodu ≠ 0)", r.returncode != 0)
-kontrol("onaysız çalışınca hiçbir şey silinmez", mesaj_sayisi() == 10 and os.path.exists(ARA_KAYIT) and es.indices.exists(index=DIZIN).body)
+kontrol("onaysız çalışınca hiçbir şey silinmez", mesaj_sayisi() == 10 and os.path.exists(ARA_KAYIT) and es.indices.exists(index=DIZIN).body
+        and cass_satir_sayisi() == 2)
 
 calistir("sifirla.py", "--evet")
 kontrol("sıfırlama sonrası konu var ve 3 bölümlü", konu_bolum_sayisi() == 3)
@@ -87,6 +123,7 @@ kontrol("sıfırlama sonrası Kafka boş", mesaj_sayisi() == 0, str(mesaj_sayisi
 kontrol("sıfırlama sonrası islem-skorlari yok", not es.indices.exists(index=DIZIN).body)
 kontrol("sıfırlama sonrası şablon duruyor", es.indices.exists_index_template(name=SABLON).body)
 kontrol("sıfırlama sonrası ara kayıt yok", not os.path.exists(ARA_KAYIT))
+kontrol("sıfırlama sonrası Cassandra tablosu var ve boş", cass_satir_sayisi() == 0)
 
 # --- Şablonsuz açılmış dizin: hazirla.py fark edip durmalı; sifirla.py düzeltmeli ---
 es.indices.delete_index_template(name=SABLON)
@@ -97,6 +134,7 @@ calistir("sifirla.py", "--evet"); calistir("hazirla.py")
 es.index(index=DIZIN, id="1", document=ornek, refresh=True)
 kontrol("sıfırlama sonrası dizin şablonla açılır (strict)", es.indices.get_mapping(index=DIZIN)[DIZIN]["mappings"].get("dynamic") == "strict")
 calistir("sifirla.py", "--evet")
+kume.shutdown()
 
 print("SONUÇ:", "BAŞARILI" if not hatalar else f"{len(hatalar)} HATA")
 sys.exit(1 if hatalar else 0)

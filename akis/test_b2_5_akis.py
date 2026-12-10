@@ -2,7 +2,7 @@
 # Gerekir: servisler açık (--profile canli), hazirla.py yapılmış, veri/temiz/ (A1'in ya da B1'in deneme verisi),
 #          model (varsayılan /proje/modeller/v0; başka klasör için MODEL_KLASORU ortam değişkeni).
 #   docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_5_akis.py
-# DİKKAT: sifirla.py'yi çalıştırır (Kafka'daki işlemler, ara kayıt ve islem-skorlari silinir).
+# DİKKAT: sifirla.py'yi çalıştırır (Kafka'daki işlemler, ara kayıt, islem-skorlari ve Cassandra'daki islem_skorlari satırları silinir).
 # Süre: birkaç dakika. Aynı anda başka Spark oturumu (defter) açık olmamalı.
 import json, os, signal, subprocess, sys, tempfile, time
 import pandas as pd
@@ -30,12 +30,21 @@ bilgi = json.load(open(os.path.join(MODEL, "model_bilgisi.json"), encoding="utf-
 sema = json.load(open(os.path.join(VERI, "sema.json"), encoding="utf-8"))
 from elasticsearch import Elasticsearch
 es = Elasticsearch(ES_ADRESI)
+from cassandra.cluster import Cluster, ExecutionProfile, EXEC_PROFILE_DEFAULT
+from cassandra.policies import DCAwareRoundRobinPolicy
+kume = Cluster([os.environ.get("CASSANDRA_ADRESI", "cassandra")], execution_profiles={EXEC_PROFILE_DEFAULT: ExecutionProfile(
+    load_balancing_policy=DCAwareRoundRobinPolicy(local_dc="datacenter1"))})
+cs = kume.connect()
+CASS_TABLO = "dolandiricilik.islem_skorlari"
 
 def sayi():
     try:
         es.indices.refresh(index=DIZIN); return es.count(index=DIZIN)["count"]
     except Exception:
         return 0
+
+def cass_sayi():
+    return cs.execute(f"SELECT COUNT(*) FROM {CASS_TABLO}").one()[0]
 
 def akis_baslat():
     g = open(GUNLUK, "a")
@@ -86,10 +95,21 @@ kontrol("ısınma geçmişi kullanıldı (ilk işlemlerde de kart geçmişi var)
 gec = pd.Series([b["gecikme_ms"] for b in belgeler])
 kontrol("gecikme_ms ≥ 0", (gec >= 0).all(), f"medyan {gec.median():.0f} ms, en büyük {gec.max():.0f} ms" if len(gec) else "")
 
+# 3b) Cassandra: ES ile aynı işlemler, aynı değerler (Anlaşma 5.3)
+kontrol(f"Cassandra'da tam {N} satır", cass_sayi() == N, str(cass_sayi()))
+cass = {r.transactionid: r for r in cs.execute(f"SELECT transactionid, skor, alarm, gecikme_ms, islenme_zamani FROM {CASS_TABLO}")}
+es_b = {int(b["TransactionID"]): b for b in belgeler}
+kontrol("Cassandra ve ES'de aynı TransactionID'ler", set(cass) == set(es_b))
+ayni = all(abs(cass[i].skor - es_b[i]["skor"]) < 1e-12 and cass[i].alarm == es_b[i]["alarm"] and cass[i].gecikme_ms == es_b[i]["gecikme_ms"]
+           and cass[i].islenme_zamani.strftime("%Y-%m-%dT%H:%M:%S.") + f"{cass[i].islenme_zamani.microsecond // 1000:03d}Z" == es_b[i]["islenme_zamani"]
+           for i in set(cass) & set(es_b))
+kontrol("Cassandra ve ES'de skor, alarm, gecikme_ms, islenme_zamani aynı", ayni)
+
 # 4) Durdur, aynı ara kayıttan yeniden başlat: kopya yok, akış hata vermiyor
 akis_durdur(akis)
 akis = akis_baslat(); time.sleep(20)
 kontrol("yeniden başlatmada kopya yok", sayi() == N, str(sayi()))
+kontrol("yeniden başlatmada Cassandra'da kopya yok", cass_sayi() == N, str(cass_sayi()))
 akis_durdur(akis)
 gunluk = "".join(calisma).splitlines()
 kotu = [i for i, x in enumerate(gunluk) if "Traceback" in x or "Exception" in x or x.startswith("ERROR") or " ERROR " in x]
@@ -97,4 +117,5 @@ kontrol("akış günlüğünde hata yok", not kotu, f"{len(kotu)} satır")
 for i in kotu[:3]:
     print("\n".join(gunluk[max(0, i - 2):i + 8])[:1500], "\n---")
 subprocess.run(SIFIRLA, capture_output=True)
+kume.shutdown()
 bitir()

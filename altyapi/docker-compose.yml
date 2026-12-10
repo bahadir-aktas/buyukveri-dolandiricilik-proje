@@ -1,16 +1,16 @@
-# Proje servisleri (B1). Sürüm: Taslak 1 (2026-12-05).
+# Proje servisleri (B1). Sürüm: Taslak 2 (2026-12-10: Cassandra eklendi).
 # Bu dosya depodaki altyapi/ klasöründe durur; konteynerdeki /proje = deponun kök klasörü (..).
 #
 # Kullanım (komutlar altyapi/ klasöründe çalıştırılır):
 #   docker compose build                     -> proje Spark imajını bu bilgisayarda derler (ilk sefer ~5 dk, internet gerekir)
 #   docker compose up -d                     -> A tarafı: YALNIZ Spark + JupyterLab (http://localhost:8888)
-#   docker compose --profile canli up -d --wait   -> B tarafı ve demo: Spark + Kafka + Elasticsearch + Kibana
+#   docker compose --profile canli up -d --wait   -> B tarafı ve demo: Spark + Kafka + Elasticsearch + Kibana + Cassandra
 #   docker compose --profile canli stop      -> durdurur, bütün veriler kalır
 #   docker compose --profile canli down      -> konteynerleri kaldırır, veriler (birimler) kalır
-# YASAK: "docker compose down -v" ve "docker volume prune -a": Kafka, Elasticsearch ve ara kayıt verilerini siler.
+# YASAK: "docker compose down -v" ve "docker volume prune -a": Kafka, Elasticsearch, Cassandra ve ara kayıt verilerini siler.
 #
-# Docker belleği: B tarafı ve demo 10 GB, A tarafı (yalnız Spark) en az 8 GB. Sınırların toplamı 10,5 GB Docker belleğini aşar;
-# ölçülen gerçek kullanım ~8,2 GB sığar → bütün servisler açıkken model eğitilmez.
+# Docker belleği: B tarafı ve demo 10 GB, A tarafı (yalnız Spark) en az 8 GB. Sınırların toplamı 12 GB Docker belleğini aşar;
+# servislerin ölçülen kullanımı ~4,2 GB (Cassandra dahil), Spark eğitimde 5,3 GB → bütün servisler açıkken model eğitilmez.
 # Bütün portlar yalnız bu bilgisayardan erişilir (127.0.0.1); Jupyter parolasızdır.
 # Değerlerin gerekçesi: ANLASMALAR.md "Ortak sabitler" → Bellek.
 
@@ -21,7 +21,8 @@ services:
   spark:
     build:
       context: ./imaj
-    image: buyukveri-spark:1
+    # Sürüm 2 (2026-12-10): Cassandra eklentileri. Etiket değişince "docker compose build" yeniden derler.
+    image: buyukveri-spark:2
     ports: ["127.0.0.1:8888:8888"]
     volumes:
       - ..:/proje
@@ -107,7 +108,27 @@ services:
       retries: 20
       start_period: 60s
 
+  # --- Cassandra (tek düğüm): puanlanmış işlemlerin kalıcı kaydı (ANLASMALAR.md 5.3). Açılışı ~1 dk sürer. ---
+  cassandra:
+    image: cassandra:5.0.9
+    profiles: ["canli"]
+    ports: ["127.0.0.1:9042:9042"]
+    environment:
+      # Yığın sınırlı: varsayılan, makinenin belleğine göre çok daha büyük seçer. Ölçülen kullanım ~1,07 GiB.
+      MAX_HEAP_SIZE: 512M
+      HEAP_NEWSIZE: 128M
+    volumes:
+      - cassandra_veri:/var/lib/cassandra
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD-SHELL", "cqlsh -e 'DESCRIBE KEYSPACES' >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 15s
+      retries: 18
+      start_period: 60s
+
 volumes:
   ara_kayit: {name: buyukveri_ara_kayit}
   kafka_veri: {name: buyukveri_kafka_veri}
   es_veri: {name: buyukveri_es_veri}
+  cassandra_veri: {name: buyukveri_cassandra_veri}

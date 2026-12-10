@@ -1,5 +1,5 @@
 # B2: Canlı puanlama — Kafka'dan işlemleri okur, kart davranış özelliklerini (ortak/ozellikler.py) durumlu
-# olarak hesaplar, modelle puanlar ve Elasticsearch'e yazar (ANLASMALAR.md Anlaşma 2, 3.4, 4, 5).
+# olarak hesaplar, modelle puanlar; Elasticsearch'e ve Cassandra'ya yazar (ANLASMALAR.md Anlaşma 2, 3.4, 4, 5, 5.3).
 #
 # İSKELET: Adlar, imzalar ve açıklamalar SABİT; içleri B2 doldurur (paketler/B2-canli-puanlama.md görevleri).
 # Her fonksiyonun testi: akis/test_b2_*.py. Bir görev, o görevin testi "SONUÇ: BAŞARILI" verince biter.
@@ -20,6 +20,7 @@ KAFKA_ADRESI = os.environ.get("KAFKA_ADRESI", "kafka:29092")
 KONU = "islemler"
 ES_ADRESI = os.environ.get("ES_ADRESI", "http://elasticsearch:9200")
 DIZIN = "islem-skorlari"
+KEYSPACE, TABLO = "dolandiricilik", "islem_skorlari"   # Cassandra (Anlaşma 5.3); adres imajdaki Spark ayarında
 VERI_KLASORU = os.environ.get("VERI_KLASORU", "/proje/veri/temiz")
 MODEL_KLASORU = os.environ.get("MODEL_KLASORU", "/proje/modeller/v0")
 ARA_KAYIT = os.environ.get("ARA_KAYIT", "/proje/ara_kayit/puanlama")
@@ -133,13 +134,34 @@ def es_yaz(es, belgeler: list) -> int:
     raise NotImplementedError("B2: Görev B2-4")
 
 
-# ============ Görev B2-5: Akış (Anlaşma 2.3.1, 2.5, 3.4, 5.1) ============
+# ============ Görev B2-4b: Cassandra'ya yazma (Anlaşma 5.3) ============
+
+def cassandra_satirlari(puanli_df: DataFrame, islenme_zamani: datetime) -> DataFrame:
+    """puanla çıktısı (Spark DataFrame) → Cassandra'ya yazılacak DataFrame.
+
+    - Sütunlar: ES_ALANLARI (P_emaildomain puanli_df'te yoksa hariç), başka sütun yok; adlar KÜÇÜK HARF
+      (TransactionID → transactionid; Cassandra sütunları küçük harftir, Spark bağlantısı büyük harfli adı eşleyemez).
+    - islenme_zamani: verilen an (timestamp). gecikme_ms = islenme_zamani − gonderim_zamani, aşağı yuvarlanmış
+      milisaniye (long); es_belgeleri'yle aynı değer. Aynı parti için es_belgeleri'ye verilen AYNI an kullanılır.
+    - Türler: transactionid ve gecikme_ms long; sayımlar ve gercek_etiket int; tarihler timestamp; alarm boolean.
+    """
+    raise NotImplementedError("B2: Görev B2-4b")
+
+
+def cassandra_yaz(df: DataFrame) -> None:
+    """df.write.format("org.apache.spark.sql.cassandra"), keyspace=KEYSPACE, table=TABLO, mode("append").
+    Aynı anahtar (kart_id, olay_zamani, transactionid) üzerine yazar → kopya olmaz. Hata yutulmaz (Anlaşma 5.1 gibi)."""
+    raise NotImplementedError("B2: Görev B2-4b")
+
+
+# ============ Görev B2-5: Akış (Anlaşma 2.3.1, 2.5, 3.4, 5.1, 5.3) ============
 
 def parti_isleyici(model, model_bilgisi: dict, es) -> Callable[[DataFrame, int], None]:
     """foreachBatch için fonksiyon döndürür: (parti_df, parti_no) → None.
 
-    Parti başına: persist; bozuk satırları say ve yaz (print); puanla; toPandas (parti küçüktür);
-    es_belgeleri(islenme_zamani = şimdi, UTC); es_yaz; unpersist; kısa özet yaz (parti_no, işlem, alarm, bozuk).
+    Parti başına: persist; bozuk satırları say ve yaz (print); puanla → sonucu da persist (iki kez kullanılır);
+    an = şimdi (UTC); toPandas (parti küçüktür) → es_belgeleri(pdf, an) → es_yaz;
+    cassandra_satirlari(puanli, an) → cassandra_yaz; unpersist (ikisi de); kısa özet yaz (parti_no, işlem, alarm, bozuk).
     """
     raise NotImplementedError("B2: Görev B2-5")
 

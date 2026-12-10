@@ -1,6 +1,7 @@
-# Proje Spark imajı — Taslak 2 (2026-12-05). Derleme: altyapi/ klasöründe "docker compose build" (etiket buyukveri-spark:1).
+# Proje Spark imajı — Taslak 3 (2026-12-10). Derleme: altyapi/ klasöründe "docker compose build" (etiket buyukveri-spark:2).
 # Taban: Apache'nin resmi Spark imajı (Ubuntu 22.04 "jammy" + Java 17 + Python 3.10; amd64 ve arm64).
-# Sürümler 2026-12-05'te Docker Hub, PyPI ve Maven Central'dan doğrulandı.
+# Sürümler 2026-12-05'te (Cassandra eklentileri 2026-12-10'da) Docker Hub, PyPI ve Maven Central'dan doğrulandı.
+# Sürüm 2'nin farkı yalnız Cassandra (dosyanın sonu): sürüm 1'i derlemiş olan yeniden derlerken önceki katmanlar hazır gelir.
 FROM apache/spark:3.5.10-scala2.12-java17-python3-ubuntu
 
 USER root
@@ -41,6 +42,14 @@ ENV PYTHONPATH=/opt/spark/python:/opt/spark/python/lib/py4j-0.10.9.7-src.zip:/pr
 # /proje/ara_kayit: canlı akışın ara kaydı (checkpoint) için adlandırılmış Docker biriminin bağlanma noktası.
 # Boş birim ilk bağlanışta bu klasörün sahipliğini alır; yoksa root sahipli açılır ve Spark yazamaz. Compose'da "nocopy" kullanılmaz.
 RUN useradd --create-home --uid 1000 --gid 185 proje && mkdir -p /proje/ara_kayit && chown proje /proje && chown proje:185 /proje/ara_kayit
+
+# --- Sürüm 2: Cassandra (ANLASMALAR.md 5.3). Önceki katmanlar değişmesin diye en sonda. ---
+# Spark bağlantısı (Spark 3.5 + Cassandra 5.0 resmi uyumlu; tek JAR, bağımlılıkları içinde) ve
+# Python sürücüsü (yalnız B1'in hazirla/sifirla betikleri için; B2 Spark bağlantısıyla yazar).
+RUN set -ex; cd /opt/spark/jars; \
+    wget -nv "$MAVEN/com/datastax/spark/spark-cassandra-connector-assembly_2.12/3.5.1/spark-cassandra-connector-assembly_2.12-3.5.1.jar"; \
+    echo "8e616a4e7582f520e02ec861225c778c3178c452  spark-cassandra-connector-assembly_2.12-3.5.1.jar" | sha1sum -c -; \
+    pip install --no-cache-dir cassandra-driver==3.30.1 && pip check
 USER proje
 WORKDIR /proje
 

@@ -1,19 +1,22 @@
 # B1: Canlı akışı sıfırdan başlatmak için temizlik (ANLASMALAR.md Anlaşma 2.3.1, adım 2 ve 3).
 #   (1) Önce B2'nin canlı akışı DURDURULUR (bu betik akışı durduramaz; açıkken çalıştırmayın).
 #   (2) 'islemler' konusu silinip yeniden açılır (içindeki bütün işlemler gider).
-#   (3) B2'nin ara kaydı (/proje/ara_kayit/puanlama) ve 'islem-skorlari' dizini silinir.
+#   (3) B2'nin ara kaydı (/proje/ara_kayit/puanlama) ve 'islem-skorlari' dizini silinir; Cassandra'daki
+#       'dolandiricilik.islem_skorlari' tablosu boşaltılır (tablo kalır).
 #   Sonra: (4) B2 başlatılır, (5) gönderici başlatılır (önce ısınma).
 # Kullanım (servisler açıkken, altyapi/ klasöründe):
 #   docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet
-# Dizin şablonu silinmez; Elasticsearch'teki başka dizinlere ve Kafka'daki başka konulara dokunulmaz.
+# Dizin şablonu silinmez; Elasticsearch'teki başka dizinlere, Kafka'daki başka konulara ve Cassandra'daki başka tablolara dokunulmaz.
 import os, shutil, sys, time
 from confluent_kafka.admin import AdminClient, NewTopic
 from elasticsearch import Elasticsearch
+from hazirla import cassandra_kumesi
 
 KAFKA = os.environ.get("KAFKA_ADRESI", "kafka:29092")
 ES = os.environ.get("ES_ADRESI", "http://elasticsearch:9200")
 KONU, BOLUM = "islemler", 3
 DIZIN = "islem-skorlari"
+KEYSPACE, TABLO = "dolandiricilik", "islem_skorlari"
 ARA_KAYIT = "/proje/ara_kayit/puanlama"
 
 
@@ -48,20 +51,31 @@ def konuyu_yeniden_ac(admin, sure_sn=60):
 
 if __name__ == "__main__":
     if "--evet" not in sys.argv:
-        print("Bu betik Kafka'daki bütün işlemleri, 'islem-skorlari' dizinini ve canlı akışın ara kaydını siler.\n"
+        print("Bu betik Kafka'daki bütün işlemleri, 'islem-skorlari' dizinini, Cassandra'daki islem_skorlari satırlarını\n"
+              "ve canlı akışın ara kaydını siler.\n"
               "Önce B2'nin canlı akışını durdurun, sonra şöyle çalıştırın:\n"
               "  docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet")
         sys.exit(2)
-    # Önce iki servis de yoklanır: biri kapalıysa hiçbir şey silinmez (yarım sıfırlama olmaz).
+    # Önce üç servis de yoklanır: biri kapalıysa hiçbir şey silinmez (yarım sıfırlama olmaz).
     admin = AdminClient({"bootstrap.servers": KAFKA})
     es = Elasticsearch(ES)
+    kume = cassandra_kumesi()
     try:
         admin.list_topics(timeout=10)
         es.info()
+        cs = kume.connect()
     except Exception as e:
-        sys.exit(f"HATA: Kafka ya da Elasticsearch yanıt vermiyor, hiçbir şey silinmedi ({e}). "
+        sys.exit(f"HATA: Kafka, Elasticsearch ya da Cassandra yanıt vermiyor, hiçbir şey silinmedi ({e}). "
                  "Servisler açık mı? 'docker compose --profile canli up -d --wait'")
     konuyu_yeniden_ac(admin)
+    tablo_var = cs.execute("SELECT table_name FROM system_schema.tables WHERE keyspace_name=%s AND table_name=%s",
+                           [KEYSPACE, TABLO]).one() is not None
+    if tablo_var:
+        cs.execute(f"TRUNCATE {KEYSPACE}.{TABLO}")
+        print(f"Cassandra: '{KEYSPACE}.{TABLO}' boşaltıldı.")
+    else:
+        print(f"Cassandra: '{KEYSPACE}.{TABLO}' tablosu yok (hazirla.py çalıştırılınca açılır).")
+    kume.shutdown()
     if es.indices.exists(index=DIZIN):
         es.indices.delete(index=DIZIN)
         print(f"Elasticsearch: '{DIZIN}' dizini silindi.")

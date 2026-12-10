@@ -1,4 +1,4 @@
-# Kurulum (Taslak 1, 2026-12-05)
+# Kurulum (Taslak 2, 2026-12-10: Cassandra ve imaj sürüm 2)
 
 Bu belge, proje ortamını kendi bilgisayarınızda kurmayı anlatır. Herkes aynı Docker imajını kullanır; Spark, Java ya da Python'u bilgisayarınıza ayrıca kurmayın (sürüm farkı modeli açılmaz yapar).
 
@@ -52,6 +52,8 @@ docker compose run --rm spark python3 /proje/altyapi/imaj/imaj_test.py
 
 `HATA` ya da `Traceback` görürseniz durun ve çıktının tamamını ekip grubuna yazın.
 
+**İmaj güncellenince (örn. 2026-12-10, sürüm 2: Cassandra eklentileri):** depoyu güncelledikten sonra aynı iki komutu yeniden çalıştırın. Önceden derlediyseniz ~1 dk sürer (değişmeyen kısımlar hazır gelir). Unutursanız `docker compose up` eksik imajı kendisi derler. Eski imaj (`buyukveri-spark:1`) kullanılmaz; yer açmak isterseniz `docker image rm buyukveri-spark:1`.
+
 ## 5. A tarafı: Spark + JupyterLab
 
 ```
@@ -67,7 +69,7 @@ Durdurmak için: `docker compose stop`. Tekrar başlatmak için: `docker compose
 docker compose --profile canli up -d --wait
 ```
 
-Bütün servisler hazır olunca komut biter (~40 sn). Adresler:
+Bütün servisler hazır olunca komut biter (~75 sn; en geç açılan Cassandra'dır). Adresler:
 
 | Servis | Bilgisayardan | Docker ağı içinden (Spark konteyneri) |
 |---|---|---|
@@ -75,16 +77,19 @@ Bütün servisler hazır olunca komut biter (~40 sn). Adresler:
 | Kafka | `localhost:9092` | `kafka:29092` |
 | Elasticsearch | http://localhost:9200 | `http://elasticsearch:9200` |
 | Kibana | http://localhost:5601 | — |
+| Cassandra | `localhost:9042` | `cassandra:9042` (Spark'ta ayarlı) |
+
+Cassandra'daki kayıtlara bakmak için: `docker compose exec cassandra cqlsh` (çıkmak: `exit`).
 
 Durdurmak için: `docker compose --profile canli stop` (veriler kalır).
 
-İlk kurulumda bir kez (tekrar çalıştırmak zararsız): Kafka'da `islemler` konusunu (3 bölüm) ve Elasticsearch'te `islem-skorlari-sablonu` dizin şablonunu kurar.
+İlk kurulumda bir kez (tekrar çalıştırmak zararsız; imaj sürüm 2'ye geçince de bir kez): Kafka'da `islemler` konusunu (3 bölüm), Elasticsearch'te `islem-skorlari-sablonu` dizin şablonunu ve Cassandra'da `dolandiricilik.islem_skorlari` tablosunu kurar.
 
 ```
 docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py
 ```
 
-Canlı akışı sıfırdan başlatmak için (önce B2'nin akışı durdurulur; Kafka'daki işlemler, `islem-skorlari` dizini ve ara kayıt silinir):
+Canlı akışı sıfırdan başlatmak için (önce B2'nin akışı durdurulur; Kafka'daki işlemler, `islem-skorlari` dizini ve ara kayıt silinir, Cassandra tablosu boşaltılır):
 
 ```
 docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet
@@ -100,7 +105,7 @@ Kısa deneme için: `... gonderici.py --en-fazla 500` (yalnız ilk 500 test işl
 
 ## Yasaklar ve uyarılar
 
-- **`docker compose down -v`, `docker volume prune -a` ve Docker Desktop'ın "Clean / Purge data" ya da "Reset to factory defaults" seçenekleri yasak:** Kafka, Elasticsearch ve canlı akışın ara kayıt verilerini siler. Canlı akışı baştan başlatmak gerekiyorsa sıfırlama betiği kullanılır (B1).
+- **`docker compose down -v`, `docker volume prune -a` ve Docker Desktop'ın "Clean / Purge data" ya da "Reset to factory defaults" seçenekleri yasak:** Kafka, Elasticsearch, Cassandra ve canlı akışın ara kayıt verilerini siler. Canlı akışı baştan başlatmak gerekiyorsa sıfırlama betiği kullanılır (B1).
 - `pip install` ile paket kurmak/güncellemek yasak; bütün paketler imajda sabit sürümlerle gelir.
 - Proje klasöründeki `ara_kayit/` klasörü boş görünür; bu normaldir (içerik Docker biriminde durur, JupyterLab'de görünür).
 - Aynı anda yalnız **bir** Spark oturumu (defter ya da canlı akış) açık olsun; Spark kullanan ve `docker compose run` ile çalıştırılan betikler (örn. `imaj_test.py`) de ayrı bir Spark oturumu sayılır; `hazirla.py`, `sifirla.py` ve gönderici Spark kullanmaz: iki oturum Spark konteynerinin bellek sınırını aşar ve konteyner (Jupyter dahil) kapanır. Bütün servisler açıkken (`--profile canli`) model eğitilmez; eğitim yalnız Spark açıkken yapılır.
@@ -113,4 +118,6 @@ Kısa deneme için: `... gonderici.py --en-fazla 500` (yalnız ilk 500 test işl
 | localhost:8888 açılmıyor | Konteyner yeni başladıysa 10–20 sn bekleyin; `docker compose ps` ile `spark` servisinin çalıştığına bakın. |
 | "port is already allocated" | Aynı porttan başka bir program/konteyner kullanıyor; önceki konteynerleri `docker compose stop` ile durdurun. |
 | Spark yazarken "Mkdirs failed" / "Permission denied" (Windows) | Klasörü Docker oluşturmuş (örn. compose'a iç içe ek bağlama eklenince); Docker'ın oluşturduğu klasörlere konteyner yazamaz. Klasörleri Gezgin'den ya da JupyterLab'den oluşturun. Düzeltme: `docker compose run --rm -u root spark chmod 777 /proje/<klasör>` |
+| `up --wait` Cassandra'da uzun bekliyor ya da "unhealthy" | Cassandra ~1 dk'da açılır; bellek azsa daha geç. `docker compose logs cassandra` son satırlarına bakın; Docker belleği 10 GB mı (Adım 2)? |
+| `hazirla.py` "Cassandra 120 sn içinde yanıt vermedi" | Cassandra henüz açılmadı: `docker compose --profile canli up -d --wait` bitince yeniden çalıştırın. |
 | Spark "Java heap space" ya da konteyner kendiliğinden kapanıyor | Bellek yetmiyor: Docker'a ayrılan belleği kontrol edin (Adım 2), açık Spark oturumlarını kapatın. Konteyner kapandıysa yeniden başlatın: `docker compose up -d` (B tarafı: `docker compose --profile canli up -d --wait`). |

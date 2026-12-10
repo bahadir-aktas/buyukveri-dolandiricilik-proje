@@ -1,17 +1,28 @@
-# B1: Canlı akış için Kafka konusunu ve Elasticsearch dizin şablonunu kurar (ANLASMALAR.md Anlaşma 2 ve 5).
-# Servisler açıkken, altyapi/ klasöründe:
+# B1: Canlı akış için Kafka konusunu, Elasticsearch dizin şablonunu ve Cassandra tablosunu kurar
+# (ANLASMALAR.md Anlaşma 2, 5 ve 5.3). Servisler açıkken, altyapi/ klasöründe:
 #   docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py
-# Tekrar çalıştırmak güvenlidir: var olan konu bozulmaz, şablon yeniden yazılır. Şablon yalnız YENİ açılan dizine
+# Tekrar çalıştırmak güvenlidir: var olan konu ve tablo bozulmaz, şablon yeniden yazılır. Şablon yalnız YENİ açılan dizine
 # uygulanır: 'islem-skorlari' dizini şablonsuz açılmışsa (B2 hazirla.py'den önce yazdıysa) betik durur → sifirla.py.
 import json, os, sys, time
 from confluent_kafka.admin import AdminClient, NewTopic
 from elasticsearch import Elasticsearch
+from cassandra.cluster import Cluster, ExecutionProfile, EXEC_PROFILE_DEFAULT
+from cassandra.policies import DCAwareRoundRobinPolicy
 
 KAFKA = os.environ.get("KAFKA_ADRESI", "kafka:29092")
 ES = os.environ.get("ES_ADRESI", "http://elasticsearch:9200")
+CASSANDRA = os.environ.get("CASSANDRA_ADRESI", "cassandra")
 KONU, BOLUM = "islemler", 3
 SABLON = "islem-skorlari-sablonu"
-SABLON_DOSYASI = os.path.join(os.path.dirname(os.path.abspath(__file__)), "es", "islem-skorlari-sablonu.json")
+BURASI = os.path.dirname(os.path.abspath(__file__))
+SABLON_DOSYASI = os.path.join(BURASI, "es", "islem-skorlari-sablonu.json")
+CQL_DOSYASI = os.path.join(BURASI, "cassandra", "islem_skorlari.cql")
+
+
+def cassandra_kumesi():
+    # Tek düğüm, varsayılan veri merkezi adı "datacenter1" (resmi imaj).
+    return Cluster([CASSANDRA], execution_profiles={EXEC_PROFILE_DEFAULT: ExecutionProfile(
+        load_balancing_policy=DCAwareRoundRobinPolicy(local_dc="datacenter1"))})
 
 
 def bekle(ad, deneme, sure_sn=60):
@@ -52,6 +63,16 @@ def sablonu_kur(es):
                      "B2'yi durdurup sifirla.py --evet çalıştırın; dizin şablonla yeniden açılır.")
 
 
+def tabloyu_kur(oturum):
+    # Yorum satırları atılır (içlerinde ';' olabilir), kalan metin ';' ile komutlara bölünür.
+    with open(CQL_DOSYASI, encoding="utf-8") as f:
+        metin = "\n".join(s for s in f.read().splitlines() if not s.strip().startswith("--"))
+    for komut in (k.strip() for k in metin.split(";")):
+        if komut:
+            oturum.execute(komut)
+    print("Cassandra: 'dolandiricilik.islem_skorlari' tablosu hazır.")
+
+
 if __name__ == "__main__":
     admin = AdminClient({"bootstrap.servers": KAFKA})
     bekle("Kafka", lambda: admin.list_topics(timeout=5))
@@ -59,4 +80,7 @@ if __name__ == "__main__":
     es = Elasticsearch(ES)
     bekle("Elasticsearch", lambda: es.info())
     sablonu_kur(es)
+    kume = cassandra_kumesi()
+    tabloyu_kur(bekle("Cassandra", kume.connect, sure_sn=120))
+    kume.shutdown()
     print("Hazır.")

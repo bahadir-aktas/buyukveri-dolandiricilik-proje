@@ -1,6 +1,6 @@
 # A1 — Veri hazırlama: rol paketi
 
-**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-10 (yalnız Ek görevdeki blok şemaya Cassandra eklendi) · `ANLASMALAR.md` Taslak 5.3 ve Taslak 6 ile geçerli (Taslak 6'da A1 için değişiklik yok). Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 Bu paket A1 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A1-N" yazılarak açılır.
 
@@ -337,7 +337,7 @@ Gösterim farkı hata sayılmaz, değer aynı olmalıdır: Spark `0.2442` yazar 
 ## 4. Ek görev: rapor ve blok şema
 
 - **Rapor birleştirme:** Final rapor her rolün `rapor_notlari/` dosyasından yazılır; A1 bölümleri birleştirir, dil ve biçimi tekleştirir, katkı tablosunu (`rapor_notlari/README.md`) doldurur. Hocanın istediği zorunlu başlıklar: problem tanımı, amaç ve hedefler, yöntem, blok şema, teknik anlatım. Rapor mümkün olduğunca **teknik** olmalı: yöntem, parametre, ölçüm, gerekçe.
-- **Blok şema:** Sistemin uçtan uca şeması (veri → hazırlama → model → Kafka → Structured Streaming → Elasticsearch → Kibana), roller renkle.
+- **Blok şema:** Sistemin uçtan uca şeması (veri → hazırlama → model → Kafka → Structured Streaming → Elasticsearch → Kibana; Structured Streaming → Cassandra, kalıcı kayıt), roller renkle.
 - **Kendi bölümünüz:** veri seti tanıtımı, hazırlama yöntemi (`kart_id`, `olay_zamani`, zamana göre bölme ve gerekçesi), sütun seçimi, grafikler.
 
 ## 5. Sık sorunlar

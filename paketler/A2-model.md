@@ -1,6 +1,6 @@
 # A2 — Model: rol paketi
 
-**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ve Taslak 6 ile geçerli (Taslak 6'da A2 için değişiklik yok). Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 Bu paket A2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev A2-N" yazılarak açılır. **İstisna:** A2-3 ve sonrası A1'in erken teslimini bekler; beklerken A2-0, A2-1, A2-2 yapılır (Bölüm 1 → Kimi bekler).
 

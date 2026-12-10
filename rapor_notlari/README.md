@@ -61,7 +61,7 @@ Bilimsel yayınlardaki katkı beyanı (CRediT) mantığıyla, tek tablo. Hücrey
 | Veri tanıtım grafikleri | | | | |
 | Davranış özellikleri (`ozellikler.py`) | | | | |
 | Model eğitimi ve değerlendirme | | | | |
-| Altyapı (Docker, Kafka, Elasticsearch, Kibana) | | | | |
+| Altyapı (Docker, Kafka, Elasticsearch, Kibana, Cassandra) | | | | |
 | İşlem gönderici | | | | |
 | Canlı puanlama (Structured Streaming) | | | | |
 | Tutarlılık ve gecikme ölçümleri | | | | |

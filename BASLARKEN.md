@@ -41,7 +41,7 @@ Projenin ne yaptığını ve hangi klasörün hangi role ait olduğunu anlatır 
 |---|---|---|
 | A1 | Ham veriyi temizler, böler, temiz veri dosyalarını üretir | `paketler/A1-veri.md` |
 | A2 | Davranış özelliklerini hesaplar, modeli eğitir ve değerlendirir | `paketler/A2-model.md` |
-| B1 | Docker, Kafka, Elasticsearch, Kibana altyapısı ve demo | `paketler/B1-altyapi.md` (hazırlanıyor; gelene kadar yalnız adım 1–6) |
+| B1 | Docker, Kafka, Elasticsearch, Kibana, Cassandra altyapısı ve demo | `paketler/B1-altyapi.md` (hazırlanıyor; gelene kadar yalnız adım 1–6) |
 | B2 | Canlı akışta işlemleri puanlar | `paketler/B2-canli-puanlama.md` |
 
 Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun; en üstteki **"Bu rolde ne yapacaksınız"** paragrafı işinizi sade dille anlatır. Ardından tablo: ne yaparsınız, neyi yapmazsınız, kimi beklersiniz. **0. bölümü şimdilik atlayın**; adım 7'de döneceğiz.
@@ -190,7 +190,7 @@ Depoda bir dosya değişince (özellikle `ANLASMALAR.md`, paketler) **ekip grubu
 | **Konteyner** | İmajdan çalıştırılan ortam. İçinde proje klasörünüz **`/proje`** adıyla görünür; ikisi aynı yerdir (birine yazılan diğerinde görünür). |
 | **JupyterLab, defter (notebook)** | Tarayıcıda (http://localhost:8888) kod yazıp hücre hücre çalıştırdığınız ortam; defter `.ipynb` dosyasıdır. |
 | **Spark** | Büyük veriyi işleyen kütüphane; kodlarınızda `pyspark` olarak kullanılır. |
-| **Kafka, Elasticsearch, Kibana** | Canlı akış (B tarafı) servisleri: Kafka işlemleri taşır, Elasticsearch sonuçları saklar, Kibana panoda gösterir. A tarafı bunları kullanmaz. |
+| **Kafka, Elasticsearch, Kibana, Cassandra** | Canlı akış (B tarafı) servisleri: Kafka işlemleri taşır, Elasticsearch sonuçları saklar, Kibana panoda gösterir, Cassandra sonuçların kalıcı kaydını tutar. A tarafı bunları kullanmaz. |
 | **A tarafı / B tarafı** | A: A1 ve A2 (veri ve model). B: B1 ve B2 (canlı akış ve altyapı). |
 | **Parquet** | Temiz verinin dosya biçimi (CSV'den hızlı ve türlü). |
 | **`sema.json`** | Temiz verinin sütun adlarını ve türlerini listeleyen dosya; herkes buna göre okur. |

@@ -1,6 +1,8 @@
 # B2 — Canlı puanlama: rol paketi
 
-**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-10 (yeni: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+
+> **2026-12-10'dan önce başladıysanız:** (1) depoyu güncelleyin; (2) imajı yeniden derleyip test edin (`altyapi/KURULUM.md` Adım 4; ~1 dk); (3) servisleri açıp `hazirla.py`'yi bir kez çalıştırın (KURULUM Adım 6; Cassandra tablosunu kurar); (4) ChatGPT Projenizdeki `ANLASMALAR.md`, bu dosya ve `akis/puanlama.py`'yi yenileyin. Yaptığınız işler geçerli kalır; yeni iş yalnız Görev B2-4b ve B2-5 adım 1'deki küçük ek. B2-5'i bitirdiyseniz `test_b2_5` artık Cassandra'yı da sınar: B2-4b'den sonra yeniden çalıştırın.
 
 Bu paket B2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev B2-N" yazılarak açılır. **İstisna:** Görev B2-6, A1'in gerçek verisini ve A2'nin `ozellikler.py`'si ile modelini bekler; bunlar gelmediyse B2-5'ten sonra B2-7'ye geçin, B2-6'yı gelince yapın.
 
@@ -69,17 +71,17 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ## 1. Rol bir bakışta
 
-**Bu rolde ne yapacaksınız:** Gösterim sırasında işlemler tek tek, gerçek zamanlıymış gibi sisteme akar. Yazacağınız program her gelen işlemi alır, kartın son 7 günlük davranışını hatırlayarak 5 davranış bilgisini hesaplar, A2'nin modeline puanlatır ve sonucu birkaç saniye içinde panoya (Kibana) yazar. Ayrıca bu hesabın eğitimdekiyle birebir aynı olduğunu ve ne kadar hızlı çalıştığını ölçüp gösterirsiniz. Programın iskeleti ve her parçanın testi hazır; siz parçaların içini doldurursunuz.
+**Bu rolde ne yapacaksınız:** Gösterim sırasında işlemler tek tek, gerçek zamanlıymış gibi sisteme akar. Yazacağınız program her gelen işlemi alır, kartın son 7 günlük davranışını hatırlayarak 5 davranış bilgisini hesaplar, A2'nin modeline puanlatır ve sonucu birkaç saniye içinde panoya (Kibana) yazar; aynı sonucu kalıcı kayıt için Cassandra'ya da yazar. Ayrıca bu hesabın eğitimdekiyle birebir aynı olduğunu ve ne kadar hızlı çalıştığını ölçüp gösterirsiniz. Programın iskeleti ve her parçanın testi hazır; siz parçaların içini doldurursunuz.
 
-**Amaç:** Kafka'dan gelen her işlemi, kartın son 7 günlük davranışıyla birlikte, eğitimdekiyle **birebir aynı** özelliklerle puanlamak ve sonucu birkaç saniye içinde Elasticsearch'e (Kibana panosuna) yazmak; bunun doğru (tutarlılık) ve hızlı (gecikme) olduğunu ölçerek göstermek.
+**Amaç:** Kafka'dan gelen her işlemi, kartın son 7 günlük davranışıyla birlikte, eğitimdekiyle **birebir aynı** özelliklerle puanlamak ve sonucu birkaç saniye içinde Elasticsearch'e (Kibana panosuna) ve Cassandra'ya (kalıcı kayıt) yazmak; bunun doğru (tutarlılık) ve hızlı (gecikme) olduğunu ölçerek göstermek.
 
 | | |
 |---|---|
-| **Yapar** | `akis/puanlama.py` (mesaj çözme, durumlu özellikler, puanlama, ES'e yazma, akış); `akis/olcumler.py` (tutarlılık ve gecikme ölçümü); `akis/sonuclar/tutarlilik.csv`, `akis/sonuclar/gecikme.csv`; A2'ninki gelene kadar **geçici** `ortak/ozellikler.py` (yalnız kendi bilgisayarında). |
-| **Yapmaz** | Veri hazırlama (A1), model eğitimi ve kalıcı `ortak/ozellikler.py` (A2), servisler, gönderici, Kibana panosu (B1). Özellik tanımlarını, mesaj ve ES alanlarını tek başına değiştirmez (`ANLASMALAR.md` Bölüm 7). |
+| **Yapar** | `akis/puanlama.py` (mesaj çözme, durumlu özellikler, puanlama, ES'e ve Cassandra'ya yazma, akış); `akis/olcumler.py` (tutarlılık ve gecikme ölçümü); `akis/sonuclar/tutarlilik.csv`, `akis/sonuclar/gecikme.csv`; A2'ninki gelene kadar **geçici** `ortak/ozellikler.py` (yalnız kendi bilgisayarında). |
+| **Yapmaz** | Veri hazırlama (A1), model eğitimi ve kalıcı `ortak/ozellikler.py` (A2), servisler (Cassandra tablosu dahil), gönderici, Kibana panosu (B1). Özellik tanımlarını, mesaj ve ES alanlarını tek başına değiştirmez (`ANLASMALAR.md` Bölüm 7). |
 | **Girdi** | Kafka `islemler` konusu (B1'in göndericisi, Anlaşma 2); `veri/temiz/` (A1'in defterini çalıştırarak siz üretirsiniz); `ortak/ozellikler.py` (A2; gelene kadar kendi geçici sürümünüz); `modeller/vN/` (A2; v0 gelene kadar kendi deneme modeliniz, Görev B2-3). |
-| **Çıktı** | `islem-skorlari` dizinine yazılan kayıtlar (Anlaşma 5.2); `akis/puanlama.py`, `akis/olcumler.py`; `akis/sonuclar/*.csv`; `rapor_notlari/B2.md` (önerilir). |
-| **Kimi bekler** | Veri gerektirmeyen görevlerle hemen başlar: B2-0 (kurulum), B2-1, B2-2 (geçici özellikler kendinden), B2-3'ün test kısmı, B2-4 — bunların testleri kendi küçük örnek verisini üretir. Gerçek veri gerektirenler (B2-3 adım 4 deneme modeli, B2-5, B2-7) A1'in ilk teslimini (defter + `sema.json`) bekler; B2-6 ayrıca A2'nin `ozellikler.py`'si ve modelini. |
+| **Çıktı** | `islem-skorlari` dizinine yazılan kayıtlar (Anlaşma 5.2) ve aynı kayıtlar Cassandra'da `dolandiricilik.islem_skorlari` tablosunda (Anlaşma 5.3); `akis/puanlama.py`, `akis/olcumler.py`; `akis/sonuclar/*.csv`; `rapor_notlari/B2.md` (önerilir). |
+| **Kimi bekler** | Veri gerektirmeyen görevlerle hemen başlar: B2-0 (kurulum), B2-1, B2-2 (geçici özellikler kendinden), B2-3'ün test kısmı, B2-4, B2-4b — bunların testleri kendi küçük örnek verisini üretir. Gerçek veri gerektirenler (B2-3 adım 4 deneme modeli, B2-5, B2-7) A1'in ilk teslimini (defter + `sema.json`) bekler; B2-6 ayrıca A2'nin `ozellikler.py`'si ve modelini. |
 | **Kim onu bekler** | B1 (Kibana panosu gerçek kayıtlarla), demo. |
 | **B2'nin klasörleri** | Yalnız bunlara yazar: `akis/`, `rapor_notlari/B2.md`. `ortak/` A2'nindir: geçici `ozellikler.py` depoya **gönderilmez**. |
 
@@ -96,10 +98,11 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | `test_b2_2_ozellik.py` | B2-2 | Hayır | `docker compose run --rm spark python3 /proje/akis/test_b2_2_ozellik.py` |
 | `test_b2_3_puanlama.py` | B2-3 | Hayır | `docker compose run --rm spark python3 /proje/akis/test_b2_3_puanlama.py` |
 | `test_b2_4_es.py` | B2-4 | **Evet** | `docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_4_es.py` |
+| `test_b2_4b_cassandra.py` | B2-4b | **Evet** | `docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_4b_cassandra.py` |
 | `test_b2_5_akis.py` | B2-5 | **Evet** | `docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/akis/deneme_modeli spark python3 /proje/akis/test_b2_5_akis.py` (A2'nin v0'ı gelince `-e ...` kısmı çıkarılır) |
 | `test_b2_6_7_olcumler.py` | B2-6, B2-7 | Hayır | `docker compose run --rm spark python3 /proje/akis/test_b2_6_7_olcumler.py` |
 
-`test_b2_4` ve `test_b2_5` **sıfırlama yapar** (Kafka'daki işlemler, ara kayıt ve `islem-skorlari` silinir). Her test "OK / HATA" satırları ve en sonda `SONUÇ:` yazar.
+`test_b2_4`, `test_b2_4b` ve `test_b2_5` **sıfırlama yapar** (Kafka'daki işlemler, ara kayıt ve `islem-skorlari` silinir; Cassandra tablosu boşaltılır). Her test "OK / HATA" satırları ve en sonda `SONUÇ:` yazar.
 
 ---
 
@@ -107,7 +110,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ### Görev B2-0 — Kurulum
 
-**Kısaca:** Bütün servisleri (Kafka, Elasticsearch, Kibana) kendi bilgisayarınızda çalıştırıyor ve hazır testleri bir kez çalıştırıyorsunuz. Altyapı testleri başarılı olmalı; B2 testlerinin (`test_b2_*`) ise şimdilik başarısız olması normal: içlerini siz dolduracaksınız. Her görev, o görevin testi başarılı olunca biter.
+**Kısaca:** Bütün servisleri (Kafka, Elasticsearch, Kibana, Cassandra) kendi bilgisayarınızda çalıştırıyor ve hazır testleri bir kez çalıştırıyorsunuz. Altyapı testleri başarılı olmalı; B2 testlerinin (`test_b2_*`) ise şimdilik başarısız olması normal: içlerini siz dolduracaksınız. Her görev, o görevin testi başarılı olunca biter.
 
 **Amaç:** Bütün servisleri kendi bilgisayarınızda çalıştırmak ve testlerin (henüz) başarısız olduğunu görmek.
 **İlgili:** `altyapi/KURULUM.md` (Adım 1–4 ve 6), `ANLASMALAR.md` → "Ortak sabitler".
@@ -117,7 +120,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 2. `altyapi/KURULUM.md`'yi Adım 1–4 ve 6'ya göre uygulayın: Docker belleği 10 GB, imajı derleme, `imaj_test.py`, `docker compose --profile canli up -d --wait`, `docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py`, `test_altyapi.py` (komutların hepsi `altyapi/` klasöründe; KURULUM Bölüm 6).
 3. **Veri (A1'in ilk teslimi gelince; beklerken adım 4'e ve Görev B2-1'e geçin):** iki ham zip'i `BASLARKEN.md` adım 5'te `veri/ham/`'a zaten koydunuz; A1'in teslimini bekleyen kısım yalnızca şu: A1'in defterini depodan alın (`git pull` ya da `BASLARKEN.md` adım 12) ve JupyterLab'de (`docker compose up -d`, `http://localhost:8888`) `veri_hazirlama/a1_veri_hazirlama.ipynb`'yi Run All ile çalıştırın; `veri/temiz/` oluşur. Sonra defterin Spark oturumunu kapatın: JupyterLab'de **Kernel → Shut Down All Kernels** (sekmeyi kapatmak yetmez; akış sırasında başka Spark oturumu olmaz). Göndericiyi deneyin: `docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --en-fazla 100 --hiz-carpani 100000`, sonra `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`.
 4. `veri/temiz/sema.json` depoda izlenen bir dosyadır (A1 gönderir): siz değiştirmeyin, commit'lemeyin.
-5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Görev B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Görev B2-3'te).
+5. Bütün B2 testlerini bir kez çalıştırın; hepsi başarısız olmalı (doğru; gövdeler boş). Beklenen mesajlar: `test_b2_1`, `test_b2_3`, `test_b2_6_7` → `HATA ... henüz yazılmadı`; `test_b2_0` ve `test_b2_2` → `HATA ortak/ozellikler.py içe aktarılabilir` (geçici dosya Görev B2-2'de yazılır); `test_b2_4` → `henüz yazılmadı` ve `es_yaz ... atlandı`; `test_b2_4b` → `henüz yazılmadı` ve `cassandra_yaz ... atlandı`; `test_b2_5` → `HATA model var` (deneme modeli Görev B2-3'te).
 
 **Kontrol / bitti şartı:**
 | Kontrol | Beklenen |
@@ -127,7 +130,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | Gönderici `--en-fazla 100` (veri gelince; **görevi kapatmayı beklemez**) | "Bitti: 18655 ısınma + 100 test mesajı teslim edildi." |
 | B2 testleri | Hepsi başarısız, adım 5'teki mesajlarla |
 
-**Tuzaklar:** Docker'a 10 GB'tan az bellek (Elasticsearch ya da Spark kapanır); `veri/temiz/`'i Docker'ın oluşturması (içine yazılamaz; KURULUM "Sorun çıkarsa"); `docker compose down -v` (bütün verileri siler; yasak).
+**Tuzaklar:** İmajın eski sürümü (`buyukveri-spark:1`; Cassandra eklentisi yok): imaj 2026-12-10'da sürüm 2 oldu, depoyu güncelleyince KURULUM Adım 4'ü yeniden yapın; Docker'a 10 GB'tan az bellek (Elasticsearch, Cassandra ya da Spark kapanır); `veri/temiz/`'i Docker'ın oluşturması (içine yazılamaz; KURULUM "Sorun çıkarsa"); `docker compose down -v` (bütün verileri siler; yasak).
 
 ---
 
@@ -240,25 +243,44 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 ---
 
+### Görev B2-4b — Cassandra'ya yazma
+
+**Kısaca:** Elasticsearch panoyu besler. Cassandra ise puanlanmış işlemlerin kalıcı kaydıdır: bir kartın geçmiş işlemleri tek sorguyla gelir. Bu görevde aynı puanlanmış işlemleri, Spark'ın Cassandra bağlantısıyla Cassandra tablosuna da yazıyorsunuz. Tabloyu ve servisi B1 hazırlar; sizin işiniz satırları doğru biçime getirip yazmak.
+
+**Amaç:** Puanlanmış partiyi Anlaşma 5.3'teki sütunlarla (küçük harf), Elasticsearch'teki kayıtla aynı değerlerle ve kopyasız yazmak.
+**İlgili:** Anlaşma 5.3 (tamamı), 5.2 (alanlar).
+**Fonksiyonlar:** `cassandra_satirlari`, `cassandra_yaz`.
+**Test:** `test_b2_4b_cassandra.py` (servisler açık; `hazirla.py` yapılmış).
+
+**Yapılacaklar:**
+1. `cassandra_satirlari`: Spark DataFrame üzerinde çalışır (pandas'a çevrilmez). `islenme_zamani` = verilen an (timestamp sütunu); `gecikme_ms` = `islenme_zamani − gonderim_zamani`, aşağı yuvarlanmış milisaniye, long (B2-4'teki hesabın aynısı; ipucu: `F.unix_micros`). Yalnız `ES_ALANLARI` seçilir (`P_emaildomain` tabloda yoksa hariç) ve her sütunun adı **küçük harfe** çevrilir (Anlaşma 5.3).
+2. `cassandra_yaz`: Spark'ın Cassandra veri kaynağıyla (`org.apache.spark.sql.cassandra`; seçenekler `KEYSPACE`, `TABLO`; kip `append`) yazar. Bağlantı ve adres imajda hazır; `spark.jars.packages` ya da başka ayar eklenmez.
+
+**Kontrol / bitti şartı:** `test_b2_4b_cassandra.py` → `SONUÇ: BAŞARILI` (sütun adları ve türleri, `islenme_zamani`, `gecikme_ms` = ES ile aynı hesap, boş değerler, `P_emaildomain`, yazma, aynı satırla kopyasızlık, tabloda olmayan sütun hatası). Kayıtlara elle bakmak için: `docker compose exec cassandra cqlsh -e "SELECT * FROM dolandiricilik.islem_skorlari LIMIT 5;"`.
+
+**Tuzaklar:** Büyük harfli sütun adları (`TransactionID`): Spark bağlantısı eşleyemez, "missing" hatası verir; `toPandas()` sonrasını yazmaya çalışmak (Cassandra'ya Spark DataFrame yazılır); ES ve Cassandra için anı ayrı ayrı almak (aynı işlemin iki kaydında `islenme_zamani` farklı çıkar; an partide bir kez alınır, Görev B2-5); `mode("overwrite")` (tabloyu boşaltmaya çalışır; yalnız `append`); hatayı `try/except` ile yutmak.
+
+---
+
 ### Görev B2-5 — Akış: uçtan uca
 
-**Kısaca:** Önceki görevlerdeki parçaları birleştirip çalışan canlı akışı kuruyorsunuz: işlem gelir → çözülür → davranış bilgileri hesaplanır → puanlanır → panoya yazılır. Program durdurulup yeniden başlatılınca kaldığı yerden devam etmeli ve hiçbir işlemi ikinci kez kaydetmemeli (kopya olmamalı). Bu görev bitince sistem uçtan uca çalışır.
+**Kısaca:** Önceki görevlerdeki parçaları birleştirip çalışan canlı akışı kuruyorsunuz: işlem gelir → çözülür → davranış bilgileri hesaplanır → puanlanır → panoya ve Cassandra'ya yazılır. Program durdurulup yeniden başlatılınca kaldığı yerden devam etmeli ve hiçbir işlemi ikinci kez kaydetmemeli (kopya olmamalı). Bu görev bitince sistem uçtan uca çalışır.
 
-**Amaç:** Kafka → çözme → durumlu özellikler → (her mikro-partide) puan → Elasticsearch akışını kurup çalıştırmak; durdurup yeniden başlatınca kaldığı yerden kopyasız devam etmesini göstermek.
-**İlgili:** Anlaşma 2.3.1 (sıfırlama sırası), 2.4 (ısınma), 2.5, 3.4, 5.1.
+**Amaç:** Kafka → çözme → durumlu özellikler → (her mikro-partide) puan → Elasticsearch + Cassandra akışını kurup çalıştırmak; durdurup yeniden başlatınca kaldığı yerden kopyasız devam etmesini göstermek.
+**İlgili:** Anlaşma 2.3.1 (sıfırlama sırası), 2.4 (ısınma), 2.5, 3.4, 5.1, 5.3.
 **Fonksiyonlar:** `parti_isleyici`, `akisi_baslat` (`main` hazır).
 **Test:** `test_b2_5_akis.py` (servisler açık; model gerekir: A2'nin v0'ı gelene kadar `-e MODEL_KLASORU=/proje/akis/deneme_modeli`, bölüm 1'deki tablo).
 
 **Yapılacaklar:**
-1. `parti_isleyici`: docstring'deki sıra. `persist()` → bozuk sayısı → `puanla` → `toPandas()` → `es_belgeleri(islenme_zamani = şimdi, UTC)` → `es_yaz` → `unpersist()`; her partide tek satırlık özet yazın (`parti 12: 140 işlem, 3 alarm, 0 bozuk`).
+1. `parti_isleyici`: docstring'deki sıra. `persist()` → bozuk sayısı → `puanla` (sonucu da `persist()`: iki kez kullanılır) → an = şimdi (UTC), **bir kez** → `toPandas()` → `es_belgeleri(pdf, an)` → `es_yaz` → `cassandra_satirlari(<puanlanmış parti>, an)` → `cassandra_yaz` → `unpersist()` (ikisi de); her partide tek satırlık özet yazın (`parti 12: 140 işlem, 3 alarm, 0 bozuk`).
 2. `akisi_baslat`: önce `sema_oku`, `model_yukle`, `surum_kontrol`; sonra `spark.readStream.format("kafka")` (`kafka.bootstrap.servers` = `KAFKA_ADRESI`, `subscribe` = `KONU`, `startingOffsets` = `earliest`) → `mesajlari_coz` → `ozellik_ekle` → `writeStream.foreachBatch(...)` (`checkpointLocation` = `ARA_KAYIT`, `trigger(processingTime=TETIK)`).
 3. Elle deneme (sıra Anlaşma 2.3.1): `sifirla.py --evet` → akışı başlatın (`docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/akis/deneme_modeli spark python3 /proje/akis/puanlama.py`, ayrı terminal; A2'nin v0'ı gelince `-e ...` çıkarılır) → göndericiyi başlatın → Kibana'da (`http://localhost:5601`) `islem-skorlari` kayıtlarını görün → Ctrl+C ile durdurun, yeniden başlatın.
 
-**Kontrol / bitti şartı:** `test_b2_5_akis.py` → `SONUÇ: BAŞARILI`: ES'de tam 300 kayıt (ısınma yazılmadı), kayıtlar test döneminin ilk 300 işlemi, bütün alanlar var, `alarm = skor ≥ eşik`, ilk işlemlerde de kart geçmişi var (ısınma kullanıldı), `gecikme_ms ≥ 0`, durdurup yeniden başlatınca kopya yok, akış günlüğünde hata yok. Süre: birkaç dakika.
+**Kontrol / bitti şartı:** `test_b2_5_akis.py` → `SONUÇ: BAŞARILI`: ES'de tam 300 kayıt (ısınma yazılmadı), kayıtlar test döneminin ilk 300 işlemi, bütün alanlar var, `alarm = skor ≥ eşik`, ilk işlemlerde de kart geçmişi var (ısınma kullanıldı), `gecikme_ms ≥ 0`, Cassandra'da da tam 300 satır ve ES ile aynı işlemler ve değerler (skor, alarm, `gecikme_ms`, `islenme_zamani`), durdurup yeniden başlatınca iki yerde de kopya yok, akış günlüğünde hata yok. Süre: birkaç dakika.
 
 **Tuzaklar:**
 - Elasticsearch istemcisini her partide yeniden oluşturmak (yavaş) — bir kez oluşturup `parti_isleyici`'ye verin.
-- `persist` etmeden partiyi birden çok kez kullanmak: aynı parti baştan hesaplanır, durumlu aşama iki kez çalışabilir.
+- `persist` etmeden partiyi birden çok kez kullanmak: aynı parti baştan hesaplanır, durumlu aşama iki kez çalışabilir. Puanlanmış parti de iki kez kullanılır (ES ve Cassandra): onu da `persist` edin, yoksa model iki kez çalışır.
 - Akışı ara kaydı silmeden ama Kafka'yı sıfırlayarak başlatmak (ya da tersi): geçmiş yanlış olur. Her zaman `sifirla.py` (ikisini birlikte yapar).
 - İlk parti büyüktür (18.655 ısınma işlemi): birkaç on saniye sürer ve Spark "falling behind" uyarısı yazar; normaldir.
 - Ctrl+C sonrası günlükte `py4j` / `reentrant call` uyarıları görülebilir; kapanış gürültüsüdür, zararsızdır.
@@ -306,7 +328,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 
 | Dosya | Şart |
 |---|---|
-| `akis/puanlama.py` | Bütün fonksiyonlar dolu; `test_b2_1` … `test_b2_5` başarılı (A2'nin `ozellikler.py`'si ve modeliyle yeniden) |
+| `akis/puanlama.py` | Bütün fonksiyonlar dolu; `test_b2_1` … `test_b2_5` (`test_b2_4b` dahil) başarılı (A2'nin `ozellikler.py`'si ve modeliyle yeniden) |
 | `akis/olcumler.py` | `test_b2_6_7` başarılı |
 | `akis/sonuclar/tutarlilik.csv` | 0 uyuşmayan satır (Görev B2-6) |
 | `akis/sonuclar/gecikme.csv` | ≥ 4 hız (Görev B2-7) |
@@ -319,8 +341,8 @@ Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`
 
 ## 4. Ek görev
 
-- Final raporun "Canlı puanlama" bölümü (teknik dil; `rapor_notlari/B2.md`'den): durumlu özellik hesabı (neden `applyInPandasWithState`, durum boyutu, ısınma), puanlamanın neden `foreachBatch`'te yapıldığı, kopyasızlık (`_id` + ara kayıt), tutarlılık sonucu, gecikme tablosu.
-- Demo senaryosu (B1 ile): sıfırlama → akış → gönderici (`--bekle`) → Kibana'da alarmlar; olası aksaklıkta yedek (önceden kaydedilmiş ekran görüntüleri).
+- Final raporun "Canlı puanlama" bölümü (teknik dil; `rapor_notlari/B2.md`'den): durumlu özellik hesabı (neden `applyInPandasWithState`, durum boyutu, ısınma), puanlamanın neden `foreachBatch`'te yapıldığı, kopyasızlık (ES `_id` + Cassandra anahtarı + ara kayıt), Cassandra tablo tasarımı (kart başına bölüm, en yeni üstte), tutarlılık sonucu, gecikme tablosu.
+- Demo senaryosu (B1 ile): sıfırlama → akış → gönderici (`--bekle`) → Kibana'da alarmlar → alarm veren bir kartın geçmişi Cassandra'dan (Anlaşma 5.3'teki örnek sorgu); olası aksaklıkta yedek (önceden kaydedilmiş ekran görüntüleri).
 
 ---
 
@@ -338,4 +360,7 @@ Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`
 | `gecikme_ms` çok büyük (on saniyeler) | İlk parti ısınmayı işliyor; ölçümde `--bekle 60` |
 | "Java heap space" / konteyner kapandı | Başka defter ya da Spark oturumu açık mı; Docker'a 10 GB verildi mi |
 | Defteri bıraktım ama bellek dolu / Spark yavaş | Tarayıcı sekmesini kapatmak Spark oturumunu kapatmaz: JupyterLab'de **Kernel → Shut Down All Kernels**. |
+| `[DATA_SOURCE_NOT_FOUND] Failed to find the data source: org.apache.spark.sql.cassandra` | İmaj eski (sürüm 1): KURULUM Adım 4'ü yeniden yapın (`docker compose build`) |
+| Cassandra "Attempting to write to C* Table but missing …" | Sütun adları küçük harf değil ya da tabloda olmayan bir sütun yazılıyor (Görev B2-4b adım 1) |
+| Cassandra `Couldn't find dolandiricilik.islem_skorlari or any similarly named keyspace and table pairs` | `hazirla.py` çalıştırılmadı (imaj sürüm 2'ye geçince bir kez) |
 | Kibana'da kayıt görünmüyor | Zaman aralığı (`islenme_zamani`, "Last 15 minutes"); dizin deseni `islem-skorlari` |
