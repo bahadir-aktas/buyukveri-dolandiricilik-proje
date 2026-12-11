@@ -192,7 +192,7 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 
 **Amaç:** Demo Mac'inde (Apple Silicon ya da Intel) imajın, servislerin, panonun ve canlı akışın Windows'takiyle aynı çalıştığını göstermek; bellek ve hızı ölçmek.
 **İlgili:** `altyapi/KURULUM.md` (Adım 1–4 ve 6), `ANLASMALAR.md` → "Bellek", "Ara kayıt".
-**Bilinenler (önceden kontrol edildi):** Kullanılan bütün Docker imajlarının ve imajdaki Python paketlerinin Mac (arm64) için hazır sürümü var; Mac'te derleme gerekmez. Elasticsearch, Mac'te elle sistem ayarı gerektirmeyecek şekilde ayarlı (`node.store.allow_mmap=false`). **Denenmeyen:** Mac'te imajın derlenmesi ve servislerin gerçekten açılması; bu görev onu dener.
+**Bilinenler (önceden kontrol edildi):** Kullanılan bütün Docker imajlarının ve imajdaki Python paketlerinin Mac (arm64) için hazır sürümü var; Mac'te derleme gerekmez. Elasticsearch, Mac'te elle sistem ayarı gerektirmeyecek şekilde ayarlı (`node.store.allow_mmap=false`). İmaj Windows'ta arm64 öykünmesiyle derlendi; `imaj_test.py` ve `test_altyapi.py` bu imajla BAŞARILI (`rapor_notlari/B1.md` → "Mac (arm64) imajı öykünmeyle"). **Denenmeyen:** Mac'te imajın derlenmesi ve servislerin gerçekten açılması; bu görev onu dener.
 
 **Yapılacaklar:**
 1. Mac'te KURULUM Adım 1–4: Docker belleği **10 GB** (Settings → Resources → Advanced → Memory limit), `docker compose build`, `imaj_test.py`. İmajın Mac'e uygun derlendiğini görün: `docker image inspect buyukveri-spark:2 --format '{{.Architecture}}'` → Apple Silicon'da `arm64` (Intel Mac'te `amd64`). Derleme süresini not edin.
