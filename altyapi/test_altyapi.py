@@ -24,7 +24,8 @@ CASS_SUTUNLAR = {
     "son_islemden_gecen_sn": "double", "skor": "double", "esik": "double", "alarm": "boolean",
     "model_surumu": "text", "gercek_etiket": "int"}
 KONU, DIZIN, SABLON = "islemler", "islem-skorlari", "islem-skorlari-sablonu"
-KIBANA, PANO, VERI_GORUNUMU = "http://kibana:5601", "dolandiricilik-pano", "islem-skorlari"
+KIBANA = os.environ.get("KIBANA_ADRESI", "http://kibana:5601")   # hazirla.py ile aynı adres
+PANO, VERI_GORUNUMU = "dolandiricilik-pano", "islem-skorlari"
 http = urllib3.PoolManager()
 ARA_KAYIT = "/proje/ara_kayit/puanlama"
 BURASI = os.path.dirname(os.path.abspath(__file__))
@@ -92,7 +93,12 @@ def kibana_nesnesi(tur, kimlik):
     r = http.request("GET", f"{KIBANA}/api/saved_objects/{tur}/{kimlik}")
     return json.loads(r.data) if r.status == 200 else None
 
-pano_dosyasi = [json.loads(s) for s in open(os.path.join(BURASI, "kibana", "pano.ndjson"), encoding="utf-8") if s.strip()]
+pano_satirlari = [json.loads(s) for s in open(os.path.join(BURASI, "kibana", "pano.ndjson"), encoding="utf-8") if s.strip()]
+# Kibana'nın dışa aktarma dosyasının son satırı bir özettir (exportedCount vb.; nesne değil): dosyada kalmamalı.
+ozet = [n for n in pano_satirlari if "type" not in n]
+kontrol("pano.ndjson'da yalnız nesne satırları var (dışa aktarma özeti yok)", not ozet,
+        f"{len(ozet)} özet satırı; Görev B1-4 bakım kuralı adım 2" if ozet else "")
+pano_dosyasi = [n for n in pano_satirlari if "type" in n]
 eksik = [f"{n['type']}/{n['id']}" for n in pano_dosyasi if kibana_nesnesi(n["type"], n["id"]) is None]
 kontrol("Kibana: pano dosyasındaki bütün nesneler yüklü", not eksik and len(pano_dosyasi) > 0,
         f"{len(pano_dosyasi) - len(eksik)} / {len(pano_dosyasi)}" + (f"; eksik: {eksik[:3]}" if eksik else ""))
@@ -105,8 +111,25 @@ kontrol("Kibana: panonun bütün parçaları var", bool(pano_ref) and all(kibana
         f"{len(pano_ref)} parça")
 # Pano silinmiş olsa bile hazirla.py geri yükler.
 http.request("DELETE", f"{KIBANA}/api/saved_objects/dashboard/{PANO}", headers={"kbn-xsrf": "true"})
+kontrol("Kibana: pano silindi (geri yükleme sınanabilir)", kibana_nesnesi("dashboard", PANO) is None)
 calistir("hazirla.py")
 kontrol("Kibana: silinen pano hazirla.py ile geri gelir", kibana_nesnesi("dashboard", PANO) is not None)
+
+# hazirla.py: Kibana JSON olmayan bir yanıt verirse (örn. 502, HTML) hata yığını değil, açık mesajla durmalı.
+import importlib.util
+sys.dont_write_bytecode = True   # proje klasöründe __pycache__ oluşmasın
+_spec = importlib.util.spec_from_file_location("hazirla", os.path.join(BURASI, "hazirla.py"))
+hazirla = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(hazirla)
+class _SahteYanit: status, data = 502, b"<html>Bad Gateway</html>"
+class _SahteHttp:
+    def request(self, *a, **k): return _SahteYanit()
+try:
+    hazirla.panoyu_kur(_SahteHttp()); mesaj = "durmadı"
+except SystemExit as e:
+    mesaj = str(e.code)
+except Exception as e:
+    mesaj = f"{type(e).__name__}: {e}"
+kontrol("hazirla.py: Kibana JSON olmayan yanıt verirse açık mesajla durur", "Kibana panosu yüklenemedi (HTTP 502)" in mesaj, mesaj[:150])
 
 # --- Cassandra: keyspace, tablo, anahtar, sıralama, üzerine yazma ---
 kume = Cluster([CASSANDRA], execution_profiles={EXEC_PROFILE_DEFAULT: ExecutionProfile(

@@ -1,6 +1,6 @@
 # B2 — Canlı puanlama: rol paketi
 
-**Sürüm:** 2026-12-11 (yeni: hazır Kibana panosu, Görev B2-5 ve B2-7'nin Tuzaklar kısmında; 2026-12-10: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-11, düzeltme 1 (Görev B2-7: "falling behind" şartı ilk iki test partisini dışarıda bırakır; pano etkisi tek ölçüm olarak yazıldı; önceki: hazır Kibana panosu, Görev B2-5 ve B2-7'nin Tuzaklar kısmında; 2026-12-10: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 > **2026-12-10'dan önce başladıysanız:** (1) depoyu güncelleyin; (2) imajı yeniden derleyip test edin (`altyapi/KURULUM.md` Adım 4; ~1 dk); (3) servisleri açıp `hazirla.py`'yi bir kez çalıştırın (KURULUM Adım 6; Cassandra tablosunu kurar); (4) ChatGPT Projenizdeki `ANLASMALAR.md`, bu dosya ve `akis/puanlama.py`'yi yenileyin. Yaptığınız işler geçerli kalır; yeni iş yalnız Görev B2-4b ve B2-5 adım 1'deki küçük ek. B2-5'i bitirdiyseniz `test_b2_5` artık Cassandra'yı da sınar: B2-4b'den sonra yeniden çalıştırın.
 
@@ -319,12 +319,12 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 1. `gecikme_ozeti`: docstring'deki gibi (medyan, p95, en büyük; boş → `ValueError`).
 2. `main` (`gecikme --hiz-carpani X`): ES'deki bütün `gecikme_ms` → `akis/sonuclar/gecikme.csv`'ye bir satır **ekler**.
 3. Ölçüm (her hız için ayrı): `sifirla.py --evet` → akış → `gonderici.py --hiz-carpani X --en-fazla 3000 --bekle 60` (`--bekle`: ısınmadan sonra 60 sn bekler; ilk büyük parti bitsin, ölçüm onu içermesin) → bitince `olcumler.py gecikme --hiz-carpani X`. Hızlar: 1440, 2880, 5760, 11520 (gerekirse daha yüksek).
-4. Sonuç tablosunu B1 ile paylaşın: demo için en yüksek hız, **p95 gecikme ≤ 5 sn** ve Spark "falling behind" uyarısı yok şartıyla seçilir (varsayılan 1440 hızda test döneminin tamamı ~42 dk sürer; sunum 10 dk).
+4. Sonuç tablosunu B1 ile paylaşın: demo için en yüksek hız, **p95 gecikme ≤ 5 sn** ve akış günlüğünde, beklemeden sonraki ilk iki test partisi dışında Spark "falling behind" uyarısı yok şartıyla seçilir (bu iki parti her hızda 2–4 sn sürer ve uyarı verir; B1'in ön ölçümü, `rapor_notlari/B1.md` → "Demo hızı ön ölçümü"; varsayılan 1440 hızda test döneminin tamamı ~42 dk sürer; sunum 10 dk).
 
 **Kontrol / bitti şartı:** Test başarılı; `gecikme.csv`'de en az 4 hız; seçilen demo hızı ve gerekçesi teslim notunda.
 
 **Tuzaklar:**
-- Gecikmeyi Kibana panosu kapalıyken ölçmek: demoda pano açık olacak ve pano açıkken gecikme daha yüksek çıkıyor (B1'in ölçümü, hız 5000'de p95: pano kapalı 7,3 sn, açık 11,4 sn; `rapor_notlari/B1.md`). Ölçümleri pano bir tarayıcı sekmesinde açıkken yapın.
+- Gecikmeyi Kibana panosu kapalıyken ölçmek: demoda pano açık olacak ve pano açıkken gecikme daha yüksek çıkabiliyor (B1'in tek ölçümü, hız 5000'de p95: pano kapalı 7,3 sn, açık 11,4 sn; kesin değil; `rapor_notlari/B1.md`). Ölçümleri pano bir tarayıcı sekmesinde açıkken yapın.
 
 ---
 

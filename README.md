@@ -2,7 +2,7 @@
 
 Ders projesi (Bilgi Mühendisliği ve Büyük Veriye Giriş). Veri: IEEE-CIS Fraud Detection (Kaggle).
 
-İşlemler Kafka'ya canlı akış gibi gönderilir, Spark Structured Streaming ile MLlib modeli her işleme risk skoru verir, sonuçlar Elasticsearch'e yazılır ve Kibana panosunda alarm olarak görünür.
+İşlemler Kafka'ya canlı akış gibi gönderilir, Spark Structured Streaming ile MLlib modeli her işleme risk skoru verir, sonuçlar Elasticsearch'e yazılır ve Kibana panosunda alarm olarak görünür; puanlanmış işlemlerin kalıcı kaydı Cassandra'da tutulur.
 
 ## Nereden başlanır
 
@@ -24,7 +24,7 @@ Depodaki diğer belgeler çoğunlukla ChatGPT içindir (siz onları ChatGPT Proj
 | `ortak/` | A2 | `ozellikler.py` (davranış özellikleri; B2 de kullanır) |
 | `model_egitimi/` | A2 | Model eğitim defteri ve grafikleri |
 | `modeller/` | A2 | Kaydedilen modeller (`v0/`, `v1/`, ...) |
-| `altyapi/` | B1 | Docker compose, Spark imajı, kurulum/sıfırlama betikleri, Elasticsearch şablonu, Cassandra tablosu, Kibana panosu |
+| `altyapi/` | B1 | Docker compose, Spark imajı, kurulum/sıfırlama betikleri, Elasticsearch şablonu, Cassandra tablosu, Kibana panosu, demo senaryosu (`DEMO.md`) |
 | `gonderici/` | B1 | İşlemleri Kafka'ya gönderen program |
 | `akis/` | B2 | Canlı puanlama programı |
 | `rapor_notlari/` | Herkes | Teknik rapor notları (iş, karar, ölçüm) |

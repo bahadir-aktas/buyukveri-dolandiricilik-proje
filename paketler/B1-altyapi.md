@@ -1,13 +1,13 @@
 # B1 — Altyapı: rol paketi
 
-**Sürüm:** 2026-12-11 (ilk sürüm) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-11, düzeltme 1 (B1-6 "falling behind" şartı ilk iki test partisini dışarıda bırakır; pano etkisi tek ölçüm olarak yazıldı) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 Bu paket B1 rolünün bütün işini görevlere bölerek anlatır. **Diğer paketlerden farkı:** B1'in işlerinin çoğu bitti; ortam, servisler, gönderici ve pano depoda hazır. Bu yüzden görevler iki gruptadır:
 
 - **Biten görevler (B1-0 … B1-4): kayıt ve bakım.** Ne kuruldu, hangi dosyada durur, nasıl değiştirilir ve hangi test doğrular. Yeniden yapılmaz; bir şey değişecekse buradaki bakım kuralına göre değiştirilir.
 - **Kalan görevler (B1-5 … B1-8):** Mac doğrulaması, demo hızı, ekip teslimlerinin kontrolü, demo provası. Bunlar ekipte kim yapacaksa onun tarafından, bu paketle yapılabilir; her biri "Görev B1-N" yazılarak ChatGPT Projenizde açılır.
 
-- Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Ortak sabitler, Anlaşma 2, 5, 6, 7**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
+- Adlar, biçimler ve kurallar: `ANLASMALAR.md` (özellikle **Ortak sabitler, Anlaşma 2 ve 5, Bölüm 6 (Teslim) ve 7 (Değişiklik kuralı)**). Bu paket onları tekrar tanımlamaz; çelişki görürseniz `ANLASMALAR.md` geçerlidir.
 - Nasıl çalışılır: `paketler/00-CALISMA-KURALLARI.md`.
 - Kurulum ve bütün komutlar: `altyapi/KURULUM.md`.
 - Kararların ve ölçümlerin gerekçesi: `rapor_notlari/B1.md` (her biten görevde ilgili notun başlığı verilir).
@@ -175,10 +175,10 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 **Ne var:** `altyapi/kibana/pano.ndjson` (14 nesne: veri görünümü `islem-skorlari`, görselleştirmeler, son alarmlar araması, pano). Pano kimliği `dolandiricilik-pano`; adres `http://localhost:5601/app/dashboards#/view/dolandiricilik-pano`. Zaman alanı `islenme_zamani`; son 15 dakika, 5 sn'de bir yenilenir.
 **Bakım kuralı (panoyu değiştirmek):**
 1. Panoyu Kibana'da düzenleyin ve kaydedin (pano adı ve kimliği aynı kalır; "Save as new" kullanılmaz).
-2. Kibana → **Stack Management → Saved objects** → `dolandiricilik-pano`'yu seçin → **Export**, ilgili nesneleri de katma seçeneği ("Include related objects") açık. İnen dosya `altyapi/kibana/pano.ndjson`'ın yerine konur (dosya adı aynı). **Dosyanın son satırını silin:** `{"excludedObjects":[],...,"exportedCount":...}` biçimindeki özet satırıdır, bir pano nesnesi değildir (`test_altyapi.py` her satırı nesne sayar; satır kalırsa test hata verir). Satır sonları LF kalmalı (depodaki `.gitattributes` bunu Git'te sağlar).
+2. Kibana → **Stack Management → Saved objects** → `dolandiricilik-pano`'yu seçin → **Export**, ilgili nesneleri de katma seçeneği ("Include related objects") açık. İnen dosya `altyapi/kibana/pano.ndjson`'ın yerine konur (dosya adı aynı). **Dosyanın son satırını silin:** `{"excludedObjects":[],...,"exportedCount":...}` biçimindeki özet satırıdır, bir pano nesnesi değildir (`test_altyapi.py` bunu denetler; satır kalırsa test hata verir). Satır sonları LF kalmalı (depodaki `.gitattributes` bunu Git'te sağlar).
 3. `hazirla.py`'yi çalıştırın, sonra `test_altyapi.py` → `SONUÇ: BAŞARILI`. Panoyu tarayıcıda açıp her parçanın dolu göründüğüne bakın (akış çalışırken).
 4. Kibana'da yapılıp dışa aktarılmayan değişiklik kalıcı değildir: `hazirla.py` her çalıştığında dosyadaki panoyu yeniden yükler.
-**Kontrol:** `test_altyapi.py` → `SONUÇ: BAŞARILI` (dosyadaki bütün nesneler yüklü, panonun bütün parçaları var, silinen pano geri gelir, sıfırlama panoyu silmez).
+**Kontrol:** `test_altyapi.py` → `SONUÇ: BAŞARILI` (dosyada özet satırı yok, dosyadaki bütün nesneler yüklü, panonun bütün parçaları var, silinen pano geri gelir, sıfırlama panoyu silmez).
 **Kalan:** Gerçek modelle yedek ekran görüntüleri → Görev B1-8.
 **Gerekçe:** `rapor_notlari/B1.md` → "Canlı pano: Kibana, tek sayfa", "Kibana panosu: dışa aktarma dosyası ve otomatik kurulum", "Pano açıkken bellek ve gecikme".
 
@@ -225,14 +225,14 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 
 **Yapılacaklar:**
 1. `akis/sonuclar/gecikme.csv`'yi okuyun (her satır bir hız: `hiz_carpani`, `islem_sayisi`, `gecikme_ms_medyan`, `gecikme_ms_p95`, `gecikme_ms_en_buyuk`). Ölçümlerin **pano açıkken** yapıldığını B2'ye sorun (B2-7 Tuzaklar).
-2. Şartlar: **p95 gecikme ≤ 5 sn** ve akış günlüğünde "falling behind" uyarısı yok (Görev B2-7 adım 4). Şartı sağlayan en yüksek hızı seçin.
+2. Şartlar: **p95 gecikme ≤ 5 sn** ve akış günlüğünde, beklemeden sonraki ilk iki test partisi dışında "falling behind" uyarısı yok (Görev B2-7 adım 4; bu iki parti her hızda 2–4 sn sürer ve uyarı verir, ön ölçüm `rapor_notlari/B1.md` → "Demo hızı ön ölçümü"). Şartı sağlayan en yüksek hızı seçin.
 3. Demo süresini hesaplayın: test dönemi 41,9 gün; hız X'te tamamı yaklaşık **60.336 / X dakika** sürer (X = 1440 → ~42 dk). Demo 10 dakikaya sığmıyorsa `--en-fazla` ile işlem sayısını sınırlayın ya da gösterimi süre dolunca Ctrl+C ile bitirin (pano o ana kadarki sonuçları gösterir).
 4. Ölçüm Windows'ta yapıldıysa seçilen hızı demo Mac'inde bir kez deneyin (Görev B1-5 adım 5'teki yolla, seçilen hızla): p95 şartı Mac'te de sağlanmalı.
 5. Seçilen hızı ve gerekçesini bir karar notu olarak `rapor_notlari/B1.md`'ye yazın; değer Görev B1-8'deki demo komutuna girer.
 
 **Kontrol / bitti şartı:** Seçilen `--hiz-carpani` (ve varsa `--en-fazla`), dayandığı ölçüm satırı ve demo Mac'indeki deneme sonucu karar notunda.
 
-**Tuzaklar:** Pano kapalıyken yapılmış ölçüme göre seçmek (pano açıkken gecikme ~1,5 kat; `rapor_notlari/B1.md` → "Pano açıkken bellek ve gecikme"); ısınma partisini ölçüme katmak (B2'nin ölçümünde `--bekle 60` vardır); yalnız medyana bakmak (seyircinin gördüğü gecikmeyi p95 belirler).
+**Tuzaklar:** Pano kapalıyken yapılmış ölçüme göre seçmek (tek ölçümde pano açıkken gecikme ~1,5 kat yüksek çıktı; kesin değil, ama ölçüm demodaki koşulda yapılmalı; `rapor_notlari/B1.md` → "Pano açıkken bellek ve gecikme"); ısınma partisini ölçüme katmak (B2'nin ölçümünde `--bekle 60` vardır); yalnız medyana bakmak (seyircinin gördüğü gecikmeyi p95 belirler).
 
 ---
 

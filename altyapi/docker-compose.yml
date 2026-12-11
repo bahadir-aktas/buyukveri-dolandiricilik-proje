@@ -10,7 +10,7 @@
 # YASAK: "docker compose down -v" ve "docker volume prune -a": Kafka, Elasticsearch, Cassandra ve ara kayıt verilerini siler.
 #
 # Docker belleği: B tarafı ve demo 10 GB, A tarafı (yalnız Spark) en az 8 GB. Sınırların toplamı 12 GB Docker belleğini aşar;
-# servislerin ölçülen kullanımı ~4,4 GB (Cassandra dahil), Spark eğitimde 5,3 GB, canlı akışta 2,7 GB → bütün servisler açıkken model eğitilmez.
+# servislerin ölçülen kullanımı ~4,4 GiB (Cassandra dahil), Spark eğitimde 5,2 GiB, canlı akışta 2,7 GiB → bütün servisler açıkken model eğitilmez.
 # Bütün portlar yalnız bu bilgisayardan erişilir (127.0.0.1); Jupyter parolasızdır.
 # Değerlerin gerekçesi: ANLASMALAR.md "Ortak sabitler" → Bellek.
 
@@ -28,7 +28,7 @@ services:
       - ..:/proje
       # Canlı akışın ara kaydı (checkpoint) Docker biriminde: paylaşılan klasörde ~5 kat yavaş (ölçüm).
       - ara_kayit:/proje/ara_kayit
-    # Sürücü belleği imajda 4g; tam veriyle ölçülen en yüksek kullanım 5,3 GB (eğitim). Aynı anda iki Spark oturumu sınırı aşar, konteyner kapanır.
+    # Sürücü belleği imajda 4g; tam veriyle ölçülen en yüksek kullanım 5,2 GiB (eğitim). Aynı anda iki Spark oturumu sınırı aşar, konteyner kapanır.
     mem_limit: 6g
 
   # --- Kafka (KRaft, tek sunucu). Adresler ANLASMALAR.md Anlaşma 2'deki gibi. ---

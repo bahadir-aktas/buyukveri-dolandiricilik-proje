@@ -90,7 +90,10 @@ def panoyu_kur(http):
         r = http.request("POST", f"{KIBANA}/api/saved_objects/_import?overwrite=true",
                          fields={"file": ("pano.ndjson", f.read(), "application/ndjson")},
                          headers={"kbn-xsrf": "true"}, timeout=60.0)
-    sonuc = json.loads(r.data)
+    try:
+        sonuc = json.loads(r.data)
+    except ValueError:   # Kibana hazır değilken HTML/boş yanıt (örn. 502) dönebilir: aşağıdaki açık mesajla durulur.
+        sonuc = {"yanit": r.data[:300].decode("utf-8", "replace")}
     if r.status != 200 or not sonuc.get("success"):
         sys.exit(f"HATA: Kibana panosu yüklenemedi (HTTP {r.status}): {json.dumps(sonuc, ensure_ascii=False)[:500]}")
     print(f"Kibana: pano yüklendi ({sonuc['successCount']} nesne): {PANO_ADRESI}")

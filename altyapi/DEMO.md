@@ -12,7 +12,7 @@ Bütün komutlar `altyapi/` klasöründe, bir terminalde çalıştırılır (Mac
 
 - [ ] İmaj demo bilgisayarında derlenmiş: `docker image ls buyukveri-spark` → `buyukveri-spark:2` var. Demo günü internet gerekmez; derlemeyi demo günü yapmayın.
 - [ ] Docker belleği **10 GB** (Docker Desktop → Settings → Resources → Advanced → Memory limit).
-- [ ] `veri/temiz/` A1'in son dosyaları; `modeller/` altında A2'nin asıl modeli (B2'nin akışı onu yükler).
+- [ ] `veri/temiz/` A1'in son dosyaları; `modeller/v1/` altında A2'nin asıl modeli (A2 daha sonraki bir sürüm verdiyse onun klasörü). Akış komutu modeli `-e MODEL_KLASORU=/proje/modeller/v1` ile yükler (Bölüm 2 adım 3); verilmezse v0 yüklenir.
 - [ ] Bilgisayarın uyku/ekran koruyucu ayarı kapalı; bildirimler kapalı (Rahatsız Etme).
 - [ ] Bölüm 2 ve 3 baştan sona bir kez prova edildi (süreler Bölüm 6'ya yazıldı).
 
@@ -28,9 +28,9 @@ Bütün komutlar `altyapi/` klasöründe, bir terminalde çalıştırılır (Mac
    docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet
    ```
    Son satırlar: `Hazır.` ve `Sıfırlandı.`
-3. **Terminal 1 — akış.** B2'nin akışını başlatın (~20 sn'de `Akış başladı` yazar; konu boş olduğu için sonra bekler):
+3. **Terminal 1 — akış.** B2'nin akışını A2'nin asıl modeliyle başlatın (~20 sn'de `Akış başladı` yazar; konu boş olduğu için sonra bekler; model klasörü Bölüm 1'deki klasör):
    ```
-   docker compose --profile canli run --rm spark python3 /proje/akis/puanlama.py
+   docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/modeller/v1 spark python3 /proje/akis/puanlama.py
    ```
 4. **Tarayıcı — pano.** Açın ve tam ekran yapın (pano boş görünür; normal):
    http://localhost:5601/app/dashboards#/view/dolandiricilik-pano
@@ -72,6 +72,7 @@ docker compose exec cassandra cqlsh -e "SELECT olay_zamani, transactionid, skor,
 | Gönderici "konu boş değil" der | Sıfırlama unutulmuş: Terminal 1'de akışı durdurun, `sifirla.py --evet`, akışı yeniden başlatın, göndericiyi yeniden çalıştırın (~30 sn kayıp). |
 | Pano boş kalıyor | Sağ üstteki zaman aralığı "Last 15 minutes" mı? Terminal 1'de `parti ...` satırları akıyor mu? Akmıyorsa akış durmuş olabilir: yedeklere geçin. |
 | Bir servis açılmıyor / bilgisayar donuyor | Canlı gösterimi bırakın, `altyapi/demo_yedek/` görüntülerini gösterin. |
+| Panodaki "Eşik (model)" provadakinden farklı | Akış yanlış modeli yüklemiş olabilir (komutta `-e MODEL_KLASORU=...` unutulursa v0 yüklenir): akışı durdurun, `sifirla.py --evet`, akışı Bölüm 2 adım 3'teki komutla yeniden başlatın. |
 | Cassandra sorgusu "0 rows" | `kart_id` eksik kopyalanmış olabilir (tamamı, dikey çizgi işaretleriyle); tablodan yeniden kopyalayın. |
 
 Yasak: demo sırasında `test_altyapi.py` ya da `test_gonderici.py` çalıştırmak (sıfırlama yaparlar); panonun ayarlarını değiştirip kaydetmek.
@@ -96,4 +97,4 @@ Adım süreleri (2026-12-11 provası):
 | Cassandra sorgusu | 2 sn |
 | Akışın durdurulması | 4 sn |
 
-Yapılacak: B2'nin akışı ve A2'nin asıl modeliyle, demo bilgisayarında, seçilen hızla yeniden prova; tablolara yeni satır.
+Yapılacak: B2'nin akışı ve A2'nin asıl modeliyle, demo bilgisayarında, seçilen hızla yeniden prova; tablolara yeni satır (panodaki "Eşik (model)" değerini de yazın: demo günü doğru modelin yüklendiği buna bakılarak anlaşılır).

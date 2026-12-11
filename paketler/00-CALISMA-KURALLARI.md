@@ -1,6 +1,6 @@
 # Çalışma kuralları — bütün roller (ChatGPT Projesine dosya olarak yüklenir)
 
-**Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ve Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-11 (B1'in yükleyeceği dosyalar eklendi) · `ANLASMALAR.md` Taslak 5.3 ve Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 Bu dosya, her rolün ChatGPT Projesine yüklediği dosyalardan biridir (her rol en az şu üçünü yükler; B1 ayrıca kurulum ve servis dosyalarını, B2 ayrıca iskelet kod dosyalarını, kendi paketinin 0. bölümüne göre):
 1. `ANLASMALAR.md` — parçalar arası adlar ve biçimler (tek doğru kaynak)
