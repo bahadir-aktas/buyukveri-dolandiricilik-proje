@@ -1,10 +1,12 @@
-# B1 altyapı testi: hazirla.py ve sifirla.py'nin ANLASMALAR.md'ye uygun çalıştığını sınar.
+# B1 altyapı testi: hazirla.py (Kafka, Elasticsearch, Cassandra, Kibana panosu) ve sifirla.py'nin ANLASMALAR.md'ye
+# uygun çalıştığını sınar.
 # Servisler açıkken (docker compose --profile canli up -d --wait), altyapi/ klasöründe:
 #   docker compose --profile canli run --rm spark python3 /proje/altyapi/test_altyapi.py
 # DİKKAT: Test sifirla.py'yi çalıştırır → Kafka'daki işlemler, islem-skorlari dizini, Cassandra'daki islem_skorlari
 # tablosunun satırları ve canlı akışın ara kaydı silinir.
 import json, os, subprocess, sys, time
 from datetime import datetime, timezone
+import urllib3
 from confluent_kafka import Consumer, Producer, TopicPartition
 from confluent_kafka.admin import AdminClient
 from elasticsearch import Elasticsearch, BadRequestError
@@ -22,6 +24,8 @@ CASS_SUTUNLAR = {
     "son_islemden_gecen_sn": "double", "skor": "double", "esik": "double", "alarm": "boolean",
     "model_surumu": "text", "gercek_etiket": "int"}
 KONU, DIZIN, SABLON = "islemler", "islem-skorlari", "islem-skorlari-sablonu"
+KIBANA, PANO, VERI_GORUNUMU = "http://kibana:5601", "dolandiricilik-pano", "islem-skorlari"
+http = urllib3.PoolManager()
 ARA_KAYIT = "/proje/ara_kayit/puanlama"
 BURASI = os.path.dirname(os.path.abspath(__file__))
 hatalar = []
@@ -83,6 +87,27 @@ except Exception as e:
     durum = str(e)[:120]
 kontrol("dizin yeşil (tek düğümde replika 0)", durum == "green", durum)
 
+# --- Kibana: pano ve veri görünümü hazirla.py ile yüklenmiş olmalı ---
+def kibana_nesnesi(tur, kimlik):
+    r = http.request("GET", f"{KIBANA}/api/saved_objects/{tur}/{kimlik}")
+    return json.loads(r.data) if r.status == 200 else None
+
+pano_dosyasi = [json.loads(s) for s in open(os.path.join(BURASI, "kibana", "pano.ndjson"), encoding="utf-8") if s.strip()]
+eksik = [f"{n['type']}/{n['id']}" for n in pano_dosyasi if kibana_nesnesi(n["type"], n["id"]) is None]
+kontrol("Kibana: pano dosyasındaki bütün nesneler yüklü", not eksik and len(pano_dosyasi) > 0,
+        f"{len(pano_dosyasi) - len(eksik)} / {len(pano_dosyasi)}" + (f"; eksik: {eksik[:3]}" if eksik else ""))
+vg = kibana_nesnesi("index-pattern", VERI_GORUNUMU)
+kontrol("Kibana: veri görünümü islem-skorlari, zaman alanı islenme_zamani",
+        vg is not None and vg["attributes"].get("title") == DIZIN and vg["attributes"].get("timeFieldName") == "islenme_zamani")
+pano = kibana_nesnesi("dashboard", PANO)
+pano_ref = {(r["type"], r["id"]) for r in pano["references"]} if pano else set()
+kontrol("Kibana: panonun bütün parçaları var", bool(pano_ref) and all(kibana_nesnesi(t, i) for t, i in pano_ref),
+        f"{len(pano_ref)} parça")
+# Pano silinmiş olsa bile hazirla.py geri yükler.
+http.request("DELETE", f"{KIBANA}/api/saved_objects/dashboard/{PANO}", headers={"kbn-xsrf": "true"})
+calistir("hazirla.py")
+kontrol("Kibana: silinen pano hazirla.py ile geri gelir", kibana_nesnesi("dashboard", PANO) is not None)
+
 # --- Cassandra: keyspace, tablo, anahtar, sıralama, üzerine yazma ---
 kume = Cluster([CASSANDRA], execution_profiles={EXEC_PROFILE_DEFAULT: ExecutionProfile(
     load_balancing_policy=DCAwareRoundRobinPolicy(local_dc="datacenter1"))})
@@ -124,6 +149,7 @@ kontrol("sıfırlama sonrası islem-skorlari yok", not es.indices.exists(index=D
 kontrol("sıfırlama sonrası şablon duruyor", es.indices.exists_index_template(name=SABLON).body)
 kontrol("sıfırlama sonrası ara kayıt yok", not os.path.exists(ARA_KAYIT))
 kontrol("sıfırlama sonrası Cassandra tablosu var ve boş", cass_satir_sayisi() == 0)
+kontrol("sıfırlama sonrası Kibana panosu duruyor", kibana_nesnesi("dashboard", PANO) is not None)
 
 # --- Şablonsuz açılmış dizin: hazirla.py fark edip durmalı; sifirla.py düzeltmeli ---
 es.indices.delete_index_template(name=SABLON)

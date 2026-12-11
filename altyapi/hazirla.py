@@ -1,9 +1,11 @@
-# B1: Canlı akış için Kafka konusunu, Elasticsearch dizin şablonunu ve Cassandra tablosunu kurar
+# B1: Canlı akış için Kafka konusunu, Elasticsearch dizin şablonunu, Cassandra tablosunu ve Kibana panosunu kurar
 # (ANLASMALAR.md Anlaşma 2, 5 ve 5.3). Servisler açıkken, altyapi/ klasöründe:
 #   docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py
-# Tekrar çalıştırmak güvenlidir: var olan konu ve tablo bozulmaz, şablon yeniden yazılır. Şablon yalnız YENİ açılan dizine
-# uygulanır: 'islem-skorlari' dizini şablonsuz açılmışsa (B2 hazirla.py'den önce yazdıysa) betik durur → sifirla.py.
+# Tekrar çalıştırmak güvenlidir: var olan konu ve tablo bozulmaz, şablon ve pano yeniden yazılır (panoda Kibana'da elle
+# yapılan değişiklikler gider). Şablon yalnız YENİ açılan dizine uygulanır: 'islem-skorlari' dizini şablonsuz açılmışsa
+# (B2 hazirla.py'den önce yazdıysa) betik durur → sifirla.py.
 import json, os, sys, time
+import urllib3
 from confluent_kafka.admin import AdminClient, NewTopic
 from elasticsearch import Elasticsearch
 from cassandra.cluster import Cluster, ExecutionProfile, EXEC_PROFILE_DEFAULT
@@ -17,6 +19,9 @@ SABLON = "islem-skorlari-sablonu"
 BURASI = os.path.dirname(os.path.abspath(__file__))
 SABLON_DOSYASI = os.path.join(BURASI, "es", "islem-skorlari-sablonu.json")
 CQL_DOSYASI = os.path.join(BURASI, "cassandra", "islem_skorlari.cql")
+KIBANA = os.environ.get("KIBANA_ADRESI", "http://kibana:5601")
+PANO_DOSYASI = os.path.join(BURASI, "kibana", "pano.ndjson")
+PANO_ADRESI = "http://localhost:5601/app/dashboards#/view/dolandiricilik-pano"
 
 
 def cassandra_kumesi():
@@ -73,6 +78,24 @@ def tabloyu_kur(oturum):
     print("Cassandra: 'dolandiricilik.islem_skorlari' tablosu hazır.")
 
 
+def kibana_hazir(http):
+    r = http.request("GET", f"{KIBANA}/api/status", timeout=5.0)
+    if r.status != 200 or json.loads(r.data)["status"]["overall"]["level"] != "available":
+        raise RuntimeError(f"Kibana durumu: {r.status}")
+
+
+def panoyu_kur(http):
+    # Kibana'nın kendi dışa aktarma dosyası (sürüm bilgili); aynı kimlikli nesnelerin üzerine yazılır.
+    with open(PANO_DOSYASI, "rb") as f:
+        r = http.request("POST", f"{KIBANA}/api/saved_objects/_import?overwrite=true",
+                         fields={"file": ("pano.ndjson", f.read(), "application/ndjson")},
+                         headers={"kbn-xsrf": "true"}, timeout=60.0)
+    sonuc = json.loads(r.data)
+    if r.status != 200 or not sonuc.get("success"):
+        sys.exit(f"HATA: Kibana panosu yüklenemedi (HTTP {r.status}): {json.dumps(sonuc, ensure_ascii=False)[:500]}")
+    print(f"Kibana: pano yüklendi ({sonuc['successCount']} nesne): {PANO_ADRESI}")
+
+
 if __name__ == "__main__":
     admin = AdminClient({"bootstrap.servers": KAFKA})
     bekle("Kafka", lambda: admin.list_topics(timeout=5))
@@ -83,4 +106,7 @@ if __name__ == "__main__":
     kume = cassandra_kumesi()
     tabloyu_kur(bekle("Cassandra", kume.connect, sure_sn=120))
     kume.shutdown()
+    http = urllib3.PoolManager()
+    bekle("Kibana", lambda: kibana_hazir(http), sure_sn=120)
+    panoyu_kur(http)
     print("Hazır.")

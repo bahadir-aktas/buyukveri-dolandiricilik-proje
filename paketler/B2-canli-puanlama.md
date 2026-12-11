@@ -1,6 +1,6 @@
 # B2 — Canlı puanlama: rol paketi
 
-**Sürüm:** 2026-12-10 (yeni: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-11 (yeni: hazır Kibana panosu, Görev B2-5 ve B2-7'nin Tuzaklar kısmında; 2026-12-10: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 > **2026-12-10'dan önce başladıysanız:** (1) depoyu güncelleyin; (2) imajı yeniden derleyip test edin (`altyapi/KURULUM.md` Adım 4; ~1 dk); (3) servisleri açıp `hazirla.py`'yi bir kez çalıştırın (KURULUM Adım 6; Cassandra tablosunu kurar); (4) ChatGPT Projenizdeki `ANLASMALAR.md`, bu dosya ve `akis/puanlama.py`'yi yenileyin. Yaptığınız işler geçerli kalır; yeni iş yalnız Görev B2-4b ve B2-5 adım 1'deki küçük ek. B2-5'i bitirdiyseniz `test_b2_5` artık Cassandra'yı da sınar: B2-4b'den sonra yeniden çalıştırın.
 
@@ -284,6 +284,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 - Akışı ara kaydı silmeden ama Kafka'yı sıfırlayarak başlatmak (ya da tersi): geçmiş yanlış olur. Her zaman `sifirla.py` (ikisini birlikte yapar).
 - İlk parti büyüktür (18.655 ısınma işlemi): birkaç on saniye sürer ve Spark "falling behind" uyarısı yazar; normaldir.
 - Ctrl+C sonrası günlükte `py4j` / `reentrant call` uyarıları görülebilir; kapanış gürültüsüdür, zararsızdır.
+- Kibana'da kendi panonuzu kurmanıza gerek yok: `hazirla.py` hazır canlı panoyu kurar (adres: `altyapi/KURULUM.md` Adım 6). Pano son 15 dakikayı gösterir, 5 sn'de bir yenilenir. Panoda Kibana'dan elle yaptığınız değişiklikler `hazirla.py` yeniden çalışınca silinir; pano B1'in işidir, değişiklik isteğini B1'e iletin.
 
 ---
 
@@ -321,6 +322,9 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 4. Sonuç tablosunu B1 ile paylaşın: demo için en yüksek hız, **p95 gecikme ≤ 5 sn** ve Spark "falling behind" uyarısı yok şartıyla seçilir (varsayılan 1440 hızda test döneminin tamamı ~42 dk sürer; sunum 10 dk).
 
 **Kontrol / bitti şartı:** Test başarılı; `gecikme.csv`'de en az 4 hız; seçilen demo hızı ve gerekçesi teslim notunda.
+
+**Tuzaklar:**
+- Gecikmeyi Kibana panosu kapalıyken ölçmek: demoda pano açık olacak ve pano açıkken gecikme daha yüksek çıkıyor (B1'in ölçümü, hız 5000'de p95: pano kapalı 7,3 sn, açık 11,4 sn; `rapor_notlari/B1.md`). Ölçümleri pano bir tarayıcı sekmesinde açıkken yapın.
 
 ---
 

@@ -1,4 +1,4 @@
-# Kurulum (Taslak 2, 2026-12-10: Cassandra ve imaj sürüm 2)
+# Kurulum (Taslak 3, 2026-12-11: Kibana panosu)
 
 Bu belge, proje ortamını kendi bilgisayarınızda kurmayı anlatır. Herkes aynı Docker imajını kullanır; Spark, Java ya da Python'u bilgisayarınıza ayrıca kurmayın (sürüm farkı modeli açılmaz yapar).
 
@@ -83,7 +83,7 @@ Cassandra'daki kayıtlara bakmak için: `docker compose exec cassandra cqlsh` (�
 
 Durdurmak için: `docker compose --profile canli stop` (veriler kalır).
 
-İlk kurulumda bir kez (tekrar çalıştırmak zararsız; imaj sürüm 2'ye geçince de bir kez): Kafka'da `islemler` konusunu (3 bölüm), Elasticsearch'te `islem-skorlari-sablonu` dizin şablonunu ve Cassandra'da `dolandiricilik.islem_skorlari` tablosunu kurar.
+İlk kurulumda bir kez (tekrar çalıştırmak zararsız; imaj sürüm 2'ye geçince ve pano güncellenince de bir kez): Kafka'da `islemler` konusunu (3 bölüm), Elasticsearch'te `islem-skorlari-sablonu` dizin şablonunu, Cassandra'da `dolandiricilik.islem_skorlari` tablosunu ve Kibana'da canlı panoyu (`altyapi/kibana/pano.ndjson`) kurar. Panoda Kibana'dan elle yaptığınız değişiklikler bu komutla silinir.
 
 ```
 docker compose --profile canli run --rm spark python3 /proje/altyapi/hazirla.py
@@ -100,6 +100,8 @@ Sonra B2 başlatılır, ardından gönderici. Gönderici önce ısınmayı (eği
 ```
 docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py
 ```
+
+Canlı pano: http://localhost:5601/app/dashboards#/view/dolandiricilik-pano (son 15 dakikayı gösterir, 5 sn'de bir yenilenir; kayıt görünmüyorsa sağ üstten zaman aralığını genişletin).
 
 Kısa deneme için: `... gonderici.py --en-fazla 500` (yalnız ilk 500 test işlemi). Durdurmak: Ctrl+C; yarıda kalan gönderim devam ettirilmez, sıfırlamayla baştan başlanır. Göndericinin testi (sıfırlama yapar!): `docker compose --profile canli run --rm spark python3 /proje/gonderici/test_gonderici.py`. Altyapının doğru kurulduğunu sınamak için (sıfırlama yapar!): `docker compose --profile canli run --rm spark python3 /proje/altyapi/test_altyapi.py` → son satır `SONUÇ: BAŞARILI`.
 
@@ -120,4 +122,5 @@ Kısa deneme için: `... gonderici.py --en-fazla 500` (yalnız ilk 500 test işl
 | Spark yazarken "Mkdirs failed" / "Permission denied" (Windows) | Klasörü Docker oluşturmuş (örn. compose'a iç içe ek bağlama eklenince); Docker'ın oluşturduğu klasörlere konteyner yazamaz. Klasörleri Gezgin'den ya da JupyterLab'den oluşturun. Düzeltme: `docker compose run --rm -u root spark chmod 777 /proje/<klasör>` |
 | `up --wait` Cassandra'da uzun bekliyor ya da "unhealthy" | Cassandra ~1 dk'da açılır; bellek azsa daha geç. `docker compose logs cassandra` son satırlarına bakın; Docker belleği 10 GB mı (Adım 2)? |
 | `hazirla.py` "Cassandra 120 sn içinde yanıt vermedi" | Cassandra henüz açılmadı: `docker compose --profile canli up -d --wait` bitince yeniden çalıştırın. |
+| `hazirla.py` "Kibana 120 sn içinde yanıt vermedi" ya da "Kibana panosu yüklenemedi" | Kibana henüz açılmadı ya da bellek yetmedi: `docker compose ps` ile `kibana` servisinin "healthy" olduğuna bakın, sonra yeniden çalıştırın. |
 | Spark "Java heap space" ya da konteyner kendiliğinden kapanıyor | Bellek yetmiyor: Docker'a ayrılan belleği kontrol edin (Adım 2), açık Spark oturumlarını kapatın. Konteyner kapandıysa yeniden başlatın: `docker compose up -d` (B tarafı: `docker compose --profile canli up -d --wait`). |

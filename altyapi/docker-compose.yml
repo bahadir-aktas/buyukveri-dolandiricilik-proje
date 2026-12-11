@@ -1,4 +1,4 @@
-# Proje servisleri (B1). Sürüm: Taslak 2 (2026-12-10: Cassandra eklendi).
+# Proje servisleri (B1). Sürüm: Taslak 3 (2026-12-11: Kibana uyarıları kapalı; 2026-12-10: Cassandra eklendi).
 # Bu dosya depodaki altyapi/ klasöründe durur; konteynerdeki /proje = deponun kök klasörü (..).
 #
 # Kullanım (komutlar altyapi/ klasöründe çalıştırılır):
@@ -98,6 +98,10 @@ services:
     ports: ["127.0.0.1:5601:5601"]
     environment:
       ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      # Demoda ekranı kaplayan iki uyarı kapalı: kullanım verisi bandı ve "güvenlik kapalı" kutusu (güvenlik bilerek kapalı, yalnız 127.0.0.1).
+      TELEMETRY_OPTIN: "false"
+      TELEMETRY_ALLOWCHANGINGOPTINSTATUS: "false"
+      SECURITY_SHOWINSECURECLUSTERWARNING: "false"
     depends_on:
       elasticsearch: {condition: service_healthy}
     mem_limit: 1536m
