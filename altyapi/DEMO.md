@@ -80,7 +80,7 @@ Yasak: demo sırasında `test_altyapi.py` ya da `test_gonderici.py` çalıştır
 
 | Tarih | Bilgisayar | Akış / model | Hız | Sonuç |
 |---|---|---|---|---|
-| 2026-12-11 | Windows (Ryzen 5 3600, Docker 10 GB) | B2'nin akışı hazır olmadığı için aynı girdi/çıktılı deneme akışı; deneme modeli | 2000, `--en-fazla 12000 --bekle 60` | Sorunsuz. 12.000 / 12.000 kayıt ES'de ve Cassandra'da; 529 alarm; gecikme medyan 2,5 sn, p95 3,7 sn (pano açık). |
+| 2026-12-11 | Windows (Ryzen 5 3600, Docker 10 GB) | B2'nin akışı hazır olmadığı için aynı girdi/çıktılı deneme akışı; deneme modeli | 2000, `--en-fazla 12000 --bekle 60` | Sorunsuz. 12.000 / 12.000 kayıt ES'de ve Cassandra'da; 529 alarm; gecikme medyan 2,5 sn, p95 3,7 sn (pano tarayıcıda açıldı; sekmenin ön planda kaldığı denetlenmedi). |
 
 Adım süreleri (2026-12-11 provası):
 
