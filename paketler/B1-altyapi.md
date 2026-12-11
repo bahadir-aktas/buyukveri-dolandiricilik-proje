@@ -305,7 +305,6 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 
 | Belirti | Ne yapılır |
 |---|---|
-| `test_altyapi.py` "konu boş" ya da mesaj sayısı kontrollerinde 2 HATA, geri kalan OK | Kafka konusunda önceki denemeden mesaj kalmış (test konunun boş başladığını varsayar): `sifirla.py --evet`, sonra testi yeniden çalıştırın |
 | `test_gonderici.py` "islemler konusu yok" | Konu silinmiş, yeniden açılmamış: `hazirla.py`, sonra test |
 | `up --wait` Cassandra'da uzun bekliyor / "unhealthy" | Cassandra ~1 dk'da açılır; `docker compose logs cassandra`; Docker belleği 10 GB mı? |
 | `hazirla.py` "Kibana 120 sn içinde yanıt vermedi" / "Kibana panosu yüklenemedi" | `docker compose ps` ile `kibana` "healthy" olunca yeniden çalıştırın |

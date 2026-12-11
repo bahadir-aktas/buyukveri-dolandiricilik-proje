@@ -131,15 +131,18 @@ kontrol("bir kartın işlemleri en yeni üstte", [r.transactionid for r in kart]
 def cass_satir_sayisi(): return cs.execute(f"SELECT COUNT(*) FROM {KEYSPACE}.{TABLO}").one()[0]
 
 # --- sifirla.py: onaysız çalışmamalı, onayla her şeyi temizlemeli ---
+# Konu önceki denemeden dolu kalmış olabilir: beklenen sayı, yazmadan önceki sayı + 10.
+onceki = mesaj_sayisi()
 p = Producer({"bootstrap.servers": KAFKA})
 for i in range(10): p.produce(KONU, key=str(i), value=json.dumps({"i": i}))
 p.flush()
+beklenen_mesaj = onceki + 10
 os.makedirs(ARA_KAYIT + "/offsets", exist_ok=True); open(ARA_KAYIT + "/offsets/0", "w").write("x")
-kontrol("sıfırlama öncesi Kafka'da mesaj var", mesaj_sayisi() == 10, str(mesaj_sayisi()))
+kontrol("sıfırlama öncesi Kafka'da mesaj var", mesaj_sayisi() == beklenen_mesaj, f"{mesaj_sayisi()} / {beklenen_mesaj}")
 
 r = subprocess.run([sys.executable, os.path.join(BURASI, "sifirla.py")], capture_output=True, text=True)
 kontrol("sifirla.py onaysız çalışmaz (çıkış kodu ≠ 0)", r.returncode != 0)
-kontrol("onaysız çalışınca hiçbir şey silinmez", mesaj_sayisi() == 10 and os.path.exists(ARA_KAYIT) and es.indices.exists(index=DIZIN).body
+kontrol("onaysız çalışınca hiçbir şey silinmez", mesaj_sayisi() == beklenen_mesaj and os.path.exists(ARA_KAYIT) and es.indices.exists(index=DIZIN).body
         and cass_satir_sayisi() == 2)
 
 calistir("sifirla.py", "--evet")
