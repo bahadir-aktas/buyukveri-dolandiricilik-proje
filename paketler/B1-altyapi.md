@@ -97,7 +97,7 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 | B1-5 | Mac doğrulaması | Kalan |
 | B1-6 | Demo hızı (B2-7 ile) | Kalan; B2-7'yi bekler |
 | B1-7 | Ekip teslimlerinin kontrolü ve birleştirme | Sürekli |
-| B1-8 | Demo senaryosu, prova ve yedekler | Kalan; B2-5 ve A2'nin asıl modelini bekler |
+| B1-8 | Demo senaryosu, prova ve yedekler | Senaryo taslağı yazıldı ve Windows'ta deneme modeliyle prova edildi (`altyapi/DEMO.md`); asıl prova ve yedekler B2-5 ve A2'nin asıl modelini bekler |
 
 **Testler** (hepsi `altyapi/` klasöründe; son satır `SONUÇ: BAŞARILI` olmalı):
 
@@ -270,7 +270,7 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 **Ne zaman:** B2'nin akışı (B2-5) ve A2'nin asıl modeli (`modeller/v1/`) hazır olunca; hız için B1-6.
 
 **Yapılacaklar:**
-1. **Senaryo:** `altyapi/DEMO.md`'yi yazın: kısa açılış cümlesi; demodan **önce** yapılacaklar (servisleri aç, `hazirla.py`, `sifirla.py --evet`, panoyu tarayıcıda aç, terminalleri yerleştir); demo **sırasında** sırayla: akışı başlat → göndericiyi `--bekle` ile başlat (ısınma bitince test işlemleri akar) → Kibana'da sayıların artması ve alarmlar → son alarmlardan bir `kart_id` seçip kartın geçmişini Cassandra'dan sorgulama (`ANLASMALAR.md` 5.3'teki örnek) → kapanış. Her adım için kopyala-yapıştır komut ve ekranda ne görüneceği. Süre hedefi: canlı kısım en fazla ~4 dk.
+1. **Senaryo:** `altyapi/DEMO.md`'nin Taslak 1'i hazır ve komutları Windows'ta denendi; B2'nin akış komutuna, seçilen hıza ve demo bilgisayarına göre güncelleyin. Taslakta akış, açılışı ~20 sn sürdüğü için demodan önce başlatılır; demo göndericiyle başlar. Senaryonun içeriği: kısa açılış cümlesi; demodan **önce** yapılacaklar (servisleri aç, `hazirla.py`, `sifirla.py --evet`, akışı başlat, panoyu tarayıcıda aç, terminalleri yerleştir); demo **sırasında** sırayla: göndericiyi `--bekle` ile başlat (ısınma bitince test işlemleri akar) → Kibana'da sayıların artması ve alarmlar → son alarmlardan bir `kart_id` seçip kartın geçmişini Cassandra'dan sorgulama (`ANLASMALAR.md` 5.3'teki örnek) → kapanış. Her adım için kopyala-yapıştır komut ve ekranda ne görüneceği. Süre hedefi: canlı kısım en fazla ~4 dk.
 2. **Prova:** Demo bilgisayarında, A2'nin asıl modeliyle ve seçilen hızla senaryoyu baştan sona en az bir kez uygulayın; her adımın süresini ve aksaklıkları `DEMO.md`'ye not edin.
 3. **Yedekler** (provada, gerçek modelle): `altyapi/demo_yedek/` klasörüne ekran görüntüleri: panonun tamamı (birkaç dakika akıştan sonra), son alarmlar tablosu, model sonucu tablosu (doğru/yanlış alarm), Cassandra sorgusunun çıktısı. Dosya adları sıralı ve açıklayıcı (`01_pano_genel.png`, `02_son_alarmlar.png`, …). Görüntülerde kişisel bilgi (masaüstü, sekme adları, bildirimler) olmasın.
 4. **B tarafının ölçümleri yeniden:** `rapor_notlari/B1.md`'deki "Canlı akış sırasında bellek" ve "Pano açıkken bellek ve gecikme" notları B2'nin kodu yazılmadan yapıldı; provada B2'nin gerçek akışıyla aynı ölçümleri tekrarlayıp notlara "tekrar" satırı ekleyin.
