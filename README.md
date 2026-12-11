@@ -24,7 +24,7 @@ Depodaki diğer belgeler çoğunlukla ChatGPT içindir (siz onları ChatGPT Proj
 | `ortak/` | A2 | `ozellikler.py` (davranış özellikleri; B2 de kullanır) |
 | `model_egitimi/` | A2 | Model eğitim defteri ve grafikleri |
 | `modeller/` | A2 | Kaydedilen modeller (`v0/`, `v1/`, ...) |
-| `altyapi/` | B1 | Docker compose, Spark imajı, kurulum/sıfırlama betikleri, Elasticsearch şablonu |
+| `altyapi/` | B1 | Docker compose, Spark imajı, kurulum/sıfırlama betikleri, Elasticsearch şablonu, Cassandra tablosu, Kibana panosu |
 | `gonderici/` | B1 | İşlemleri Kafka'ya gönderen program |
 | `akis/` | B2 | Canlı puanlama programı |
 | `rapor_notlari/` | Herkes | Teknik rapor notları (iş, karar, ölçüm) |

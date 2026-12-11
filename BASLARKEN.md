@@ -41,7 +41,7 @@ Projenin ne yaptığını ve hangi klasörün hangi role ait olduğunu anlatır 
 |---|---|---|
 | A1 | Ham veriyi temizler, böler, temiz veri dosyalarını üretir | `paketler/A1-veri.md` |
 | A2 | Davranış özelliklerini hesaplar, modeli eğitir ve değerlendirir | `paketler/A2-model.md` |
-| B1 | Docker, Kafka, Elasticsearch, Kibana, Cassandra altyapısı ve demo | `paketler/B1-altyapi.md` (hazırlanıyor; gelene kadar yalnız adım 1–6) |
+| B1 | Docker, Kafka, Elasticsearch, Kibana, Cassandra altyapısı ve demo | `paketler/B1-altyapi.md` |
 | B2 | Canlı akışta işlemleri puanlar | `paketler/B2-canli-puanlama.md` |
 
 Paketinizin **1. bölümünü** ("Rol bir bakışta") okuyun; en üstteki **"Bu rolde ne yapacaksınız"** paragrafı işinizi sade dille anlatır. Ardından tablo: ne yaparsınız, neyi yapmazsınız, kimi beklersiniz. **0. bölümü şimdilik atlayın**; adım 7'de döneceğiz.
@@ -126,14 +126,14 @@ Herkes ilk gün başlar. Ama bazı görevler başka bir rolün çıktısına iht
 | A2 | `ortak/ozellikler.py` | A2-2 | B2 | B2-6 (o zamana kadar kendi geçici sürümüyle çalışır) |
 | A2 | `modeller/v0/` (deneme amaçlı ilk model) | A2-3 | B2 | B2-5, B2-6 |
 | A2 | `modeller/v1/` (asıl model) | A2-7 | B2, demo | B2-6 son ölçüm, demo |
-| B2 | Elasticsearch'e yazılan kayıtlar | B2-5 | B1 | Kibana panosu |
+| B2 | Elasticsearch'e yazılan kayıtlar | B2-5 | B1 | Mac'te akışla ölçüm (B1-5), demo provası (B1-8) |
 | B2 | Gecikme ölçümü (`akis/sonuclar/gecikme.csv`) | B2-7 | B1 | Demo hızının seçimi |
 
 **Beklerken ne yapılır:**
 - **A1:** kimseyi beklemez. **Önce A1-5'e kadar gidip erken teslimi yapın: bu gecikirse ekibin bütün gerçek veri işleri gecikir.** A1-4'te (sütun seçimi) takılırsanız önerilen listeyle devam edin; iyileştirme sonra yapılabilir.
 - **A2:** A2-0, A2-1 (ham veriyle), A2-2.
 - **B2:** B2-0, B2-1, B2-2, B2-3'ün testi, B2-4 (testler kendi küçük örnek verisini üretir).
-- **B1:** altyapı hazır; Kibana panosu ve demo hızı B2'yi bekler.
+- **B1:** altyapı ve Kibana panosu hazır; Mac doğrulamasının ilk yarısı (B1-5) hemen yapılabilir. Demo hızı (B1-6) B2'nin gecikme ölçümünü, demo provası (B1-8) B2'nin akışını ve A2'nin asıl modelini bekler.
 
 **Erken teslim nasıl yapılır (A1):** adım 11'deki yolla. Defter `veri_hazirlama/`, `sema.json` ve `sutun_sozlugu.md` `veri/temiz/` klasörüne yüklenir; sonra ekip grubunda duyurulur.
 
