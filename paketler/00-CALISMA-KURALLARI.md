@@ -2,7 +2,7 @@
 
 **Sürüm:** 2026-12-05 · `ANLASMALAR.md` Taslak 5.3 ve Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
-Bu dosya, her rolün ChatGPT Projesine yüklediği dosyalardan biridir (her rol en az şu üçünü yükler; B2 ayrıca iskelet kod dosyalarını, kendi paketinin 0. bölümüne göre):
+Bu dosya, her rolün ChatGPT Projesine yüklediği dosyalardan biridir (her rol en az şu üçünü yükler; B1 ayrıca kurulum ve servis dosyalarını, B2 ayrıca iskelet kod dosyalarını, kendi paketinin 0. bölümüne göre):
 1. `ANLASMALAR.md` — parçalar arası adlar ve biçimler (tek doğru kaynak)
 2. `paketler/00-CALISMA-KURALLARI.md` — bu dosya: nasıl çalışılır
 3. `paketler/<ROL>.md` — rolün görevleri (A1-veri.md, A2-model.md, B1-altyapi.md, B2-canli-puanlama.md)
