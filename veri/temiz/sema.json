@@ -1,0 +1,635 @@
+{
+  "surum": "1",
+  "kaynak_sha256": {
+    "train_transaction.csv.zip": "d426943b810094085d572023df5e7d52e57d67f6e40d087bd88a3ebeae0b6c4a",
+    "train_identity.csv.zip": "b016d986538f4ce34b006e734d172bbf4ed987e984db66fa65d1618b86f40ff0"
+  },
+  "egitim_satir": 472432,
+  "test_satir": 118108,
+  "sinir": {
+    "son_egitim_TransactionDT": 12192842,
+    "son_egitim_TransactionID": 3459431
+  },
+  "sutunlar": [
+    {
+      "ad": "TransactionID",
+      "tur": "long",
+      "zorunlu": true
+    },
+    {
+      "ad": "TransactionDT",
+      "tur": "long",
+      "zorunlu": true
+    },
+    {
+      "ad": "olay_zamani",
+      "tur": "timestamp",
+      "zorunlu": true
+    },
+    {
+      "ad": "isFraud",
+      "tur": "int",
+      "zorunlu": true
+    },
+    {
+      "ad": "TransactionAmt",
+      "tur": "double",
+      "zorunlu": true
+    },
+    {
+      "ad": "ProductCD",
+      "tur": "string",
+      "zorunlu": true
+    },
+    {
+      "ad": "card1",
+      "tur": "double",
+      "zorunlu": true
+    },
+    {
+      "ad": "card2",
+      "tur": "double",
+      "zorunlu": true
+    },
+    {
+      "ad": "card3",
+      "tur": "double",
+      "zorunlu": true
+    },
+    {
+      "ad": "card4",
+      "tur": "string",
+      "zorunlu": true
+    },
+    {
+      "ad": "card5",
+      "tur": "double",
+      "zorunlu": true
+    },
+    {
+      "ad": "card6",
+      "tur": "string",
+      "zorunlu": true
+    },
+    {
+      "ad": "addr1",
+      "tur": "double",
+      "zorunlu": true
+    },
+    {
+      "ad": "kart_id",
+      "tur": "string",
+      "zorunlu": true
+    },
+    {
+      "ad": "addr2",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "P_emaildomain",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "C1",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C2",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C3",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C4",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C5",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C6",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C7",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C8",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C9",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C10",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C11",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C12",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C13",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "C14",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "D1",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "D4",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "D10",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "D15",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "M1",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M2",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M3",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M4",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M5",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M6",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M7",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M8",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "M9",
+      "tur": "string",
+      "zorunlu": false
+    },
+    {
+      "ad": "V95",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V96",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V97",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V98",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V99",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V100",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V101",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V102",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V103",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V104",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V105",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V106",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V107",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V108",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V109",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V110",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V111",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V112",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V113",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V114",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V115",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V116",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V117",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V118",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V119",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V120",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V121",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V122",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V123",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V124",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V125",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V126",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V127",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V128",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V129",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V130",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V131",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V132",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V133",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V134",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V135",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V136",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V137",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V279",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V280",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V281",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V282",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V283",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V284",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V285",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V286",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V287",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V288",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V289",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V290",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V293",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V294",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V296",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V297",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V298",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V299",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V300",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V301",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V303",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V304",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V305",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V306",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V307",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V308",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V309",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V310",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V311",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V312",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V313",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V314",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V315",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V316",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V317",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V318",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V319",
+      "tur": "double",
+      "zorunlu": false
+    },
+    {
+      "ad": "V320",
+      "tur": "double",
+      "zorunlu": false
+    }
+  ]
+}
