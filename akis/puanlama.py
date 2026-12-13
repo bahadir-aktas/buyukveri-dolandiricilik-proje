@@ -307,7 +307,11 @@ def parti_isleyici(model, model_bilgisi: dict, es) -> Callable[[DataFrame, int],
         parti = parti_df.persist()          # parti birden çok kez kullanılır; yoksa durumlu aşama yeniden çalışabilir
         try:
             bozuk = parti.where(F.col("bozuk")).count()
-            puanli = puanla(parti, model, model_bilgisi).persist()   # ES ve Cassandra için iki kez kullanılır
+            # Yalnız yazılacak alanlar seçilir: 124 veri sütunu ve modelin ara vektörleri toPandas'ı ve önbelleği
+            # büyütüyordu (ölçüm 2026-12-13: hız 1440'ta p95 4,7 sn, 19 "falling behind"). ES ve Cassandra için iki kez kullanılır.
+            hesaplanan = ("islenme_zamani", "gecikme_ms")
+            puanli = puanla(parti, model, model_bilgisi)
+            puanli = puanli.select(*[a for a in ES_ALANLARI if a in puanli.columns and a not in hesaplanan]).persist()
             try:
                 an = datetime.now(timezone.utc)                     # partide BİR KEZ: iki depoda aynı islenme_zamani
                 pdf = puanli.toPandas()
