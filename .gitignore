@@ -19,5 +19,7 @@ __pycache__/
 spark-warehouse/
 metastore_db/
 derby.log
-akis/deneme_modeli/
+# B2 deneme modeli: eğitilmiş model depoya gitmez, eğiten betik gider (Mac'te yeniden eğitilebilsin; 2026-12-13).
+akis/deneme_modeli/*
+!akis/deneme_modeli/egit.py
 teslim_notlari.txt

@@ -1,6 +1,6 @@
 # B2 — Canlı puanlama: rol paketi
 
-**Sürüm:** 2026-12-11, düzeltme 1 (Görev B2-7: "falling behind" şartı ilk iki test partisini dışarıda bırakır; pano etkisi tek ölçüm olarak yazıldı; önceki: hazır Kibana panosu, Görev B2-5 ve B2-7'nin Tuzaklar kısmında; 2026-12-10: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
+**Sürüm:** 2026-12-13, düzeltme 2 (deneme modelinin `egit.py`'si artık depoya gider, eğitilmiş model gitmez; önceki, 2026-12-11 düzeltme 1: Görev B2-7: "falling behind" şartı ilk iki test partisini dışarıda bırakır; pano etkisi tek ölçüm olarak yazıldı; önceki: hazır Kibana panosu, Görev B2-5 ve B2-7'nin Tuzaklar kısmında; 2026-12-10: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
 > **2026-12-10'dan önce başladıysanız:** (1) depoyu güncelleyin; (2) imajı yeniden derleyip test edin (`altyapi/KURULUM.md` Adım 4; ~1 dk); (3) servisleri açıp `hazirla.py`'yi bir kez çalıştırın (KURULUM Adım 6; Cassandra tablosunu kurar); (4) ChatGPT Projenizdeki `ANLASMALAR.md`, bu dosya ve `akis/puanlama.py`'yi yenileyin. Yaptığınız işler geçerli kalır; yeni iş yalnız Görev B2-4b ve B2-5 adım 1'deki küçük ek. B2-5'i bitirdiyseniz `test_b2_5` artık Cassandra'yı da sınar: B2-4b'den sonra yeniden çalıştırın.
 
@@ -209,7 +209,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 2. `surum_kontrol`: `sema_surumu` ↔ `sema["surum"]`, `ozellik_surumu` ↔ `OZELLIK_SURUMU`; uyuşmazsa iki değeri de yazan `ValueError` (akış başlamaz).
 3. `puanla`: yalnız `isinma = false` ve `bozuk = false`; `isFraud` → `gercek_etiket` (int) olarak ayrılır, modele verilmez; `skor = vector_to_array("olasilik")[1]`; `esik`, `alarm = skor >= esik`, `model_surumu` `model_bilgisi`'nden.
 4. **Uçtan uca test için deneme modeli** (A2'nin v0'ı gelene kadar; başarısı önemsiz, yalnız akış için):
-   - Betik: `akis/deneme_modeli/egit.py`; çıktı `akis/deneme_modeli/model/` ve `akis/deneme_modeli/model_bilgisi.json`. Bu klasör `.gitignore`'da (depoya gitmez).
+   - Betik: `akis/deneme_modeli/egit.py`; çıktı `akis/deneme_modeli/model/` ve `akis/deneme_modeli/model_bilgisi.json`. Betik depoya gider (başka bilgisayarda yeniden eğitilebilsin); eğitilmiş model ve `model_bilgisi.json` `.gitignore`'da (depoya gitmez).
    - Veri (A1'in verisi gerekir, Görev B2-0 adım 3): eğitim döneminin **son ~50 bin satırı** (Anlaşma 4.1'deki v0 önerisi); geçici `ozellik_hesapla` ile `groupBy("kart_id").applyInPandas(...)`.
    - Girdi sütunları (öneri): `ProductCD`, `card4`, `card6` (kategorik) ve `TransactionAmt`, `C1`, `C13`, `D1` + 5 özellik (sayısal). Bunlardan biri `sema.json`'da yoksa (A1 seçmediyse) atlayın. Yasak girdiler Anlaşma 4.2.
    - Pipeline: `StringIndexer(handleInvalid="keep")` → `OneHotEncoder(handleInvalid="keep")` → `Imputer` → `VectorAssembler` → `LogisticRegression(labelCol=..., probabilityCol="olasilik", predictionCol="tahmin")`; etiket `isFraud`'un double hali.
@@ -339,7 +339,7 @@ Yanıt dili Türkçe; kod içindeki adlar belgelerdeki gibi.
 | `rapor_notlari/B2.md` | (önerilir; final rapor bu notlardan yazılır) her görev için iş notu; karar ve ölçüm notları |
 | Teslim notu | Test çıktıları, seçilen demo hızı, bilinen sınırlar (`00-CALISMA-KURALLARI.md` Bölüm 6) |
 
-Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/`, `veri/`, `ara_kayit/`.
+Gönderilmeyenler: geçici `ortak/ozellikler.py`, `akis/deneme_modeli/` içindeki eğitilmiş model (`egit.py` hariç; o gönderilir), `veri/`, `ara_kayit/`.
 
 ---
 

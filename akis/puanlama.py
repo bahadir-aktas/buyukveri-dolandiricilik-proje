@@ -8,7 +8,7 @@
 #   docker compose --profile canli run --rm spark python3 /proje/akis/puanlama.py
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Callable, Iterator
 
 import pandas as pd
@@ -303,7 +303,25 @@ def parti_isleyici(model, model_bilgisi: dict, es) -> Callable[[DataFrame, int],
     an = şimdi (UTC); toPandas (parti küçüktür) → es_belgeleri(pdf, an) → es_yaz;
     cassandra_satirlari(puanli, an) → cassandra_yaz; unpersist (ikisi de); kısa özet yaz (parti_no, işlem, alarm, bozuk).
     """
-    raise NotImplementedError("B2: Görev B2-5")
+    def isle(parti_df: DataFrame, parti_no: int) -> None:
+        parti = parti_df.persist()          # parti birden çok kez kullanılır; yoksa durumlu aşama yeniden çalışabilir
+        try:
+            bozuk = parti.where(F.col("bozuk")).count()
+            puanli = puanla(parti, model, model_bilgisi).persist()   # ES ve Cassandra için iki kez kullanılır
+            try:
+                an = datetime.now(timezone.utc)                     # partide BİR KEZ: iki depoda aynı islenme_zamani
+                pdf = puanli.toPandas()
+                if len(pdf):                                        # yalnız ısınmadan oluşan partide yazılacak kayıt yok
+                    es_yaz(es, es_belgeleri(pdf, an))
+                    cassandra_yaz(cassandra_satirlari(puanli, an))
+                alarm = int(pdf["alarm"].sum()) if len(pdf) else 0
+                print(f"parti {parti_no}: {len(pdf)} işlem, {alarm} alarm, {bozuk} bozuk", flush=True)
+            finally:
+                puanli.unpersist()
+        finally:
+            parti.unpersist()
+
+    return isle
 
 
 def akisi_baslat(spark: SparkSession) -> StreamingQuery:
@@ -312,7 +330,25 @@ def akisi_baslat(spark: SparkSession) -> StreamingQuery:
     writeStream.foreachBatch(parti_isleyici(...)).option("checkpointLocation", ARA_KAYIT).trigger(processingTime=TETIK).
     Başlamadan önce: sema_oku, model_yukle, surum_kontrol (uyuşmazsa başlamaz).
     """
-    raise NotImplementedError("B2: Görev B2-5")
+    from elasticsearch import Elasticsearch
+    from ortak.ozellikler import OZELLIK_SURUMU
+
+    sema = sema_oku()
+    model, model_bilgisi = model_yukle(MODEL_KLASORU)
+    surum_kontrol(model_bilgisi, sema, OZELLIK_SURUMU)
+    es = Elasticsearch(ES_ADRESI)                       # istemci bir kez oluşturulur, her partide kullanılır
+
+    kafka = (spark.readStream.format("kafka")
+             .option("kafka.bootstrap.servers", KAFKA_ADRESI)
+             .option("subscribe", KONU)
+             .option("startingOffsets", "earliest")
+             .load())
+    akis = ozellik_ekle(mesajlari_coz(kafka, sema))
+    return (akis.writeStream
+            .foreachBatch(parti_isleyici(model, model_bilgisi, es))
+            .option("checkpointLocation", ARA_KAYIT)
+            .trigger(processingTime=TETIK)
+            .start())
 
 
 def main() -> None:
