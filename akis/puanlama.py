@@ -6,14 +6,18 @@
 #
 # Çalıştırma (servisler açık, sifirla.py yapılmış; altyapi/ klasöründe):
 #   docker compose --profile canli run --rm spark python3 /proje/akis/puanlama.py
+import json
 import os
 from datetime import datetime
 from typing import Callable, Iterator
 
 import pandas as pd
 from pyspark.sql import DataFrame, SparkSession
+from pyspark.sql import functions as F
 from pyspark.sql.streaming import StreamingQuery
-from pyspark.sql.types import StructType
+from pyspark.sql.types import (
+    BooleanType, DoubleType, IntegerType, LongType, StringType, StructType, TimestampType,
+)
 
 # --- Sabitler (ANLASMALAR.md; ortam değişkeniyle yalnız testler değiştirir) ---
 KAFKA_ADRESI = os.environ.get("KAFKA_ADRESI", "kafka:29092")
@@ -40,7 +44,8 @@ ES_ALANLARI = [
 
 def sema_oku(klasor: str = VERI_KLASORU) -> dict:
     """<klasor>/sema.json'ı okur ve sözlük olarak döndürür."""
-    raise NotImplementedError("B2: Görev B2-1")
+    with open(os.path.join(klasor, "sema.json"), encoding="utf-8") as dosya:
+        return json.load(dosya)
 
 
 def json_semasi(sema: dict) -> StructType:
@@ -50,7 +55,19 @@ def json_semasi(sema: dict) -> StructType:
     string→StringType, timestamp→TimestampType), sonra gonderim_zamani (TimestampType) ve isinma (BooleanType).
     Bilinmeyen bir tur → ValueError.
     """
-    raise NotImplementedError("B2: Görev B2-1")
+    turler = {
+        "long": LongType(), "int": IntegerType(), "double": DoubleType(),
+        "string": StringType(), "timestamp": TimestampType(),
+    }
+    sonuc = StructType()
+    for sutun in sema["sutunlar"]:
+        tur = sutun["tur"]
+        if tur not in turler:
+            raise ValueError(f"Bilinmeyen sütun türü: {tur}")
+        sonuc.add(sutun["ad"], turler[tur])
+    sonuc.add("gonderim_zamani", TimestampType())
+    sonuc.add("isinma", BooleanType())
+    return sonuc
 
 
 def mesajlari_coz(kafka_df: DataFrame, sema: dict) -> DataFrame:
@@ -61,7 +78,11 @@ def mesajlari_coz(kafka_df: DataFrame, sema: dict) -> DataFrame:
     - bozuk = TransactionID boş (Anlaşma 2.5: bozuk JSON Spark'ta hata vermez, alanları boş satır üretir).
     - Satır silinmez; bozuk satırlar sonraki aşamalarda işlenmez ve sayılır.
     """
-    raise NotImplementedError("B2: Görev B2-1")
+    mesaj = F.from_json(
+        F.col("value").cast("string"), json_semasi(sema), {"timestampFormat": ZAMAN_BICIMI}
+    )
+    satirlar = kafka_df.select(mesaj.alias("m")).select("m.*")
+    return satirlar.withColumn("bozuk", F.col("TransactionID").isNull())
 
 
 # ============ Görev B2-2: Canlı davranış özellikleri (Anlaşma 3.4) ============
