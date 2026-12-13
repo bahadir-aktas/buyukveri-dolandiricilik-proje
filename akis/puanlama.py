@@ -144,13 +144,23 @@ def ozellik_ekle(df: DataFrame) -> DataFrame:
 
 def model_yukle(klasor: str = MODEL_KLASORU):
     """(PipelineModel.load(<klasor>/model), <klasor>/model_bilgisi.json sözlüğü) döndürür."""
-    raise NotImplementedError("B2: Görev B2-3")
+    from pyspark.ml import PipelineModel
+
+    with open(os.path.join(klasor, "model_bilgisi.json"), encoding="utf-8") as dosya:
+        bilgi = json.load(dosya)
+    return PipelineModel.load(os.path.join(klasor, "model")), bilgi
 
 
 def surum_kontrol(model_bilgisi: dict, sema: dict, ozellik_surumu: str) -> None:
     """model_bilgisi['sema_surumu'] == sema['surum'] ve model_bilgisi['ozellik_surumu'] == ozellik_surumu olmalı.
     Değilse ValueError (mesajda iki değer de yazılır). Akış başlamadan çağrılır (Anlaşma 3.4)."""
-    raise NotImplementedError("B2: Görev B2-3")
+    for alan, beklenen in [
+        ("sema_surumu", sema["surum"]),
+        ("ozellik_surumu", ozellik_surumu),
+    ]:
+        bulunan = model_bilgisi[alan]
+        if bulunan != beklenen:
+            raise ValueError(f"{alan} uyuşmazlığı: model={bulunan!r}, beklenen={beklenen!r}")
 
 
 def puanla(parti_df: DataFrame, model, model_bilgisi: dict) -> DataFrame:
@@ -162,7 +172,20 @@ def puanla(parti_df: DataFrame, model, model_bilgisi: dict) -> DataFrame:
       alarm = skor >= esik; model_surumu = model_bilgisi["surum"].
     - Çıktıda ES_ALANLARI için gereken bütün sütunlar bulunur (islenme_zamani ve gecikme_ms hariç).
     """
-    raise NotImplementedError("B2: Görev B2-3")
+    from pyspark.ml.functions import vector_to_array
+
+    girdi = (
+        parti_df.filter((F.col("isinma") == False) & (F.col("bozuk") == False))
+        .withColumn("gercek_etiket", F.col("isFraud").cast("int"))
+        .drop("isFraud")
+    )
+    return (
+        model.transform(girdi)
+        .withColumn("skor", vector_to_array("olasilik")[1])
+        .withColumn("esik", F.lit(float(model_bilgisi["esik"])))
+        .withColumn("alarm", F.col("skor") >= F.col("esik"))
+        .withColumn("model_surumu", F.lit(model_bilgisi["surum"]))
+    )
 
 
 # ============ Görev B2-4: Elasticsearch'e yazma (Anlaşma 5) ============
