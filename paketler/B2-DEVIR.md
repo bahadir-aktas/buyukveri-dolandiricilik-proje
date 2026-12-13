@@ -61,7 +61,7 @@ git pull
 ```
 - `git status`'ta `ortak/ozellikler.py` "untracked" görünür: bu sizin geçici dosyanız, **silmeyin ve commit'lemeyin** (A2'nin sürümü gelene kadar testler ve akış onu kullanır).
 - `git pull`'dan sonra şunlar gelmiş olmalı: `veri/temiz/sema.json`, `veri_hazirlama/a1_veri_hazirlama.ipynb` (A1'in teslimi), `akis/puanlama.py` ve `akis/olcumler.py` (bütün fonksiyonlar dolu), `akis/deneme_modeli/egit.py`, `akis/sonuclar/gecikme.csv`, `rapor_notlari/B2.md`.
-- Eski `b2-gorev` dalınız ana dala birleştirildi; bundan sonra `main` üzerinde çalışın (yeni iş için yeni dal açabilirsiniz).
+- Eski `b2-gorev` dalınız ana dala birleştirildi. `main`'e doğrudan gönderim kapalıdır: yeni iş için güncel `main`'den yeni bir dal açın (`git checkout -b b2-mac`), commit'leri o dala gönderin (`git push -u origin b2-mac`), iş bitince GitHub'da pull request açın; birleştirmeyi B1 yapar.
 
 ## 4. Veri ve deneme modeli (~15 dk)
 
@@ -135,7 +135,7 @@ Gönderici bitince birkaç saniye bekleyin, akışı Ctrl+C ile durdurun, sonra:
 ```
 docker compose --profile canli run --rm spark python3 /proje/akis/olcumler.py gecikme --hiz-carpani 1440
 ```
-Gönderim sürerken bir kez `docker stats --no-stream` alın (bellek; B1'in Mac doğrulaması için). B1'e iletin: olcumler'in yazdığı satır, `docker stats` çıktısı ve `~/akis_1440.log` dosyasının kendisi (şarttaki "falling behind" sayımı ısınmayı ve ilk iki test partisini dışarıda bırakır; sayımı B1 günlükten yapar). p95 5 sn'nin altında kalırsa 2880 de aynı yolla denenir. `akis/sonuclar/gecikme.csv`'ye eklenen Mac satırı commit'lenir (commit mesajına "Mac" yazın).
+Gönderim sürerken bir kez `docker stats --no-stream` alın (bellek; B1'in Mac doğrulaması için). B1'e iletin: olcumler'in yazdığı satır, `docker stats` çıktısı ve `~/akis_1440.log` dosyasının kendisi (şarttaki "falling behind" sayımı ısınmayı ve ilk iki test partisini dışarıda bırakır; sayımı B1 günlükten yapar). p95 5 sn'nin altında kalırsa 2880 de aynı yolla denenir. `akis/sonuclar/gecikme.csv`'ye eklenen Mac satırı kendi dalınıza commit'lenir (commit mesajına "Mac" yazın; dal ve pull request: Bölüm 3).
 
 ## 7. A2'nin dosyaları gelince: Görev B2-6 ölçümü
 
@@ -148,7 +148,7 @@ A2 `ortak/ozellikler.py` ve `modeller/v0/` (ya da `v1/`) teslim edince — paket
    ```
    Beklenen satır: `Tutarlılık: 1000 ortak işlem × 6 sütun karşılaştırıldı; uyuşmayan satır: 0 → ...` (sonuç `akis/sonuclar/tutarlilik.csv`). İki sayıya da bakın: ortak işlem 1000 değilse (ör. akış bitmeden çalıştırıldıysa) "0 uyuşmayan" kanıt sayılmaz; akışın bitmesini bekleyip yeniden çalıştırın. Uyuşmazlık varsa hangi sütun ve işlem olduğuna bakın; kök nedeni A2 ile birlikte bulun (çoğunlukla sıralama, 7 gün sınırı ya da tür).
 4. `test_b2_5`'i A2'nin modeliyle yeniden çalıştırın (komuttaki `-e MODEL_KLASORU=...` yerine A2'nin klasörü).
-5. `rapor_notlari/B2.md`'ye ölçüm notu (biçim: `rapor_notlari/README.md`), commit + push.
+5. `rapor_notlari/B2.md`'ye ölçüm notu (biçim: `rapor_notlari/README.md`), kendi dalınıza commit + push, pull request (Bölüm 3).
 
 ## 8. Sunumda B2'yi anlatırken
 
