@@ -89,11 +89,11 @@ Bu ölçüm ekip için asgari donanım şartını belirledi: 12 GB bellek ve Doc
 
 Pano açıkken gecikme daha yüksek ölçüldü (aynı yükte medyan 6,8 sn'ye karşı 4,1 sn; tek ölçüm). Bunun nedeni panonun sorgularıyla sonuçların yazımının aynı Elasticsearch sunucusunu paylaşmasıdır; bu yüzden demo hızı pano açıkken ölçülerek seçilir. Ön ölçüme göre uygun hız 1440–2000 aralığındadır.
 
-[BEKLİYOR: canlı puanlama kodunun gecikme ölçümü ve kesin demo hızı kararı: seçilen hız, şartı sağlayan ölçüm ve ön ölçümle karşılaştırma.]
+Canlı puanlama kodu yazıldıktan sonra yapılan asıl gecikme ölçümü ve demo hızı kararı "Canlı puanlama" bölümündedir (Bölüm 7.1).
 
 **5.3 Mac uyumu.** Demo bir Apple Silicon Mac'ten yapılacağı için imaj Windows'ta Mac'in işlemci mimarisi (arm64) için de öykünmeyle derlendi. Bütün paketler bu mimari için hazır sürümle kuruldu ve imaj testi ile altyapı testi bu imajda da başarılı oldu. Bu nedenle Mac'te paket uyumsuzluğu beklenmemektedir.
 
-[BEKLİYOR: demo Mac'inde doğrudan deneme: derleme, testler, servislerin açılması, bellek, gecikme ve seçilen demo hızının Mac'te şartı sağlayıp sağlamadığı.]
+[BEKLİYOR: demo Mac'inde doğrudan deneme: derleme, testler, servislerin açılması ve bellek. Mac'teki gecikme ve seçilen demo hızı "Canlı puanlama" bölümü 7.1'de.]
 
 ### 6. Doğrulama
 
