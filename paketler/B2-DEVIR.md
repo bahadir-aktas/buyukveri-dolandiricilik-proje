@@ -120,7 +120,7 @@ Sonra sırayla; her birinin son satırı **`SONUÇ: BAŞARILI`** olmalı:
 
 ## 6. Demo hızı (Mac'te, B1 ile; ~10 dk)
 
-Windows'ta ölçülen (pano açık, 3.000 işlem; `akis/sonuclar/gecikme.csv`): hız 1440'ta gecikme p95 **3,8 sn**, 2880'de 6,2 sn, 5760'ta 11,6 sn, 11520'de 13,4 sn. Şart: **p95 ≤ 5 sn** (işlemlerin %95'i en geç 5 saniyede panoya düşer) ve beklemeden sonraki ilk iki test partisi dışında Spark'ın "falling behind" uyarısı (gelen işlemlere yetişemiyor) yok. Ön öneri **1440**; gecikme bilgisayara bağlı olduğu için demo hızı demo bilgisayarında kesinleşir.
+Windows'ta ölçülen (pano açık, 3.000 işlem; `akis/sonuclar/gecikme.csv`): hız 1440'ta gecikme p95 **3,8 sn**, 2880'de 6,2 sn, 5760'ta 11,6 sn, 11520'de 13,4 sn. Şart: **p95 ≤ 5 sn** (işlemlerin %95'i en geç 5 saniyede panoya düşer) ve beklemeden sonraki ilk iki test partisi dışında Spark'ın "falling behind" uyarısı (gelen işlemlere yetişemiyor) yok. Ön öneri **1440**; gecikme bilgisayara bağlı olduğu için demo hızı demo bilgisayarında kesinleşir. Windows'ta "falling behind" şartı hiçbir hızda sağlanmadı (1440'ta ilk iki test partisi dışında 13 uyarı; nedeni belirsiz); Mac'te bu uyarıyı görmek beklenmedik değildir, sayımı B1 yapar.
 
 Ölçüm (Kibana panosu tarayıcıda **açık ve önde**; akış ayrı terminalde, günlüğü dosyaya yazılarak):
 ```
@@ -140,13 +140,13 @@ Gönderim sürerken bir kez `docker stats --no-stream` alın (bellek; B1'in Mac 
 ## 7. A2'nin dosyaları gelince: Görev B2-6 ölçümü
 
 A2 `ortak/ozellikler.py` ve `modeller/v0/` (ya da `v1/`) teslim edince — paket Görev B2-6 adım 3:
-1. Geçici `ortak/ozellikler.py`'yi silin, `git pull` ile A2'ninkini alın. `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın.
+1. Geçici `ortak/ozellikler.py`'nin bir kopyasını proje klasörünün dışına alın (ör. `cp ortak/ozellikler.py ~/ozellikler_yedek.py`), sonra dosyayı silin ve `git pull` ile A2'ninkini alın. `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın.
 2. A1 defteri güncellendiyse Bölüm 4.1'i yeniden yapın.
 3. `sifirla.py --evet` → akış (`-e MODEL_KLASORU=/proje/modeller/v1`; yoksa `v0`) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince:
    ```
    docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/modeller/v1 spark python3 /proje/akis/olcumler.py tutarlilik
    ```
-   Beklenen: **0 uyuşmayan satır** (`akis/sonuclar/tutarlilik.csv`). Uyuşmazlık varsa hangi sütun ve işlem olduğuna bakın; kök nedeni A2 ile birlikte bulun (çoğunlukla sıralama, 7 gün sınırı ya da tür).
+   Beklenen satır: `Tutarlılık: 1000 ortak işlem × 6 sütun karşılaştırıldı; uyuşmayan satır: 0 → ...` (sonuç `akis/sonuclar/tutarlilik.csv`). İki sayıya da bakın: ortak işlem 1000 değilse (ör. akış bitmeden çalıştırıldıysa) "0 uyuşmayan" kanıt sayılmaz; akışın bitmesini bekleyip yeniden çalıştırın. Uyuşmazlık varsa hangi sütun ve işlem olduğuna bakın; kök nedeni A2 ile birlikte bulun (çoğunlukla sıralama, 7 gün sınırı ya da tür).
 4. `test_b2_5`'i A2'nin modeliyle yeniden çalıştırın (komuttaki `-e MODEL_KLASORU=...` yerine A2'nin klasörü).
 5. `rapor_notlari/B2.md`'ye ölçüm notu (biçim: `rapor_notlari/README.md`), commit + push.
 
@@ -169,7 +169,7 @@ Kendi kendinize sınamak için Codex'e ya da ChatGPT'ye `rapor_notlari/B2.md`'yi
 | `ModuleNotFoundError: pandas` ya da Spark sürümü 3.5.10 değil | Proje imajı yerine başka bir Spark imajı kullanılıyor; komutlar `altyapi/` klasöründe `docker compose ...` ile çalıştırılmalı |
 | Akış sırasında bir konteyner kapanıyor / "Java heap space" | Docker belleği 10 GB mı (Bölüm 2.1)? Defter açık mı (Kernel → Shut Down All Kernels)? |
 | `test_b2_5`'te "model var" HATA | Deneme modeli eğitilmedi (Bölüm 4.2) ya da `-e MODEL_KLASORU=...` yazılmadı |
-| `ModuleNotFoundError: ortak.ozellikler` | Geçici `ortak/ozellikler.py` silinmiş; A2'ninki gelmediyse yedeğinizden geri koyun |
+| `ModuleNotFoundError: ortak.ozellikler` | Geçici `ortak/ozellikler.py` silinmiş; A2'ninki gelmediyse yedeğinizden (`~/ozellikler_yedek.py`, Bölüm 7.1) geri koyun |
 | `veri/temiz/` içine yazılamıyor ya da dosyalar kayboluyor | Klasör iCloud'da (Bölüm 2.2) |
 | Diğerleri | Paketin "Sık sorunlar" tablosu (`paketler/B2-canli-puanlama.md` Bölüm 5) |
 

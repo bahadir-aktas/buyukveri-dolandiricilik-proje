@@ -1,5 +1,5 @@
 # B2 deneme modeli (Görev B2-3 adım 4): A2'nin v0'ı gelene kadar uçtan uca akışı (Görev B2-5) denemek için.
-# Başarısı önemsiz; yalnız akışın çalıştığını göstermek içindir. Bu klasör .gitignore'da (depoya gitmez).
+# Başarısı önemsiz; yalnız akışın çalıştığını göstermek içindir. Bu betik depoda; eğittiği model (model/) ve model_bilgisi.json .gitignore'da (depoya gitmez).
 #
 # Çalıştırma (servisler KAPALI: docker compose --profile canli stop; altyapi/ klasöründe):
 #   docker compose run --rm spark python3 /proje/akis/deneme_modeli/egit.py
