@@ -2,6 +2,8 @@
 
 **Sürüm:** 2026-12-13, düzeltme 2 (deneme modelinin `egit.py`'si artık depoya gider, eğitilmiş model gitmez; önceki, 2026-12-11 düzeltme 1: Görev B2-7: "falling behind" şartı ilk iki test partisini dışarıda bırakır; pano etkisi tek ölçüm olarak yazıldı; önceki: hazır Kibana panosu, Görev B2-5 ve B2-7'nin Tuzaklar kısmında; 2026-12-10: Görev B2-4b Cassandra'ya yazma) · `ANLASMALAR.md` Taslak 6 ile geçerli. Depodaki dosyanın sürümü ChatGPT Projenizdekinden yeniyse Projedeki dosyayı yenileyin.
 
+> **2026-12-13 devir:** Bütün görevlerin kodu yazıldı ve testleri geçiyor. Kaldığınız yerden devam etmek için önce `paketler/B2-DEVIR.md`'yi okuyun (Mac'te kurulum, sınama, demo hızı, A2'den sonra B2-6).
+
 > **2026-12-10'dan önce başladıysanız:** (1) depoyu güncelleyin; (2) imajı yeniden derleyip test edin (`altyapi/KURULUM.md` Adım 4; ~1 dk); (3) servisleri açıp `hazirla.py`'yi bir kez çalıştırın (KURULUM Adım 6; Cassandra tablosunu kurar); (4) ChatGPT Projenizdeki `ANLASMALAR.md`, bu dosya ve `akis/puanlama.py`'yi yenileyin. Yaptığınız işler geçerli kalır; yeni iş yalnız Görev B2-4b ve B2-5 adım 1'deki küçük ek. B2-5'i bitirdiyseniz `test_b2_5` artık Cassandra'yı da sınar: B2-4b'den sonra yeniden çalıştırın.
 
 Bu paket B2 rolünün bütün işini görevlere bölerek anlatır. Görevler sırayla yapılır; her görev ChatGPT Projenizdeki sohbete "Görev B2-N" yazılarak açılır. **İstisna:** Görev B2-6, A1'in gerçek verisini ve A2'nin `ozellikler.py`'si ile modelini bekler; bunlar gelmediyse B2-5'ten sonra B2-7'ye geçin, B2-6'yı gelince yapın.
