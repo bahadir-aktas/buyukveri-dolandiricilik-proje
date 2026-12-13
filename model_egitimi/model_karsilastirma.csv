@@ -1,0 +1,9 @@
+model,agirlikli,pr_auc,roc_auc,egitim_suresi_sn,parametreler
+GBT - Optimizasyon 2,True,0.5450620995958796,0.918278287655628,71.36752424000042,"{'maxIter': 100, 'maxDepth': 7, 'maxBins': 32, 'stepSize': 0.1, 'seed': 42}"
+GBT - Optimizasyon 1,True,0.5066020008784242,0.9091933836441891,46.51454610200017,"{'maxIter': 100, 'maxDepth': 5, 'maxBins': 32, 'stepSize': 0.1, 'seed': 42}"
+GBT - Ağırlıklı,True,0.4762297207287338,0.9019406979775839,27.902037869000196,"{'maxIter': 50, 'maxDepth': 5, 'maxBins': 32, 'stepSize': 0.1, 'seed': 42}"
+GBT - Ağırlıksız,False,0.4758314160115729,0.8792602259293907,28.114095048998934,"{'maxIter': 50, 'maxDepth': 5, 'maxBins': 32, 'stepSize': 0.1, 'seed': 42}"
+RF - Ağırlıklı,True,0.4429884269367337,0.8744310190215988,14.594674422000026,"{'numTrees': 50, 'maxDepth': 8, 'maxBins': 32, 'seed': 42}"
+RF - Ağırlıksız,False,0.4292889068266254,0.8622905235746929,15.002953198998512,"{'numTrees': 50, 'maxDepth': 8, 'maxBins': 32, 'seed': 42}"
+LR - Ağırlıksız,False,0.2416352941454165,0.8273982685165318,12.095739996999328,"{'maxIter': 50, 'regParam': 0.01, 'elasticNetParam': 0.0}"
+LR - Ağırlıklı,True,0.225096640209285,0.8327085322016088,10.157537613999011,"{'maxIter': 50, 'regParam': 0.01, 'elasticNetParam': 0.0}"
