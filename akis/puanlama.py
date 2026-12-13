@@ -199,13 +199,69 @@ def es_belgeleri(pdf: pd.DataFrame, islenme_zamani: datetime) -> list:
     - Tarihler ISO-8601 UTC, milisaniyeli: "2018-04-20T02:55:00.000Z".
     - Değerler Python türü (int/float/bool/str/None); NaN/NaT → None; sayımlar int; alarm bool; gercek_etiket int.
     """
-    raise NotImplementedError("B2: Görev B2-4")
+    an = _utc_saf(islenme_zamani)
+    alanlar = [a for a in ES_ALANLARI if a in pdf.columns or a in ("islenme_zamani", "gecikme_ms")]
+    belgeler = []
+    for satir in pdf.to_dict("records"):
+        gonderim = satir["gonderim_zamani"]
+        kaynak = {}
+        for alan in alanlar:
+            if alan == "islenme_zamani":
+                kaynak[alan] = _iso_zaman(an)
+            elif alan == "gecikme_ms":
+                kaynak[alan] = None if pd.isna(gonderim) else _gecikme_ms(an, gonderim)
+            elif alan in _ZAMAN_ALANLARI:
+                kaynak[alan] = _iso_zaman(satir[alan])
+            else:
+                kaynak[alan] = _python_degeri(alan, satir[alan])
+        belgeler.append({"_index": DIZIN, "_id": str(int(satir["TransactionID"])), "_source": kaynak})
+    return belgeler
 
 
 def es_yaz(es, belgeler: list) -> int:
     """elasticsearch.helpers.bulk ile yazar; yazılan belge sayısını döndürür.
     Bir belge bile hata verirse istisna yükselir (hatalar sessizce geçilmez; Anlaşma 5.1)."""
-    raise NotImplementedError("B2: Görev B2-4")
+    from elasticsearch import helpers
+
+    # raise_on_error=True (varsayılan, açıkça yazıldı): bir belge hata verirse BulkIndexError yükselir.
+    yazilan, _ = helpers.bulk(es, belgeler, raise_on_error=True)
+    return yazilan
+
+
+_ZAMAN_ALANLARI = ("olay_zamani", "gonderim_zamani")
+_TAMSAYI_ALANLARI = ("TransactionID", "kart_islem_sayisi_1s", "kart_islem_sayisi_24s", "gercek_etiket")
+
+
+def _utc_saf(an: datetime) -> pd.Timestamp:
+    """Verilen anı saat dilimsiz UTC pandas zamanına çevirir (Spark'tan gelen zamanlar saat dilimsiz UTC'dir)."""
+    an = pd.Timestamp(an)
+    return an.tz_convert("UTC").tz_localize(None) if an.tzinfo is not None else an
+
+
+def _iso_zaman(deger):
+    """Zaman → "2018-04-20T02:55:00.000Z" (ISO-8601 UTC, milisaniyeli); boşsa None."""
+    if deger is None or pd.isna(deger):
+        return None
+    z = _utc_saf(deger)
+    return z.strftime("%Y-%m-%dT%H:%M:%S.") + f"{z.microsecond // 1000:03d}Z"
+
+
+def _gecikme_ms(an: pd.Timestamp, gonderim) -> int:
+    """islenme − gonderim, aşağı yuvarlanmış milisaniye (cassandra_satirlari'yla aynı hesap)."""
+    return int((an - _utc_saf(gonderim)) // pd.Timedelta(milliseconds=1))
+
+
+def _python_degeri(alan: str, deger):
+    """numpy/pandas değerini JSON'a uygun Python türüne çevirir; NaN → None."""
+    if deger is None or (not isinstance(deger, str) and pd.isna(deger)):
+        return None
+    if alan in _TAMSAYI_ALANLARI:
+        return int(deger)
+    if alan == "alarm":
+        return bool(deger)
+    if hasattr(deger, "item"):          # numpy sayı türleri (numpy.float64, numpy.bool_ …)
+        return deger.item()
+    return deger
 
 
 # ============ Görev B2-4b: Cassandra'ya yazma (Anlaşma 5.3) ============
@@ -219,13 +275,23 @@ def cassandra_satirlari(puanli_df: DataFrame, islenme_zamani: datetime) -> DataF
       milisaniye (long); es_belgeleri'yle aynı değer. Aynı parti için es_belgeleri'ye verilen AYNI an kullanılır.
     - Türler: transactionid ve gecikme_ms long; sayımlar ve gercek_etiket int; tarihler timestamp; alarm boolean.
     """
-    raise NotImplementedError("B2: Görev B2-4b")
+    # An saat dilimli (UTC) verilir: saat dilimsiz Python zamanı, Python sürecinin yerel saatiyle yorumlanırdı.
+    an = F.lit(_utc_saf(islenme_zamani).tz_localize("UTC").to_pydatetime()).cast(TimestampType())
+    df = puanli_df.withColumn("islenme_zamani", an).withColumn(
+        "gecikme_ms",
+        F.floor((F.unix_micros("islenme_zamani") - F.unix_micros("gonderim_zamani")) / 1000).cast(LongType()),
+    )
+    secilen = [a for a in ES_ALANLARI if a in df.columns]
+    return df.select(*[F.col(a).alias(a.lower()) for a in secilen])
 
 
 def cassandra_yaz(df: DataFrame) -> None:
     """df.write.format("org.apache.spark.sql.cassandra"), keyspace=KEYSPACE, table=TABLO, mode("append").
     Aynı anahtar (kart_id, olay_zamani, transactionid) üzerine yazar → kopya olmaz. Hata yutulmaz (Anlaşma 5.1 gibi)."""
-    raise NotImplementedError("B2: Görev B2-4b")
+    (df.write.format("org.apache.spark.sql.cassandra")
+       .options(keyspace=KEYSPACE, table=TABLO)
+       .mode("append")
+       .save())
 
 
 # ============ Görev B2-5: Akış (Anlaşma 2.3.1, 2.5, 3.4, 5.1, 5.3) ============
