@@ -97,7 +97,22 @@ def durum_fonksiyonu(anahtar: tuple, parcalar: Iterator[pd.DataFrame], durum) ->
     - isinma satırları da işlenir (durumu doldururlar); puanlanmamaları sonraki aşamanın işidir.
     - Çıktı: girdi sütunları (aynı sırayla) + OZELLIK_SUTUNLARI.
     """
-    raise NotImplementedError("B2: Görev B2-2")
+    from ortak.ozellikler import (
+        OZELLIK_SUTUNLARI, bos_durum, durum_json, json_durum, ozellik_hesapla,
+    )
+
+    birlesik = pd.concat(list(parcalar), ignore_index=True)
+    bozuk = birlesik[birlesik["bozuk"]].copy()
+    gecerli = birlesik[~birlesik["bozuk"]]
+    if not gecerli.empty:
+        eski = json_durum(durum.get[0]) if durum.exists else bos_durum()
+        sonuc, yeni = ozellik_hesapla(eski, gecerli)
+        durum.update((durum_json(yeni),))
+        yield sonuc
+    if not bozuk.empty:
+        for sutun in OZELLIK_SUTUNLARI:
+            bozuk[sutun] = None
+        yield bozuk
 
 
 def ozellik_ekle(df: DataFrame) -> DataFrame:
@@ -107,7 +122,22 @@ def ozellik_ekle(df: DataFrame) -> DataFrame:
     (sayımlar IntegerType, diğerleri DoubleType)>, stateStructType="durum_json STRING",
     outputMode="append", timeoutConf=GroupStateTimeout.NoTimeout).
     """
-    raise NotImplementedError("B2: Görev B2-2")
+    from ortak.ozellikler import OZELLIK_SUTUNLARI
+    from pyspark.sql.streaming.state import GroupStateTimeout
+
+    cikti = StructType(list(df.schema.fields))
+    for sutun, tur in zip(
+        OZELLIK_SUTUNLARI,
+        [IntegerType(), IntegerType(), DoubleType(), DoubleType(), DoubleType()],
+    ):
+        cikti.add(sutun, tur)
+    return df.groupBy("kart_id").applyInPandasWithState(
+        durum_fonksiyonu,
+        outputStructType=cikti,
+        stateStructType="durum_json STRING",
+        outputMode="append",
+        timeoutConf=GroupStateTimeout.NoTimeout,
+    )
 
 
 # ============ Görev B2-3: Model ve puan (Anlaşma 4) ============
