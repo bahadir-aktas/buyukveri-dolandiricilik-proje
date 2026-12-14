@@ -90,9 +90,9 @@ Bu ilk ölçüm canlı puanlama kodu ve nihai model hazır olmadan, aynı girdi 
 | 5760 | 4,8 sn | 7,7 sn | Sağlanmıyor |
 | 11520 | 7,7 sn | 9,7 sn | Sağlanmıyor |
 
-Pano açıkken gecikme daha yüksek ölçüldü (aynı yükte medyan 6,8 sn'ye karşı 4,1 sn; tek ölçüm). Olası nedeni, panonun sorgularıyla sonuçların yazımının aynı Elasticsearch sunucusunu paylaşmasıdır; bu yüzden demo hızı pano açıkken ölçülerek seçilir. Bu ön ölçüm deneme modeliyle yapıldı; ölçüme göre uygun hız 1440–2000 aralığındaydı. Nihai modelle yapılan ölçüm ve demo hızı kararı "Canlı puanlama" bölümündedir (Bölüm 7.1).
+Pano açıkken gecikme daha yüksek ölçüldü (aynı yükte medyan 6,8 sn'ye karşı 4,1 sn; tek ölçüm). Olası nedeni, panonun sorgularıyla sonuçların yazımının aynı Elasticsearch sunucusunu paylaşmasıdır; bu yüzden demo hızı pano açıkken ölçülerek seçilir. Bu ön ölçüm deneme modeliyle yapıldı; ölçüme göre uygun hız 1440–2000 aralığındaydı.
 
-Canlı puanlama kodu yazıldıktan sonra yapılan asıl gecikme ölçümü ve demo hızı kararı "Canlı puanlama" bölümündedir (Bölüm 7.1).
+Canlı puanlama kodu ve nihai modelle yapılan asıl gecikme ölçümü ve demo hızı kararı "Canlı puanlama" bölümündedir (Bölüm 7.1).
 
 **5.3 Mac uyumu.** Demo bir Apple Silicon Mac'ten yapılacağı için imaj Windows'ta Mac'in işlemci mimarisi (arm64) için de öykünmeyle derlendi. Bütün paketler bu mimari için hazır sürümle kuruldu ve imaj testi ile altyapı testi bu imajda da başarılı oldu. Bu nedenle Mac'te paket uyumsuzluğu beklenmemektedir.
 
