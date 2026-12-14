@@ -43,9 +43,9 @@
 
   <rect x="985" y="110" width="260" height="190" rx="10" class="kutu"/>
   <text x="1115" y="160" class="baslik">Model eğitimi</text>
-  <text x="1115" y="198" class="alt">Spark MLlib</text>
-  <text x="1115" y="226" class="alt">5 kart davranışı özelliği</text>
-  <text x="1115" y="250" class="alt">+ GBT sınıflandırıcı</text>
+  <text x="1115" y="198" class="alt">Spark MLlib, GBT sınıflandırıcı</text>
+  <text x="1115" y="226" class="alt">124 girdi: işlem sütunları</text>
+  <text x="1115" y="250" class="alt">+ 5 kart davranışı özelliği</text>
 
   <rect x="1300" y="110" width="260" height="190" rx="10" class="depo"/>
   <text x="1430" y="175" class="baslik">Eğitilmiş model</text>
@@ -60,7 +60,7 @@
 
   <!-- Şeritler arası bağlantılar -->
   <path d="M800,300 L800,385 L250,385 L250,548" class="kesik"/>
-  <text x="270" y="415" class="etiket">test dönemi işlemleri</text>
+  <text x="270" y="415" class="etiket">ısınma (eğitimin son 7 günü) + test dönemi işlemleri</text>
   <path d="M1430,300 L1430,420 L830,420 L830,528" class="kesik"/>
   <text x="1060" y="450" class="etiket">model ve özellik kodu yüklenir</text>
 
@@ -95,7 +95,7 @@
 
   <rect x="1080" y="712" width="220" height="140" rx="10" class="depo"/>
   <text x="1190" y="770" class="baslik">Apache Cassandra</text>
-  <text x="1190" y="806" class="alt">kalıcı kayıt, kart geçmişi</text>
+  <text x="1190" y="806" class="alt">kalıcı kayıt, kart sorgusu</text>
 
   <path d="M300,647 L351,647" class="ok"/>
   <path d="M585,647 L636,647" class="ok"/>

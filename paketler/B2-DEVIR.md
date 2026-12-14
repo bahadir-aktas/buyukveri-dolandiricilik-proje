@@ -2,7 +2,7 @@
 
 **Sürüm:** 2026-12-14 · `ANLASMALAR.md` Taslak 6 ve `paketler/B2-canli-puanlama.md` düzeltme 2 ile geçerli.
 
-> **2026-12-14 güncellemesi — A2 teslim etti:** `ortak/ozellikler.py`, `modeller/v0/` ve `modeller/v1/` artık depoda (PR #6). Değişenler: (1) `git pull`'dan **önce** geçici `ortak/ozellikler.py`'nizi silin (Bölüm 3); yoksa Git "untracked working tree files would be overwritten" diyerek durur. (2) Deneme modeli artık gerekmez; akış, testler ve **demo hızı ölçümü A2'nin v1 modeliyle** yapılır (`-e MODEL_KLASORU=/proje/modeller/v1`), çünkü sunumda bu model çalışacak. v1 ile `test_b2_5` Windows'ta BAŞARILI. (3) v1 deneme modelinden yavaş: Windows'ta 1440'ta p95 5 sn'yi aştı; Mac'te de aşarsa 720 de ölçülür (Bölüm 6). Sonuçları B1'e nasıl ileteceğiniz: Bölüm 1 sonundaki tablo.
+> **2026-12-14 güncellemesi — A2 teslim etti:** `ortak/ozellikler.py`, `modeller/v0/` ve `modeller/v1/` artık depoda (PR #6). Değişenler: (1) `git pull`'dan **önce** geçici `ortak/ozellikler.py`'nizi silin (Bölüm 3); yoksa Git "untracked working tree files would be overwritten" diyerek durur. (2) Deneme modeli artık gerekmez; akış, testler ve **demo hızı ölçümü A2'nin v1 modeliyle** yapılır (`-e MODEL_KLASORU=/proje/modeller/v1`), çünkü sunumda bu model çalışacak. v1 ile `test_b2_5` Windows'ta BAŞARILI. (3) v1 deneme modelinden yavaş: Windows'ta 1440 sınırda kaldı (iki koşuda p95 4,7 ve 7,2 sn), 720 şartı sağladı (3,8–4,1 sn). Mac'te 1440 iki kez ölçülür, gerekirse 720 de (Bölüm 6). Sonuçları B1'e nasıl ileteceğiniz: Bölüm 1 sonundaki tablo.
 
 Bu belge B2'nin (canlı puanlama) Mac'te kaldığı yerden devam etmesi içindir. B2-1, B2-2 ve B2-3 Mac'te yapıldı; kalan görevlerin kodu B1'in desteğiyle Windows'ta yazıldı, testleri geçti ve depoda. Aşağıdaki adımlar bittiğinde Mac'inizde bütün B2 işi kurulu, çalışır ve sınanmış olur; sunumda anlatılacaklar da Bölüm 8'de.
 
@@ -26,7 +26,7 @@ Bu belge B2'nin (canlı puanlama) Mac'te kaldığı yerden devam etmesi içindir
 | B2-4b | Cassandra'ya yazma | B1 (destek) | Bitti (`test_b2_4b_cassandra` BAŞARILI) |
 | B2-5 | Uçtan uca akış | B1 (destek) | Bitti (`test_b2_5_akis` BAŞARILI) |
 | B2-6 | Eğitim–canlı tutarlılık | B1 (kod) · B2 (ölçüm) | Kod ve testi bitti; A2'nin dosyaları geldi (2026-12-14), **ölçüm sizde** (Bölüm 7) |
-| B2-7 | Gecikme ve demo hızı | B1 (destek) · B2 + B1 (Mac'te karar) | Windows ölçümü bitti (`akis/sonuclar/gecikme.csv`); **demo hızı Mac'te tek ölçümle kesinleşir** (Bölüm 6) |
+| B2-7 | Gecikme ve demo hızı | B1 (destek) · B2 + B1 (Mac'te karar) | Windows ölçümü bitti (`akis/sonuclar/gecikme.csv`); **demo hızı Mac'te ölçülerek seçilir** (Bölüm 6) |
 
 Sizde kalanlar: Bölüm 2–6 (Mac'te kurulum, sınama, demo hızı), Bölüm 7 (A2'nin modeliyle tutarlılık ölçümü), sunum için Bölüm 8. Final raporun "Canlı puanlama" bölümü taslağı: `rapor_notlari/B2-rapor-taslagi.md`.
 
@@ -35,12 +35,12 @@ Sizde kalanlar: Bölüm 2–6 (Mac'te kurulum, sınama, demo hızı), Bölüm 7 
 | Ne | Nereden | Ne zaman |
 |---|---|---|
 | Başarısız testin çıktısının son 20 satırı (varsa) | Bölüm 5 | Test başarısız olunca, hemen |
-| `olcumler.py gecikme`'nin yazdığı satır | Bölüm 6 | Ölçümden sonra |
+| `olcumler.py gecikme`'nin yazdığı satırlar (her koşu için bir) | Bölüm 6 | Ölçümden sonra |
 | `docker stats --no-stream` çıktısı (metin ya da ekran görüntüsü) | Bölüm 6 | Gönderim sürerken |
-| `~/akis_1440.log` dosyasının kendisi (720 ya da 2880 de ölçüldüyse onların günlükleri de) | Bölüm 6 | Ölçümden sonra |
+| Akış günlük dosyalarının kendisi (`~/akis_1440.log`, `~/akis_1440_2.log`, ölçüldüyse `~/akis_720.log`) | Bölüm 6 | Ölçümden sonra |
 | Tutarlılık satırı (`Tutarlılık: ... uyuşmayan satır: ...`) | Bölüm 7 | Ölçümden sonra |
 
-Ayrıca pull request olarak (dal: Bölüm 3): `akis/sonuclar/gecikme.csv`'deki Mac satırı ve `rapor_notlari/B2.md`'deki ölçüm notları. Demo hızı bu sonuçlara bakılarak B1 ile birlikte seçilir.
+Ayrıca pull request olarak (dal: Bölüm 3): `akis/sonuclar/gecikme.csv`'deki Mac satırları ve `rapor_notlari/B2.md`'deki tutarlılık ölçümü notu (Bölüm 7). Demo hızı bu sonuçlara bakılarak B1 ile birlikte seçilir.
 
 ---
 
@@ -134,9 +134,9 @@ Sonra sırayla; her birinin son satırı **`SONUÇ: BAŞARILI`** olmalı:
    ```
 5. Terminal 1'de Ctrl+C (kapanışta `py4j` uyarıları zararsızdır).
 
-## 6. Demo hızı (Mac'te, B1 ile; ~10 dk)
+## 6. Demo hızı (Mac'te, B1 ile; her ölçüm ~5–10 dk, toplam ~20–30 dk)
 
-Windows'ta deneme modeliyle ölçülen (pano açık, 3.000 işlem; `akis/sonuclar/gecikme.csv`; v1 ile sonuçlar aşağıda): hız 1440'ta gecikme p95 **3,8 sn**, 2880'de 6,2 sn, 5760'ta 11,6 sn, 11520'de 13,4 sn. Şart: **p95 ≤ 5 sn** (işlemlerin %95'i en geç 5 saniyede panoya düşer) ve beklemeden sonraki ilk iki test partisi dışında Spark'ın "falling behind" uyarısı (gelen işlemlere yetişemiyor) yok. Ön öneri **1440** (Windows ölçümü deneme modeliyle yapıldı; Mac ölçümü sunumda çalışacak v1 ile yapılır); gecikme bilgisayara bağlı olduğu için demo hızı demo bilgisayarında kesinleşir. Windows'ta "falling behind" şartı hiçbir hızda sağlanmadı (1440'ta ilk iki test partisi dışında 13 uyarı; nedeni belirsiz); Mac'te bu uyarıyı görmek beklenmedik değildir, sayımı B1 yapar.
+Windows'ta deneme modeliyle ölçülen (pano açık, 3.000 işlem; `akis/sonuclar/gecikme.csv`; v1 ile sonuçlar aşağıda): hız 1440'ta gecikme p95 **3,8 sn**, 2880'de 6,2 sn, 5760'ta 11,6 sn, 11520'de 13,4 sn. Şart: **p95 ≤ 5 sn** (işlemlerin %95'i en geç 5 saniyede panoya düşer) ve beklemeden sonraki ilk iki test partisi dışında Spark'ın "falling behind" uyarısı (gelen işlemlere yetişemiyor) yok. Windows'ta **v1 ile** (14 Aralık; pano açık, 3.000 işlem): 720'de p95 3,8–4,1 sn (iki koşu, şart sağlandı), 1440'ta 4,7–7,2 sn (iki koşu, biri sağladı biri sağlamadı), 2000'de 5,5 sn. Mac'te ilk ölçülecek hız **1440**; ölçüm sunumda çalışacak v1 ile yapılır. Gecikme bilgisayara bağlı olduğu için demo hızı demo bilgisayarında kesinleşir. Windows'ta "falling behind" şartı hiçbir hızda sağlanmadı (1440'ta ilk iki test partisi dışında 13 uyarı; nedeni belirsiz); Mac'te bu uyarıyı görmek beklenmedik değildir, sayımı B1 yapar.
 
 Ölçüm (Kibana panosu tarayıcıda **açık ve önde**; akış ayrı terminalde, günlüğü dosyaya yazılarak):
 ```
@@ -151,7 +151,7 @@ Gönderici bitince birkaç saniye bekleyin, akışı Ctrl+C ile durdurun, sonra:
 ```
 docker compose --profile canli run --rm spark python3 /proje/akis/olcumler.py gecikme --hiz-carpani 1440
 ```
-Gönderim sürerken bir kez `docker stats --no-stream` alın (bellek; B1'in Mac doğrulaması için). B1'e iletin: olcumler'in yazdığı satır, `docker stats` çıktısı ve `~/akis_1440.log` dosyasının kendisi (şarttaki "falling behind" sayımı ısınmayı ve ilk iki test partisini dışarıda bırakır; sayımı B1 günlükten yapar). p95 5 sn'nin altında kalırsa 2880 de aynı yolla denenir; üstünde kalırsa 720 de aynı yolla ölçülür (üç komutta 1440 yerine 720, günlük `~/akis_720.log`) (Windows'ta v1 ile 1440'ta p95 7,2 sn, 2000'de 5,5–5,8 sn ölçüldü; tek koşular arası fark büyük, 2026-12-14). Hangi hızla gösterileceğine Mac sonuçlarına bakılarak ekipçe karar verilir. `akis/sonuclar/gecikme.csv`'ye eklenen Mac satırı kendi dalınıza commit'lenir (commit mesajına "Mac" yazın; dal ve pull request: Bölüm 3).
+Gönderim sürerken bir kez `docker stats --no-stream` alın (bellek; B1'in Mac doğrulaması için). B1'e iletin: olcumler'in yazdığı satır, `docker stats` çıktısı ve `~/akis_1440.log` dosyasının kendisi (şarttaki "falling behind" sayımı ısınmayı ve ilk iki test partisini dışarıda bırakır; sayımı B1 günlükten yapar). Tek koşu yanıltabilir (Windows'ta 1440 iki koşuda 4,7 ve 7,2 sn verdi): bu ölçümü 1440'ta **iki kez** yapın (ikincisinde günlük `~/akis_1440_2.log`). İki koşudan biri bile p95 5 sn'yi aşarsa 720'yi de aynı yolla ölçün (üç komutta 1440 yerine 720, günlük `~/akis_720.log`). Hangi hızla gösterileceğine Mac sonuçlarına bakılarak ekipçe karar verilir. `akis/sonuclar/gecikme.csv`'ye eklenen Mac satırları kendi dalınıza commit'lenir (commit mesajına "Mac" yazın; dal ve pull request: Bölüm 3).
 
 ## 7. A2'nin dosyaları gelince: Görev B2-6 ölçümü
 

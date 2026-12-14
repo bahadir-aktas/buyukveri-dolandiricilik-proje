@@ -1,6 +1,6 @@
 # Final rapor — "Altyapı" bölümü (taslak)
 
-> **Birleştirme notu (basılmaz):** Taslak 2, 2026-12-11: basılı rapora göre düzenlendi. Kaynak: `rapor_notlari/B1.md`; sayılar oradaki notlarla aynıdır. Ana metin yaklaşık 3–4 A4 sayfadır; ekler ayrıntı içindir ve sayfa sınırı çıkarsa kısaltılabilir ya da basılmayabilir. Bölüm, tablo ve şekil numaraları raporun genel numaralamasına göre değiştirilir. **[BEKLİYOR: …]** ekipten gelecek bir ölçüm ya da iş tamamlanınca doldurulacak yerdir; basımdan önce hiç [BEKLİYOR] kalmamalı. Kaynaklardaki bağlantılar 2026-12-11'de açılıp doğrulandı; basımdan önce yeniden bakılması önerilir.
+> **Birleştirme notu (basılmaz):** Taslak 3, 2026-12-14 (Taslak 2, 2026-12-11: basılı rapora göre düzenlendi; Taslak 3: nihai modelle ölçümler ve blok şema). Kaynak: `rapor_notlari/B1.md`; sayılar oradaki notlarla aynıdır. Ana metin yaklaşık 3–4 A4 sayfadır; ekler ayrıntı içindir ve sayfa sınırı çıkarsa kısaltılabilir ya da basılmayabilir. Bölüm, tablo ve şekil numaraları raporun genel numaralamasına göre değiştirilir. **[BEKLİYOR: …]** ekipten gelecek bir ölçüm ya da iş tamamlanınca doldurulacak yerdir; basımdan önce hiç [BEKLİYOR] kalmamalı. Kaynaklardaki bağlantılar 2026-12-11'de açılıp doğrulandı; basımdan önce yeniden bakılması önerilir.
 
 ---
 
@@ -17,7 +17,7 @@ Canlı akışta işlemler şu yolu izler (Şekil 1):
 1. **İşlem gönderici**, test dönemindeki işlemleri gerçek zaman aralıklarına orantılı olarak, hızlandırılmış biçimde gönderir. Böylece kayıtlı veri canlı bir işlem akışı gibi oynatılır.
 2. **Apache Kafka**, gelen işlemleri sırayla tutan bir mesaj kuyruğudur. Aynı kartın işlemleri her zaman aynı bölüme ve sırasıyla yazılır.
 3. **Spark Structured Streaming**, kuyruktaki işlemleri birkaç saniyelik küçük gruplar (mikro-yığınlar) halinde okur, kart davranışı özelliklerini hesaplar ve eğitilmiş modelle her işleme bir risk skoru verir.
-4. Puanlanan işlemler iki yere yazılır: **Elasticsearch** (anlık arama ve pano için) ve **Apache Cassandra** (kalıcı kayıt ve kart geçmişi için).
+4. Puanlanan işlemler iki yere yazılır: **Elasticsearch** (anlık arama ve pano için) ve **Apache Cassandra** (kalıcı kayıt ve bir kartın geçmiş işlemlerini sorgulamak için).
 5. **Kibana panosu**, Elasticsearch'teki sonuçları birkaç saniyede bir güncelleyerek gösterir.
 
 ![Şekil 1](gorseller/blok_sema.png)
@@ -77,11 +77,11 @@ Bütün ölçümler aynı geliştirme bilgisayarında yapıldı: 6 çekirdekli i
 
 Bu ölçüm ekip için asgari donanım şartını belirledi: 12 GB bellek ve Docker'a 10 GB. Bütün servisler ve canlı akış birlikte çalışırken (saniyede yaklaşık 170 işlem) sistemin toplam bellek kullanımı, pano açıkken en fazla yaklaşık 8 GiB oldu ve ayrılan belleğin içinde kaldı; gönderilen 10.000 işlemin tamamı puanlanıp iki depoya yazıldı (servis bazında değerler Ek A, Tablo A.2).
 
-Bu ilk ölçüm canlı puanlama kodu ve nihai model hazır olmadan, aynı girdi ve çıktıya sahip bir deneme akışıyla yapılmıştı; ikisi tamamlanınca aynı yükle üç kez tekrarlandı. Nihai modelle (100 ağaçlı GBT) canlı akışı yürüten Spark konteyneri en fazla 3,5–4,2 GiB, sistemin tamamı en fazla 8,1–8,5 GiB bellek kullandı; sınırların içinde kalındı ve 10.000 işlemin tamamı yazıldı. Aynı akış basit deneme modeliyle 2,8 GiB kullandığından artışın kaynağı daha büyük modeldir; bellek payı yaklaşık 1,2–1,6 GiB'a indiği için demo sırasında Spark'ta başka bir oturum açık tutulmaz.
+Bu ilk ölçüm canlı puanlama kodu ve nihai model hazır olmadan, aynı girdi ve çıktıya sahip bir deneme akışıyla yapılmıştı; ikisi tamamlanınca aynı yükle üç kez tekrarlandı. Nihai modelle (100 ağaçlı GBT) canlı akışı yürüten Spark konteyneri en fazla 3,5–4,2 GiB, sistemin tamamı en fazla 8,1–8,5 GiB bellek kullandı; sınırların içinde kalındı ve 10.000 işlemin tamamı Elasticsearch'e yazıldı. Aynı gün daha yavaş hızlarla yapılan gecikme ölçümlerinde de akış en fazla 4,5 GiB, sistemin tamamı en fazla 8,5 GiB kullandı. Aynı akış basit deneme modeliyle 2,8 GiB kullandığından artışın kaynağı daha büyük modeldir; bellek payı yaklaşık 1,2–1,6 GiB'a indiği için demo sırasında Spark'ta başka bir oturum açık tutulmaz.
 
 **5.2 Demo hızı.** Sunum 10 dakika olduğu için akış hızlandırılarak gösterilir. Hız arttıkça her mikro-yığına düşen işlem sayısı ve dolayısıyla gecikme (işlemin gönderilmesiyle panoya düşmesi arasındaki süre) artar. Demo hızı için şart, işlemlerin %95'inin 5 saniye içinde işlenmesi (p95 ≤ 5 sn) ve akışın sürekli geride kalmamasıdır. Ön ölçüm Tablo 3'tedir.
 
-**Tablo 3.** Gönderim hızına göre uçtan uca gecikme (pano açık, her hızda 3.000 işlem).
+**Tablo 3.** Gönderim hızına göre uçtan uca gecikme (deneme akışı ve deneme modeli, pano açık, her hızda 3.000 işlem).
 
 | Hız çarpanı | Gecikme medyanı | Gecikme p95 | Şart |
 |---|---|---|---|
@@ -90,7 +90,7 @@ Bu ilk ölçüm canlı puanlama kodu ve nihai model hazır olmadan, aynı girdi 
 | 5760 | 4,8 sn | 7,7 sn | Sağlanmıyor |
 | 11520 | 7,7 sn | 9,7 sn | Sağlanmıyor |
 
-Pano açıkken gecikme daha yüksek ölçüldü (aynı yükte medyan 6,8 sn'ye karşı 4,1 sn; tek ölçüm). Bunun nedeni panonun sorgularıyla sonuçların yazımının aynı Elasticsearch sunucusunu paylaşmasıdır; bu yüzden demo hızı pano açıkken ölçülerek seçilir. Bu ön ölçüm deneme modeliyle yapıldı; ölçüme göre uygun hız 1440–2000 aralığındaydı. Nihai model daha ağır olduğundan ölçüm onunla tekrarlandı: aynı bilgisayarda 1440 ve 2000 hızlarında p95 5,5–7,2 saniye çıktı ve şart sağlanmadı.
+Pano açıkken gecikme daha yüksek ölçüldü (aynı yükte medyan 6,8 sn'ye karşı 4,1 sn; tek ölçüm). Olası nedeni, panonun sorgularıyla sonuçların yazımının aynı Elasticsearch sunucusunu paylaşmasıdır; bu yüzden demo hızı pano açıkken ölçülerek seçilir. Bu ön ölçüm deneme modeliyle yapıldı; ölçüme göre uygun hız 1440–2000 aralığındaydı. Nihai modelle yapılan ölçüm ve demo hızı kararı "Canlı puanlama" bölümündedir (Bölüm 7.1).
 
 Canlı puanlama kodu yazıldıktan sonra yapılan asıl gecikme ölçümü ve demo hızı kararı "Canlı puanlama" bölümündedir (Bölüm 7.1).
 
@@ -106,7 +106,9 @@ Altyapının her parçası otomatik testlerle sınanır: imaj testi (paket sür�
 
 Canlı gösterim için adım adım bir senaryo yazıldı ve prova edildi. Servisler, akış ve pano önceden açılır; gönderici başlatılınca izleyici panoda işlem ve alarm sayılarının arttığını, gecikmeyi ve modelin yakaladığı dolandırıcılıkları canlı görür; sonra alarm veren bir kartın geçmişi Cassandra'dan tek sorguyla getirilir. Hedef süre yaklaşık 4 dakikadır. Deneme modeliyle yapılan ilk provada 12.000 işlemin tamamı iki depoya da yazıldı ve gecikmenin p95 değeri 3,7 saniye oldu.
 
-[BEKLİYOR: demo bilgisayarında asıl kod, asıl model ve seçilen hızla yapılan prova: adım süreleri, işlem ve alarm sayıları, gecikme, karşılaşılan sorunlar. Canlı demo aksarsa gösterilecek yedek ekran görüntüleri hazırlandığında burada belirtilecek.]
+[BEKLİYOR: demo bilgisayarında asıl kod, asıl model ve seçilen hızla yapılan prova: adım süreleri, işlem ve alarm sayıları, gecikme, karşılaşılan sorunlar.]
+
+Canlı gösterim aksarsa kullanılmak üzere nihai modelle çalışan akıştan yedek ekran görüntüleri alındı: panonun tamamı, son alarmlar tablosu, modelin canlıdaki sonucu ve bir kartın Cassandra'daki geçmişi. Geliştirme bilgisayarındaki bu provada 6.000 işlemin tamamı iki depoya da yazıldı ve 528 alarm üretildi.
 
 ### 8. Sınırlar
 

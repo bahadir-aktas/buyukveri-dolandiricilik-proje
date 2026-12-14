@@ -55,7 +55,7 @@ Model, akışın kendisine değil her mikro-yığının normal (durağan) tablos
 
 Model ekibinin ilk modeli gelmeden akışı uçtan uca sınamak için eğitim döneminin son 50.000 işlemiyle basit bir lojistik regresyon modeli (deneme modeli) eğitildi. Bu model asıl modelle aynı kurallara uyar (bütün ön işlemler modelin içindedir, eğitimde görülmemiş bir kategori hata vermez, eşik bilgi dosyasındadır), ama başarısı ölçülmemiştir; yalnız akışın çalıştığını göstermek içindir. Bu bölümdeki ölçümler deneme modeliyle yapıldı.
 
-[BEKLİYOR: asıl modelle (model ekibinin v0 ya da v1 sürümü) akışın çalıştırılması; model sürümü ve eşik.]
+Model ekibinin nihai modeli (v1: ağırlıklı GBT, 124 girdi, alarm eşiği 0,566) geldikten sonra akış onunla çalıştırıldı ve uçtan uca test bu modelle de başarılı oldu. Akış kullanacağı modelin klasörünü bir ortam değişkeninden okur; demo v1 ile yapılır.
 
 ### 6. Sonuçların saklanması
 
@@ -83,7 +83,19 @@ Her puanlanmış mikro-yığın iki yere yazılır:
 | 5760 | 8,4 sn | 11,6 sn | Sağlanmıyor |
 | 11520 | 9,5 sn | 13,4 sn | Sağlanmıyor |
 
-Bu bilgisayarda p95 şartını yalnız 1440 hızı sağladı. "Falling behind" şartı ise hiçbir hızda tam sağlanmadı (1440'ta 13 uyarı; Ek A); bunun nedeni bulunamadı. Gecikme bilgisayara bağlı olduğu için demo hızı, demonun yapılacağı Mac'te aynı yöntemle yapılan tek bir ölçümle kesinleşir. Tablo 2 basit deneme modeliyle ölçüldü; nihai modelle (100 ağaçlı GBT) aynı bilgisayarda 1440 hızında p95 7,2 saniye çıktı ve şart sağlanmadı (ayrıntı "Altyapı" bölümü 5.2). Bu yüzden Mac'te gerekirse daha yavaş bir hız (720) da ölçülür.
+Bu bilgisayarda p95 şartını yalnız 1440 hızı sağladı. "Falling behind" şartı ise hiçbir hızda tam sağlanmadı (1440'ta 13 uyarı; Ek A); bunun nedeni bulunamadı. Gecikme bilgisayara bağlı olduğu için demo hızı, demonun yapılacağı Mac'te aynı yöntemle yapılan tek bir ölçümle kesinleşir.
+
+Tablo 2 basit deneme modeliyle ölçüldü. Nihai model (100 ağaçlı GBT) daha ağır olduğundan ölçüm onunla aynı yöntemle tekrarlandı; bu kez her hız birden çok kez ölçüldü (Tablo 3).
+
+**Tablo 3.** Nihai modelle gecikme (aynı bilgisayar, pano açık, her koşuda 3.000 işlem; 14 Aralık).
+
+| Hız çarpanı | Koşu | Gecikme medyanı | Gecikme p95 | p95 şartı |
+|---|---|---|---|---|
+| 720 | 2 | 2,7–2,8 sn | 3,8–4,1 sn | İki koşuda da sağlanıyor |
+| 1440 | 2 | 3,3–4,1 sn | 4,7–7,2 sn | Bir koşuda sağlanıyor, birinde sağlanmıyor |
+| 2000 | 1 | 3,8 sn | 5,5 sn | Sağlanmıyor |
+
+Nihai modelle bu bilgisayarda şartı güvenle sağlayan hız 720'dir; 1440 sınırdadır ve koşudan koşuya değişmektedir. Mac'te önce 1440 iki kez ölçülür, ikisinde de şart sağlanmazsa 720 ölçülür.
 
 [BEKLİYOR: Mac'teki ölçüm (gecikme medyanı, p95, uyarı sayısı, bellek) ve seçilen demo hızı.]
 
@@ -95,9 +107,9 @@ Bu bilgisayarda p95 şartını yalnız 1440 hızı sağladı. "Falling behind" �
 
 ### 8. Doğrulama
 
-Canlı akışın her parçası, kod yazılmadan önce hazırlanmış otomatik testlerle sınanır (Tablo 3). Testler parçaları ayrı ayrı, son test ise bütün akışı uçtan uca sınar. Bütün testler Windows geliştirme bilgisayarında başarılı oldu; ilk üç parça (okuma, kart özellikleri, puanlama) ayrıca demo Mac'inde yazılıp sınandı. Mac'te kurulum sırasında iki ders çıktı: testler yalnız projenin kendi imajıyla çalıştırılmalıdır (başka bir Spark imajında paket eksikliği görüldü) ve Docker'a ayrılan bellek Mac'in varsayılanı olan 8 GB'tan 10 GB'a çıkarılmalıdır.
+Canlı akışın her parçası, kod yazılmadan önce hazırlanmış otomatik testlerle sınanır (Tablo 4). Testler parçaları ayrı ayrı, son test ise bütün akışı uçtan uca sınar. Bütün testler Windows geliştirme bilgisayarında başarılı oldu; ilk üç parça (okuma, kart özellikleri, puanlama) ayrıca demo Mac'inde yazılıp sınandı. Mac'te kurulum sırasında iki ders çıktı: testler yalnız projenin kendi imajıyla çalıştırılmalıdır (başka bir Spark imajında paket eksikliği görüldü) ve Docker'a ayrılan bellek Mac'in varsayılanı olan 8 GB'tan 10 GB'a çıkarılmalıdır.
 
-**Tablo 3.** Canlı puanlama testleri.
+**Tablo 4.** Canlı puanlama testleri.
 
 | Parça | Neyi sınar | Sonuç |
 |---|---|---|
