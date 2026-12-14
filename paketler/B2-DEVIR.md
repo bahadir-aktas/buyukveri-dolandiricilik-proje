@@ -1,6 +1,8 @@
 # B2 — Devir: Mac'te güncel hali kurup çalıştırma
 
-**Sürüm:** 2026-12-13 · `ANLASMALAR.md` Taslak 6 ve `paketler/B2-canli-puanlama.md` düzeltme 2 ile geçerli.
+**Sürüm:** 2026-12-14 · `ANLASMALAR.md` Taslak 6 ve `paketler/B2-canli-puanlama.md` düzeltme 2 ile geçerli.
+
+> **2026-12-14 güncellemesi — A2 teslim etti:** `ortak/ozellikler.py`, `modeller/v0/` ve `modeller/v1/` artık depoda (PR #6). Değişenler: (1) `git pull`'dan **önce** geçici `ortak/ozellikler.py`'nizi silin (Bölüm 3); yoksa Git "untracked working tree files would be overwritten" diyerek durur. (2) Deneme modeli artık gerekmez; akış, testler ve **demo hızı ölçümü A2'nin v1 modeliyle** yapılır (`-e MODEL_KLASORU=/proje/modeller/v1`), çünkü sunumda bu model çalışacak. v1 ile `test_b2_5` Windows'ta BAŞARILI.
 
 Bu belge B2'nin (canlı puanlama) Mac'te kaldığı yerden devam etmesi içindir. B2-1, B2-2 ve B2-3 Mac'te yapıldı; kalan görevlerin kodu B1'in desteğiyle Windows'ta yazıldı, testleri geçti ve depoda. Aşağıdaki adımlar bittiğinde Mac'inizde bütün B2 işi kurulu, çalışır ve sınanmış olur; sunumda anlatılacaklar da Bölüm 8'de.
 
@@ -19,14 +21,14 @@ Bu belge B2'nin (canlı puanlama) Mac'te kaldığı yerden devam etmesi içindir
 | B2-1 | Kafka mesajını çözme | B2 | Bitti (`test_b2_1` BAŞARILI) |
 | B2-2 | Durumlu kart özellikleri + geçici `ortak/ozellikler.py` | B2 | Bitti (`test_b2_0`, `test_b2_2` BAŞARILI) |
 | B2-3 | Model yükleme ve puanlama | B2 | Bitti (`test_b2_3` BAŞARILI) |
-| B2-3 adım 4 | Deneme modeli betiği `akis/deneme_modeli/egit.py` | B1 (destek) | Bitti; model her bilgisayarda bir kez eğitilir (Bölüm 4) |
+| B2-3 adım 4 | Deneme modeli betiği `akis/deneme_modeli/egit.py` | B1 (destek) | Bitti; A2'nin v1'i geldiği için artık kullanılmıyor (Bölüm 4) |
 | B2-4 | Elasticsearch'e yazma | B1 (destek) | Bitti (`test_b2_4_es` BAŞARILI) |
 | B2-4b | Cassandra'ya yazma | B1 (destek) | Bitti (`test_b2_4b_cassandra` BAŞARILI) |
 | B2-5 | Uçtan uca akış | B1 (destek) | Bitti (`test_b2_5_akis` BAŞARILI) |
-| B2-6 | Eğitim–canlı tutarlılık | B1 (kod) · B2 (ölçüm) | Kod ve testi bitti; **ölçüm A2'nin `ozellikler.py`'si ve modeli gelince** (Bölüm 7) |
+| B2-6 | Eğitim–canlı tutarlılık | B1 (kod) · B2 (ölçüm) | Kod ve testi bitti; A2'nin dosyaları geldi (2026-12-14), **ölçüm sizde** (Bölüm 7) |
 | B2-7 | Gecikme ve demo hızı | B1 (destek) · B2 + B1 (Mac'te karar) | Windows ölçümü bitti (`akis/sonuclar/gecikme.csv`); **demo hızı Mac'te tek ölçümle kesinleşir** (Bölüm 6) |
 
-Sizde kalanlar: Bölüm 2–6 (Mac'te kurulum, sınama, demo hızı), A2'den sonra Bölüm 7, sunum için Bölüm 8. Final raporun "Canlı puanlama" bölümü için taslak `rapor_notlari/` altında ayrıca hazırlanır.
+Sizde kalanlar: Bölüm 2–6 (Mac'te kurulum, sınama, demo hızı), Bölüm 7 (A2'nin modeliyle tutarlılık ölçümü), sunum için Bölüm 8. Final raporun "Canlı puanlama" bölümü taslağı: `rapor_notlari/B2-rapor-taslagi.md`.
 
 ---
 
@@ -53,14 +55,16 @@ Sizde kalanlar: Bölüm 2–6 (Mac'te kurulum, sınama, demo hızı), A2'den son
 
 ## 3. Güncel kodu alma
 
-Proje klasöründe:
+Proje klasöründe önce geçici dosyanızı yedekleyip silin (A2'nin sürümü artık depoda; silmezseniz `git pull` durur; dosya sizde yoksa ilk iki satırı atlayın):
 ```
+cp ortak/ozellikler.py ~/ozellikler_yedek.py
+rm ortak/ozellikler.py
 git status
 git checkout main
 git pull
 ```
-- `git status`'ta `ortak/ozellikler.py` "untracked" görünür: bu sizin geçici dosyanız, **silmeyin ve commit'lemeyin** (A2'nin sürümü gelene kadar testler ve akış onu kullanır).
-- `git pull`'dan sonra şunlar gelmiş olmalı: `veri/temiz/sema.json`, `veri_hazirlama/a1_veri_hazirlama.ipynb` (A1'in teslimi), `akis/puanlama.py` ve `akis/olcumler.py` (bütün fonksiyonlar dolu), `akis/deneme_modeli/egit.py`, `akis/sonuclar/gecikme.csv`, `rapor_notlari/B2.md`.
+- `git status`'ta "untracked" bir dosya kalmamalı (`veri/` ve `ara_kayit/` zaten Git dışı).
+- `git pull`'dan sonra şunlar gelmiş olmalı: `ortak/ozellikler.py`, `modeller/v0/`, `modeller/v1/` (A2'nin teslimi), `veri/temiz/sema.json`, `veri_hazirlama/a1_veri_hazirlama.ipynb` (A1'in teslimi), `akis/puanlama.py` ve `akis/olcumler.py` (bütün fonksiyonlar dolu), `akis/deneme_modeli/egit.py`, `akis/sonuclar/gecikme.csv`, `rapor_notlari/B2.md`.
 - Eski `b2-gorev` dalınız ana dala birleştirildi. `main`'e doğrudan gönderim kapalıdır: yeni iş için güncel `main`'den yeni bir dal açın (`git checkout -b b2-mac`), commit'leri o dala gönderin (`git push -u origin b2-mac`), iş bitince GitHub'da pull request açın; birleştirmeyi B1 yapar.
 
 ## 4. Veri ve deneme modeli (~15 dk)
@@ -71,7 +75,7 @@ git pull
    ```
    Tarayıcı: `http://localhost:8888` → `veri_hazirlama/a1_veri_hazirlama.ipynb` → **Run → Run All Cells** (~7 dk). Defterin sonlarına doğru eski bir SHA-256 hücresi `AssertionError` verip durabilir (A1'in bilinen hatası, GitHub Issue #2); veri dosyaları o hücreden **önce** yazılır, sorun değil. Bitince **Kernel → Shut Down All Kernels** (sekmeyi kapatmak yetmez).
    Kontrol: `veri/temiz/` altında `egitim.parquet/`, `test.parquet/`, `sema.json`; `sema.json` içinde `"egitim_satir": 472432`, `"test_satir": 118108`.
-2. **Deneme modeli** (A2'nin modeli gelene kadar akış bununla çalışır; servisler KAPALI olmalı):
+2. **Deneme modeli: artık gerekmez, atlayın** (A2'nin `modeller/v1/`'i geldi; aşağıdaki komutlar yalnız geçmiş kayıt için duruyor):
    ```
    docker compose --profile canli stop
    docker compose run --rm spark python3 /proje/akis/deneme_modeli/egit.py
@@ -94,12 +98,12 @@ Sonra sırayla; her birinin son satırı **`SONUÇ: BAŞARILI`** olmalı:
 | Test | Komut |
 |---|---|
 | B2-1 | `docker compose run --rm spark python3 /proje/akis/test_b2_1_okuma.py` |
-| B2-2 (geçici dosya) | `docker compose run --rm spark python3 /proje/akis/test_b2_0_ozellikler.py` |
+| B2-2 (A2'nin dosyası) | `docker compose run --rm spark python3 /proje/akis/test_b2_0_ozellikler.py` |
 | B2-2 (akış) | `docker compose run --rm spark python3 /proje/akis/test_b2_2_ozellik.py` |
 | B2-3 | `docker compose run --rm spark python3 /proje/akis/test_b2_3_puanlama.py` |
 | B2-4 | `docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_4_es.py` |
 | B2-4b | `docker compose --profile canli run --rm spark python3 /proje/akis/test_b2_4b_cassandra.py` |
-| B2-5 | `docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/akis/deneme_modeli spark python3 /proje/akis/test_b2_5_akis.py` (~2 dk) |
+| B2-5 | `docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/modeller/v1 spark python3 /proje/akis/test_b2_5_akis.py` (~2 dk) |
 | B2-6/7 | `docker compose run --rm spark python3 /proje/akis/test_b2_6_7_olcumler.py` |
 
 `test_b2_4`, `test_b2_4b` ve `test_b2_5` sıfırlama yapar (önceki kayıtlar silinir); normaldir. Bir test başarısız olursa çıktının son 20 satırını B1'e iletin; testi ya da `ANLASMALAR.md`'yi değiştirmeyin.
@@ -107,7 +111,7 @@ Sonra sırayla; her birinin son satırı **`SONUÇ: BAŞARILI`** olmalı:
 **Elle deneme (akışı gözle görmek, ~5 dk):** üç terminal açın, hepsinde `altyapi/` klasörü.
 1. Terminal 1: `docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet`, sonra akış:
    ```
-   docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/akis/deneme_modeli spark python3 /proje/akis/puanlama.py
+   docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/modeller/v1 spark python3 /proje/akis/puanlama.py
    ```
    `Akış başladı` yazınca bırakın.
 2. Tarayıcı: `http://localhost:5601/app/dashboards#/view/dolandiricilik-pano`. İlk kayıt yazılana kadar panellerde "Field islenme_zamani was not found" hatası görünür: dizin henüz yok, normaldir.
@@ -120,12 +124,12 @@ Sonra sırayla; her birinin son satırı **`SONUÇ: BAŞARILI`** olmalı:
 
 ## 6. Demo hızı (Mac'te, B1 ile; ~10 dk)
 
-Windows'ta ölçülen (pano açık, 3.000 işlem; `akis/sonuclar/gecikme.csv`): hız 1440'ta gecikme p95 **3,8 sn**, 2880'de 6,2 sn, 5760'ta 11,6 sn, 11520'de 13,4 sn. Şart: **p95 ≤ 5 sn** (işlemlerin %95'i en geç 5 saniyede panoya düşer) ve beklemeden sonraki ilk iki test partisi dışında Spark'ın "falling behind" uyarısı (gelen işlemlere yetişemiyor) yok. Ön öneri **1440**; gecikme bilgisayara bağlı olduğu için demo hızı demo bilgisayarında kesinleşir. Windows'ta "falling behind" şartı hiçbir hızda sağlanmadı (1440'ta ilk iki test partisi dışında 13 uyarı; nedeni belirsiz); Mac'te bu uyarıyı görmek beklenmedik değildir, sayımı B1 yapar.
+Windows'ta ölçülen (pano açık, 3.000 işlem; `akis/sonuclar/gecikme.csv`): hız 1440'ta gecikme p95 **3,8 sn**, 2880'de 6,2 sn, 5760'ta 11,6 sn, 11520'de 13,4 sn. Şart: **p95 ≤ 5 sn** (işlemlerin %95'i en geç 5 saniyede panoya düşer) ve beklemeden sonraki ilk iki test partisi dışında Spark'ın "falling behind" uyarısı (gelen işlemlere yetişemiyor) yok. Ön öneri **1440** (Windows ölçümü deneme modeliyle yapıldı; Mac ölçümü sunumda çalışacak v1 ile yapılır); gecikme bilgisayara bağlı olduğu için demo hızı demo bilgisayarında kesinleşir. Windows'ta "falling behind" şartı hiçbir hızda sağlanmadı (1440'ta ilk iki test partisi dışında 13 uyarı; nedeni belirsiz); Mac'te bu uyarıyı görmek beklenmedik değildir, sayımı B1 yapar.
 
 Ölçüm (Kibana panosu tarayıcıda **açık ve önde**; akış ayrı terminalde, günlüğü dosyaya yazılarak):
 ```
 docker compose --profile canli run --rm spark python3 /proje/altyapi/sifirla.py --evet
-docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/akis/deneme_modeli spark python3 /proje/akis/puanlama.py 2>&1 | tee ~/akis_1440.log
+docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/modeller/v1 spark python3 /proje/akis/puanlama.py 2>&1 | tee ~/akis_1440.log
 ```
 Başka bir terminalde:
 ```
@@ -139,15 +143,15 @@ Gönderim sürerken bir kez `docker stats --no-stream` alın (bellek; B1'in Mac 
 
 ## 7. A2'nin dosyaları gelince: Görev B2-6 ölçümü
 
-A2 `ortak/ozellikler.py` ve `modeller/v0/` (ya da `v1/`) teslim edince — paket Görev B2-6 adım 3:
-1. Geçici `ortak/ozellikler.py`'nin bir kopyasını proje klasörünün dışına alın (ör. `cp ortak/ozellikler.py ~/ozellikler_yedek.py`), sonra dosyayı silin ve `git pull` ile A2'ninkini alın. `test_b2_0` ve `test_b2_2`'yi yeniden çalıştırın.
+A2 teslim etti (2026-12-14; `ortak/ozellikler.py`, `modeller/v1/`) — paket Görev B2-6 adım 3:
+1. Geçici dosyanın silinmesi ve A2'ninkinin alınması Bölüm 3'te yapıldı; `test_b2_0` ve `test_b2_2` de Bölüm 5'te A2'nin dosyasıyla çalıştı.
 2. A1 defteri güncellendiyse Bölüm 4.1'i yeniden yapın.
-3. `sifirla.py --evet` → akış (`-e MODEL_KLASORU=/proje/modeller/v1`; yoksa `v0`) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince:
+3. `sifirla.py --evet` → akış (`-e MODEL_KLASORU=/proje/modeller/v1`) → `gonderici.py --en-fazla 1000 --hiz-carpani 100000` → bitince:
    ```
    docker compose --profile canli run --rm -e MODEL_KLASORU=/proje/modeller/v1 spark python3 /proje/akis/olcumler.py tutarlilik
    ```
    Beklenen satır: `Tutarlılık: 1000 ortak işlem × 6 sütun karşılaştırıldı; uyuşmayan satır: 0 → ...` (sonuç `akis/sonuclar/tutarlilik.csv`). İki sayıya da bakın: ortak işlem 1000 değilse (ör. akış bitmeden çalıştırıldıysa) "0 uyuşmayan" kanıt sayılmaz; akışın bitmesini bekleyip yeniden çalıştırın. Uyuşmazlık varsa hangi sütun ve işlem olduğuna bakın; kök nedeni A2 ile birlikte bulun (çoğunlukla sıralama, 7 gün sınırı ya da tür).
-4. `test_b2_5`'i A2'nin modeliyle yeniden çalıştırın (komuttaki `-e MODEL_KLASORU=...` yerine A2'nin klasörü).
+4. `test_b2_5` Bölüm 5'te zaten A2'nin v1 modeliyle çalıştı; ayrıca yapılacak bir şey yok.
 5. `rapor_notlari/B2.md`'ye ölçüm notu (biçim: `rapor_notlari/README.md`), kendi dalınıza commit + push, pull request (Bölüm 3).
 
 ## 8. Sunumda B2'yi anlatırken
@@ -168,8 +172,9 @@ Kendi kendinize sınamak için Codex'e ya da ChatGPT'ye `rapor_notlari/B2.md`'yi
 |---|---|
 | `ModuleNotFoundError: pandas` ya da Spark sürümü 3.5.10 değil | Proje imajı yerine başka bir Spark imajı kullanılıyor; komutlar `altyapi/` klasöründe `docker compose ...` ile çalıştırılmalı |
 | Akış sırasında bir konteyner kapanıyor / "Java heap space" | Docker belleği 10 GB mı (Bölüm 2.1)? Defter açık mı (Kernel → Shut Down All Kernels)? |
-| `test_b2_5`'te "model var" HATA | Deneme modeli eğitilmedi (Bölüm 4.2) ya da `-e MODEL_KLASORU=...` yazılmadı |
-| `ModuleNotFoundError: ortak.ozellikler` | Geçici `ortak/ozellikler.py` silinmiş; A2'ninki gelmediyse yedeğinizden (`~/ozellikler_yedek.py`, Bölüm 7.1) geri koyun |
+| `test_b2_5`'te "model var" HATA | `-e MODEL_KLASORU=/proje/modeller/v1` yazılmadı ya da `git pull` yapılmadı (`modeller/v1/` yok) |
+| `ModuleNotFoundError: ortak.ozellikler` | Geçici dosya silindi ama `git pull` yapılmadı ya da yarıda kaldı: `git pull`'u tekrarlayın (Bölüm 3) |
+| `git pull`: "untracked working tree files would be overwritten" | Geçici `ortak/ozellikler.py` silinmemiş: yedekleyip silin, `git pull`'u tekrarlayın (Bölüm 3) |
 | `veri/temiz/` içine yazılamıyor ya da dosyalar kayboluyor | Klasör iCloud'da (Bölüm 2.2) |
 | Diğerleri | Paketin "Sık sorunlar" tablosu (`paketler/B2-canli-puanlama.md` Bölüm 5) |
 
@@ -184,7 +189,7 @@ akis/*.py iskeletleri (ad, imza, docstring SABİT) > paketler/B2-canli-puanlama.
 paketler/B2-DEVIR.md > paketler/00-CALISMA-KURALLARI.md.
 Kurallar: test dosyalarını, ANLASMALAR.md'yi ve altyapi/ dosyalarını değiştirme; pip install
 yok; komutlar altyapi/ klasöründe docker compose ile (proje imajı buyukveri-spark:2);
-ortak/ozellikler.py, veri/, akis/deneme_modeli/model/ ve ara_kayit/ commit'lenmez.
+ortak/ozellikler.py ve modeller/ A2'nindir, değiştirilmez; veri/, akis/deneme_modeli/model/ ve ara_kayit/ commit'lenmez.
 Bir iş ancak testin gerçek "SONUÇ: BAŞARILI" çıktısıyla biter.
 Sıradaki iş: B2-DEVIR.md Bölüm 2'den başlayarak adım adım ilerle; her adımda çalıştırdığın
 komutu ve çıktısının son satırlarını göster.
