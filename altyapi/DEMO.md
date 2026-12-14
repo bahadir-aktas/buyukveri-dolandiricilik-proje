@@ -1,6 +1,6 @@
 # Demo senaryosu
 
-**Durum:** Taslak 1 (2026-12-11). Windows'ta deneme modeliyle prova edildi (Bölüm 6). Son hali B2'nin akışı, A2'nin asıl modeli ve seçilen hız (Görev B1-6) gelince demo bilgisayarında yeniden prova edilip güncellenir.
+**Durum:** Taslak 1 (2026-12-11). Windows'ta deneme modeliyle (2026-12-11) ve B2'nin akışı + A2'nin asıl modeli v1 ile (2026-12-14) prova edildi (Bölüm 6). Son hali seçilen hızla (Görev B1-6) demo bilgisayarında yeniden prova edilip güncellenir.
 **Sahibi:** B1 (akış adımlarında B2 katkı verir). Görev: `paketler/B1-altyapi.md` → Görev B1-8.
 **Süre hedefi:** Canlı kısım en fazla ~4 dakika (sunumun tamamı 10 dakika).
 
@@ -52,7 +52,7 @@ Bütün komutlar `altyapi/` klasöründe, bir terminalde çalıştırılır (Mac
 ```
 docker compose --profile canli run --rm spark python3 /proje/gonderici/gonderici.py --hiz-carpani 2000 --en-fazla 9000 --bekle 40
 ```
-Provada hız 2000'de dakikada ~3.500 işlem geldi; `--en-fazla 9000` ≈ 2,5 dk akış.
+Provada hız 2000'de dakikada ~3.500 işlem geldi; `--en-fazla 9000` ≈ 2,5 dk akış. Asıl modelle (v1) bu bilgisayarda 2000'de p95 5 sn'yi aştı (Bölüm 6); hız demo bilgisayarında seçilir, değişirse `--en-fazla` de süreye göre ayarlanır.
 
 **Adım 4 — Cassandra sorgusu** (`ANLASMALAR.md` 5.3):
 ```
@@ -82,6 +82,7 @@ Yasak: demo sırasında `test_altyapi.py` ya da `test_gonderici.py` çalıştır
 | Tarih | Bilgisayar | Akış / model | Hız | Sonuç |
 |---|---|---|---|---|
 | 2026-12-11 | Windows (Ryzen 5 3600, Docker 10 GB) | B2'nin akışı hazır olmadığı için aynı girdi/çıktılı deneme akışı; deneme modeli | 2000, `--en-fazla 12000 --bekle 60` | Sorunsuz. 12.000 / 12.000 kayıt ES'de ve Cassandra'da; 529 alarm; gecikme medyan 2,5 sn, p95 3,7 sn (pano tarayıcıda açıldı; sekmenin ön planda kaldığı denetlenmedi). |
+| 2026-12-14 | Windows (aynı) | B2'nin akışı (`akis/puanlama.py`); A2'nin asıl modeli v1 (panoda "Eşik (model)" 0.566) | 2000, `--en-fazla 6000 --bekle 20` | Sorunsuz. 6.000 / 6.000 kayıt ES'de ve Cassandra'da; 528 alarm; akış günlüğünde hata yok. Gecikme medyan 3,5 sn, **p95 5,8 sn**: asıl modelle hız 2000'de p95 ≤ 5 sn şartı sağlanmadı (deneme modeliyle 3,7 sn idi). Aynı gün 1440'ta da sağlanmadı (p95 7,2 sn, tek koşu; `rapor_notlari/B1.md`); hız demo bilgisayarında seçilir (Görev B1-6). Yedek görüntüler bu koşudan (`altyapi/demo_yedek/`). Adım süreleri ölçülmedi. |
 
 Adım süreleri (2026-12-11 provası):
 

@@ -93,11 +93,11 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 | B1-1 | Proje Docker imajı | Bitti (sürüm 2: Cassandra eklentileri) |
 | B1-2 | Servisler, hazırlık ve sıfırlama, ES şablonu, Cassandra tablosu | Bitti |
 | B1-3 | İşlem gönderici | Bitti |
-| B1-4 | Kibana panosu | Bitti (kalan: yedek ekran görüntüleri → B1-8) |
+| B1-4 | Kibana panosu | Bitti (yedek ekran görüntüleri gerçek modelle alındı, 2026-12-14: `altyapi/demo_yedek/`) |
 | B1-5 | Mac doğrulaması | Kalan |
 | B1-6 | Demo hızı (B2-7 ile) | Kalan; B2-7'yi bekler |
 | B1-7 | Ekip teslimlerinin kontrolü ve birleştirme | Sürekli |
-| B1-8 | Demo senaryosu, prova ve yedekler | Senaryo taslağı yazıldı ve Windows'ta deneme modeliyle prova edildi (`altyapi/DEMO.md`); asıl prova ve yedekler B2-5 ve A2'nin asıl modelini bekler |
+| B1-8 | Demo senaryosu, prova ve yedekler | Senaryo taslağı yazıldı; Windows'ta deneme modeliyle (2026-12-11) ve B2'nin akışı + A2'nin v1 modeliyle (2026-12-14) prova edildi (`altyapi/DEMO.md`); yedek görüntüler alındı (`altyapi/demo_yedek/`); kalan: demo bilgisayarında (Mac) seçilen hızla asıl prova |
 
 **Testler** (hepsi `altyapi/` klasöründe; son satır `SONUÇ: BAŞARILI` olmalı):
 
@@ -179,7 +179,7 @@ Yanıt dili Türkçe; kod ve komut içindeki adlar belgelerdeki gibi.
 3. `hazirla.py`'yi çalıştırın, sonra `test_altyapi.py` → `SONUÇ: BAŞARILI`. Panoyu tarayıcıda açıp her parçanın dolu göründüğüne bakın (akış çalışırken).
 4. Kibana'da yapılıp dışa aktarılmayan değişiklik kalıcı değildir: `hazirla.py` her çalıştığında dosyadaki panoyu yeniden yükler.
 **Kontrol:** `test_altyapi.py` → `SONUÇ: BAŞARILI` (dosyada özet satırı yok, dosyadaki bütün nesneler yüklü, panonun bütün parçaları var, silinen pano geri gelir, sıfırlama panoyu silmez).
-**Kalan:** Gerçek modelle yedek ekran görüntüleri → Görev B1-8.
+**Kalan:** Yok. Gerçek modelle yedek ekran görüntüleri 2026-12-14'te geliştirme bilgisayarında alındı (`altyapi/demo_yedek/`, 4 görüntü); Mac provasında (Görev B1-8) istenirse yenilenir.
 **Gerekçe:** `rapor_notlari/B1.md` → "Canlı pano: Kibana, tek sayfa", "Kibana panosu: dışa aktarma dosyası ve otomatik kurulum", "Pano açıkken bellek ve gecikme".
 
 ---

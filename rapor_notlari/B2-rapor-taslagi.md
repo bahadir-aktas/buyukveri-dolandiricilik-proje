@@ -83,7 +83,7 @@ Her puanlanmış mikro-yığın iki yere yazılır:
 | 5760 | 8,4 sn | 11,6 sn | Sağlanmıyor |
 | 11520 | 9,5 sn | 13,4 sn | Sağlanmıyor |
 
-Bu bilgisayarda p95 şartını yalnız 1440 hızı sağladı. "Falling behind" şartı ise hiçbir hızda tam sağlanmadı (1440'ta 13 uyarı; Ek A); bunun nedeni bulunamadı. Gecikme bilgisayara bağlı olduğu için demo hızı, demonun yapılacağı Mac'te aynı yöntemle yapılan tek bir ölçümle kesinleşir.
+Bu bilgisayarda p95 şartını yalnız 1440 hızı sağladı. "Falling behind" şartı ise hiçbir hızda tam sağlanmadı (1440'ta 13 uyarı; Ek A); bunun nedeni bulunamadı. Gecikme bilgisayara bağlı olduğu için demo hızı, demonun yapılacağı Mac'te aynı yöntemle yapılan tek bir ölçümle kesinleşir. Tablo 2 basit deneme modeliyle ölçüldü; nihai modelle (100 ağaçlı GBT) aynı bilgisayarda 1440 hızında p95 7,2 saniye çıktı ve şart sağlanmadı (ayrıntı "Altyapı" bölümü 5.2). Bu yüzden Mac'te gerekirse daha yavaş bir hız (720) da ölçülür.
 
 [BEKLİYOR: Mac'teki ölçüm (gecikme medyanı, p95, uyarı sayısı, bellek) ve seçilen demo hızı.]
 
