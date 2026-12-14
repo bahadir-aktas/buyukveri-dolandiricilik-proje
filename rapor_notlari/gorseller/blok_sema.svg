@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="ok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+    <style>
+      .kutu { fill: #ffffff; stroke: #222; stroke-width: 2.5; }
+      .vurgu { fill: #e6e6e6; stroke: #222; stroke-width: 3.5; }
+      .depo { fill: #f4f4f4; stroke: #222; stroke-width: 2.5; }
+      .baslik { font-size: 24px; font-weight: 700; fill: #111; text-anchor: middle; }
+      .alt { font-size: 18px; fill: #333; text-anchor: middle; }
+      .ok { stroke: #222; stroke-width: 2.5; fill: none; marker-end: url(#ok); }
+      .kesik { stroke: #222; stroke-width: 2; fill: none; stroke-dasharray: 9 6; marker-end: url(#ok); }
+      .serit { font-size: 22px; font-weight: 700; fill: #444; }
+      .etiket { font-size: 17px; fill: #333; font-style: italic; }
+      .cerceve { fill: none; stroke: #777; stroke-width: 2; stroke-dasharray: 4 5; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="900" fill="#ffffff"/>
+
+  <!-- Üst şerit: model hazırlama -->
+  <text x="40" y="52" class="serit">Model hazırlama (çevrimdışı, bir kez yapılır)</text>
+  <rect x="20" y="70" width="1560" height="270" class="cerceve"/>
+
+  <rect x="40" y="110" width="260" height="190" rx="10" class="depo"/>
+  <text x="170" y="175" class="baslik">IEEE-CIS</text>
+  <text x="170" y="205" class="baslik">veri seti</text>
+  <text x="170" y="240" class="alt">590.540 işlem</text>
+  <text x="170" y="264" class="alt">(ham CSV)</text>
+
+  <rect x="355" y="110" width="260" height="190" rx="10" class="kutu"/>
+  <text x="485" y="160" class="baslik">Veri hazırlama</text>
+  <text x="485" y="198" class="alt">Apache Spark</text>
+  <text x="485" y="226" class="alt">temizleme, kart kimliği,</text>
+  <text x="485" y="250" class="alt">zamana göre bölme</text>
+
+  <rect x="670" y="110" width="260" height="190" rx="10" class="depo"/>
+  <text x="800" y="175" class="baslik">Temiz veri</text>
+  <text x="800" y="212" class="alt">eğitim: 472.432 işlem</text>
+  <text x="800" y="238" class="alt">test: 118.108 işlem</text>
+  <text x="800" y="264" class="alt">(Parquet)</text>
+
+  <rect x="985" y="110" width="260" height="190" rx="10" class="kutu"/>
+  <text x="1115" y="160" class="baslik">Model eğitimi</text>
+  <text x="1115" y="198" class="alt">Spark MLlib, GBT sınıflandırıcı</text>
+  <text x="1115" y="226" class="alt">124 girdi: işlem sütunları</text>
+  <text x="1115" y="250" class="alt">+ 5 kart davranışı özelliği</text>
+
+  <rect x="1300" y="110" width="260" height="190" rx="10" class="depo"/>
+  <text x="1430" y="175" class="baslik">Eğitilmiş model</text>
+  <text x="1430" y="212" class="alt">alarm eşiği</text>
+  <text x="1430" y="238" class="alt">+ özellik hesabı</text>
+  <text x="1430" y="264" class="alt">(eğitimle aynı kod)</text>
+
+  <path d="M300,205 L351,205" class="ok"/>
+  <path d="M615,205 L666,205" class="ok"/>
+  <path d="M930,205 L981,205" class="ok"/>
+  <path d="M1245,205 L1296,205" class="ok"/>
+
+  <!-- Şeritler arası bağlantılar -->
+  <path d="M800,300 L800,385 L250,385 L250,548" class="kesik"/>
+  <text x="270" y="415" class="etiket">ısınma (eğitimin son 7 günü) + test dönemi işlemleri</text>
+  <path d="M1430,300 L1430,420 L830,420 L830,528" class="kesik"/>
+  <text x="1060" y="450" class="etiket">model ve özellik kodu yüklenir</text>
+
+  <!-- Alt şerit: canlı akış -->
+  <text x="40" y="497" class="serit">Canlı akış (demo)</text>
+  <rect x="20" y="470" width="1560" height="410" class="cerceve"/>
+
+  <rect x="40" y="552" width="260" height="190" rx="10" class="kutu"/>
+  <text x="170" y="610" class="baslik">İşlem gönderici</text>
+  <text x="170" y="648" class="alt">gerçek zaman aralıklarıyla,</text>
+  <text x="170" y="672" class="alt">hızlandırılmış</text>
+
+  <rect x="355" y="552" width="230" height="190" rx="10" class="kutu"/>
+  <text x="470" y="610" class="baslik">Apache Kafka</text>
+  <text x="470" y="648" class="alt">mesaj kuyruğu</text>
+  <text x="470" y="672" class="alt">(kart başına sıralı)</text>
+
+  <rect x="640" y="532" width="380" height="230" rx="10" class="vurgu"/>
+  <text x="830" y="582" class="baslik">Spark Structured Streaming</text>
+  <text x="830" y="622" class="alt">2 sn'lik mikro-yığınlar</text>
+  <text x="830" y="650" class="alt">kart geçmişi (son 7 gün) → 5 özellik</text>
+  <text x="830" y="678" class="alt">model → risk skoru</text>
+  <text x="830" y="706" class="alt">skor ≥ eşik → alarm</text>
+
+  <rect x="1080" y="532" width="220" height="140" rx="10" class="depo"/>
+  <text x="1190" y="590" class="baslik">Elasticsearch</text>
+  <text x="1190" y="626" class="alt">anlık arama</text>
+
+  <rect x="1345" y="532" width="215" height="140" rx="10" class="kutu"/>
+  <text x="1452" y="590" class="baslik">Kibana</text>
+  <text x="1452" y="626" class="alt">canlı pano, alarmlar</text>
+
+  <rect x="1080" y="712" width="220" height="140" rx="10" class="depo"/>
+  <text x="1190" y="770" class="baslik">Apache Cassandra</text>
+  <text x="1190" y="806" class="alt">kalıcı kayıt, kart sorgusu</text>
+
+  <path d="M300,647 L351,647" class="ok"/>
+  <path d="M585,647 L636,647" class="ok"/>
+  <path d="M1020,602 L1076,602" class="ok"/>
+  <path d="M1020,720 L1050,720 L1050,782 L1076,782" class="ok"/>
+  <path d="M1300,602 L1341,602" class="ok"/>
+
+  <text x="40" y="860" class="etiket">Bütün bileşenler Docker konteynerlerinde, tek bir dizüstü bilgisayarda çalışır.</text>
+</svg>
